@@ -130,6 +130,4 @@ R 4.6.1 with:
 DESeq2 and apeglm versions are part of the result. The tools of the mapping workflow are listed in
 `01_integration_mapping/README.md`; `08_figures` needs Google Chrome or Chromium.
 
-## Citation and licence
 
-*(to be filled in: `CITATION.cff` and `LICENSE`)*
