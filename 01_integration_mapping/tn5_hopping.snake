@@ -1,0 +1,672 @@
+import inspect
+import os
+import re
+import pandas
+
+filename = inspect.getframeinfo(inspect.currentframe()).filename
+path = os.path.dirname(os.path.abspath(filename))
+samtools = config['samtools']
+# mark_duplicates needs --duplicate-count, which older samtools builds lack; every other rule uses `samtools` above.
+samtools_new = config['samtools_new']
+
+OUTDIR = config['outdir']
+
+input_df = pandas.read_csv(config['input_info'], sep='\t')
+input_df.columns = [col.lower() for col in input_df.columns]
+pairing_df = pandas.read_csv(config['pairing_info'], sep='\t')
+pairing_df.columns = [col.lower() for col in pairing_df.columns]
+
+for name in ['id', 'forward', 'reverse', 'home_location',
+             'home_sequence', 'hybrid']:
+    if name not in pairing_df.columns:
+        raise Exception("%s not found in pairing file" % name)
+
+
+PAIR_ID_RE = re.compile(r'^(?P<hp>.+)_P(?P<pool>\d+)_TAG(?P<tag>\d+)_(?P<direction>[A-Za-z]+)$')
+
+def parse_pair_id(pair_id):
+    """
+    Parse a pairing id following the naming scheme
+    '{sample_name}_P{pool_num}_TAG{tag_num}_{Fw|Rv}', e.g.
+    'HP2683#A1_P1_TAG1_rv'. Returns (sample_name, pool_num, tag_num,
+    direction). '.+' is greedy so this still works if sample_name itself
+    contains underscores.
+    """
+    m = PAIR_ID_RE.match(pair_id)
+    if not m:
+        raise ValueError(('pair id "%s" does not match the expected '
+                          '"{sample}_P{n}_TAG{n}_{Fw|Rv}" naming scheme')
+                         % pair_id)
+    return(m.group('hp'), int(m.group('pool')), int(m.group('tag')),
+          m.group('direction'))
+
+
+def get_pool_tag_parts(pair_id):
+    """
+    Derive the pool/tag/direction letters used to annotate column 12.
+    Returned separately (rather than pre-joined) because the annotation
+    rule now wraps them around the pre-existing $12 value instead of just
+    prefixing it: new $12 = pool_letter + tag_letter + <original $12
+    number> + direction_letter + <dup count>.
+    Example:
+        HP1_P1_TAG1_fw -> ('a', 'a', 'f')
+        HP1_P1_TAG1_rv -> ('a', 'a', 'r')
+    """
+    _, pool_num, tag_num, direction = parse_pair_id(pair_id)
+
+    pool_letter = chr(96 + pool_num)
+    tag_letter = chr(96 + tag_num)
+
+    direction_letter = {
+        "fw": "f",
+        "rv": "r"
+    }[direction.lower()]
+
+    return(pool_letter, tag_letter, direction_letter)
+
+
+def get_all(config, input_df, pairing_df):
+    """
+    Pipeline endpoint: one insertions_collapsed/{hp}.txt per distinct
+    hopping pool ('hp' = the sample-name component shared by all
+    pool/tag replicates of that pool, e.g. 'HP2683#A1' out of
+    'HP2683#A1_P1_TAG1_rv'), built under the genome + hopping construct
+    directory those samples belong to. Only pairing rows with a
+    home_location (i.e. hopping pairs) are included. Requesting
+    insertions_collapsed (rather than putative_insertions_collapsed)
+    pulls the whole chain -- including the final map_insertions_mvmod
+    step -- into the DAG.
+    """
+    hopping_rows = pairing_df[pairing_df['home_location'] != '-']
+    hp_to_ids = {}
+    for pid in hopping_rows['id']:
+        hp = parse_pair_id(pid)[0]
+        hp_to_ids.setdefault(hp, []).append(pid)
+
+    for hp, id_list in sorted(hp_to_ids.items()):
+        sample_names = []
+        for pid in id_list:
+            this_pair = pairing_df[pairing_df['id'] == pid].iloc[0]
+            if this_pair.forward != '-':
+                sample_names.append(this_pair.forward)
+            if this_pair.reverse != '-':
+                sample_names.append(this_pair.reverse)
+        genome_list = input_df[input_df['sample_name'].isin(sample_names)].genome.tolist()
+        if not genome_list:
+            raise ValueError('no samples found in input file for hopping '
+                             'pool "%s"' % hp)
+        if not all(genome == genome_list[0] for genome in genome_list):
+            raise ValueError(('reference genome is not the same for every '
+                              'sample in hopping pool "%s"') % hp)
+        yield ('%s/%s/hopping/insertions_collapsed/%s.txt' %
+              (config['outdir'], genome_list[0], hp))
+
+
+rule all:
+    input:
+        [i for i in get_all(config, input_df, pairing_df)]
+
+
+def get_from_config(config, input_df, pairing_df, pair, column, info):
+    name_list = [name for name in get_pairs(pairing_df, pair)]
+    this_input = input_df[input_df['sample_name'].isin(name_list)]
+    info_list = this_input[column].tolist()
+
+    if all(x == info_list[0] for x in info_list):
+        return(config[info][info_list[0]])
+    else:
+        raise ValueError(('%s definition for pair %s with '
+                          '%s and %s is not the same for '
+                          'every file') % (column, home_row.ID, home_row.forward,
+                                           home_row.reverse))
+
+
+def get_home_chain(pairing_df, wildcards, direction):
+    this_pair = pairing_df.query(("id == @wildcards.name | "
+                                  "forward == @wildcards.name | "
+                                  "reverse == @wildcards.name"))
+    home_list = this_pair.ix[:,'home_location':'home_sequence'].values[0]
+    if 'genome' in wildcards.keys():
+        outdir = '/'.join((wildcards.outdir, wildcards.genome))
+    else:
+        outdir = wildcards.outdir
+    return('%s/home/insilico_genome/%s-%s-%s.chain' % (outdir,
+                                                       home_list[0],
+                                                       home_list[1],
+                                                       direction))
+
+
+rule build_index:
+    input:
+        '{outdir}/{prefix}_genome/{pair}.fa'
+    output:
+        '{outdir}/{prefix}_index/{pair}.1.bt2'
+    params:
+        '{outdir}/{prefix}_index/{pair}'
+    wildcard_constraints:
+        name='[^/]+'
+    threads: 20
+    shell:
+        'bowtie2-build --threads {threads} {input} {params}'
+
+
+def get_arms(config, wildcards):
+    arm_dict = config['home_location']['homology_arms']
+    return(arm_dict[wildcards.pair])
+
+rule find_homology_arms:
+    input:
+        arms=lambda wildcards: get_arms(config, wildcards),
+        index=lambda wildcards: '.'.join((config['bowtie_index'][wildcards.genome],
+                                          '1.bt2'))
+    output:
+        '{outdir}/{genome}/home/homology_arms/{pair}.txt'
+    params:
+        index = lambda wildcards: config['bowtie_index'][wildcards.genome]
+    shell:
+        "{path}/scripts/find_homology_arms.sh -a {input.arms}"
+        "                                     -i {params.index}"
+        "                                     -o {output}"
+
+
+def get_sites(config, pairing_df, wildcards):
+    ## check if it's TagMap based home
+    if 'genome' in wildcards.keys():
+        path = '{outdir}/{genome}/{type}'.format(**wildcards)
+    else:
+        path = wildcards.outdir
+    if wildcards.pair in pairing_df['id'].values:
+        return('{path}/insertions/{pair}.txt'.format(path=path, **wildcards))
+    else:
+        home_dict = config['home_location']
+        if ('homology_arms' in home_dict and
+                wildcards.pair in home_dict['homology_arms']):
+            return('{path}/homology_arms/{pair}.txt'.format(path=path, **wildcards))
+        else:
+            return()
+
+def get_overhang(config, input_df, pairing_df, wildcards):
+    ## check if it's TagMap based home
+    if wildcards.pair in pairing_df['id'].values:
+        get_from_config(config, input_df, pairing_df,
+                        wildcards.pair, 'construct_type',
+                        'insertion_site')
+    else:
+        return(config['insertion_site']['CRISPR'])
+
+
+def get_home_ref(config, wildcards):
+    if 'genome' not in wildcards.keys():
+        outdir, genome = re.match('(.*)/(.*)', wildcards.outdir).groups()
+    else:
+        outdir = wildcards.outdir
+        genome = wildcards.genome
+    if 'add_to_refgenome' in config:
+        return('{outdir}/ref_genome/{genome}.fa'.format(outdir=outdir,
+                                                        genome=genome))
+
+rule intergrate:
+    input:
+        sites=lambda wildcards: get_sites(config, pairing_df, wildcards),
+        ref=lambda wildcards: get_home_ref(config, wildcards),
+        ins=lambda wildcards: config['home_sequence'][wildcards.home]
+    output:
+        fa='{outdir}/{genome}/{type}/insilico_genome/{pair}-{home}.fa',
+        chain_to='{outdir}/{genome}/{type}/insilico_genome/{pair}-{home}-to.chain',
+        chain_from='{outdir}/{genome}/{type}/insilico_genome/{pair}-{home}-from.chain',
+        gff='{outdir}/{genome}/{type}/insilico_genome/{pair}-{home}.gff3'
+    params:
+        overhang=lambda wildcards: get_overhang(config, input_df, pairing_df,
+                                                wildcards),
+        ori=config['insert_ori']
+    shell:
+        '{path}/scripts/insilico_integrate.py --sites {input.sites}'
+        '                                     --names start_gap end_gap'
+        '                                     --ref {input.ref}'
+        '                                     --insert {input.ins}'
+        '                                     --overhang {params.overhang}'
+        '                                     --ori {params.ori}'
+        '                                     --chain-to {output.chain_to}'
+        '                                     --chain-from {output.chain_from}'
+        '                                     --genome-out {output.fa}'
+        '                                     --gff-out {output.gff}'
+
+
+def get_pairs(pairing_df, pair):
+    this_pair = pairing_df[pairing_df['id']==pair]
+    pair_list = this_pair.ix[:,'forward':'reverse'].values[0]
+    for pair in pair_list:
+        yield(pair)
+
+def get_file_pair(pairing_df, wildcards, pattern):
+    for name in get_pairs(pairing_df, wildcards['pair']):
+        if name!= '-':
+            yield(pattern.format(name=name, **wildcards))
+
+def get_setting(pairing_df, wildcards, config):
+    if '-' in list(get_pairs(pairing_df, wildcards.pair)):
+        return(config['single'])
+    else:
+        return(config['paired'])
+
+
+
+rule find_putative_insertions_mvmod:
+    input:
+       bed=lambda wildcards: get_file_pair(pairing_df, wildcards,
+                                           '{outdir}/sorted_bed/{name}.bed'),
+       bam=lambda wildcards: get_file_pair(pairing_df, wildcards,
+                                           '{outdir}/sorted/{name}.bam')
+    output:
+       # intermediate: annotate_putative_insertions_mvmod writes the file that is kept
+       temp('{outdir}/putative_insertions_mvmod_raw/{pair}.txt')
+    params:
+       overhang=lambda wildcards: get_from_config(config, input_df, pairing_df,
+                                                  wildcards.pair,
+                                                  'construct_type',
+                                                  'insertion_site'),
+       min_mapq=lambda wildcards: get_setting(pairing_df, wildcards,
+                                                  config['min_max_mapq'])
+    shell:
+       '{path}/scripts/find_putative_insertions.sh -b "{input.bam}"'
+       '                                           -i {params.overhang}'
+       '                                           -m {params.min_mapq}'
+       '                                           -o {output}'
+
+
+rule annotate_putative_insertions_mvmod:
+    # Writes the sorted bin, the library reaction, the orientation and the duplicate-read count of each read into
+    # column 12:
+    #   {pool_letter}{tag_letter}{original $12 value}{direction_letter}{dup_count}
+    # e.g. original $12 == 42, pool 1 / tag 1 / fw, dup count 3 -> "aa42f3"
+    # dup_count is looked up by read name against the dup_counts.txt table(s) of this pair; "NA" if there is no entry.
+    input:
+        putative='{outdir}/putative_insertions_mvmod_raw/{pair}.txt',
+        dup_counts=lambda wildcards: get_file_pair(pairing_df, wildcards,
+                                                    '{outdir}/marked/{name}.dup_counts.txt')
+    output:
+        '{outdir}/putative_insertions_mvmod/{pair}.txt'
+    wildcard_constraints:
+        pair='.+_P[0-9]+_TAG[0-9]+_[A-Za-z]+'
+    params:
+        pool_letter=lambda wildcards: get_pool_tag_parts(wildcards.pair)[0],
+        tag_letter=lambda wildcards: get_pool_tag_parts(wildcards.pair)[1],
+        direction_letter=lambda wildcards: get_pool_tag_parts(wildcards.pair)[2]
+    shell:
+        """
+        awk -F'\\t' -v pl="{params.pool_letter}" -v tl="{params.tag_letter}" -v dl="{params.direction_letter}" 'BEGIN{{OFS="\\t"}}
+             NR==FNR {{ dc[$1]=$2; next }}
+             {{ n = ($1 in dc) ? dc[$1] : "NA"; $12 = pl tl $12 dl n; print }}
+        ' <(cat {input.dup_counts}) {input.putative} > {output}
+        """
+
+
+def get_hopping_pool_group(pairing_df, wildcards,
+                           subdir='putative_insertions_mvmod'):
+    """
+    All pairing ids sharing the same '{hp}' sample-name prefix (parsed via
+    parse_pair_id, e.g. 'HP2683#A1' out of 'HP2683#A1_P1_TAG1_rv'), pointing
+    at their putative_insertions_mvmod files (already pool/tag/direction
+    annotated and dup-count joined by annotate_putative_insertions_mvmod).
+    """
+    hp = wildcards.hp
+    matched = sorted(pid for pid in pairing_df['id']
+                     if parse_pair_id(pid)[0] == hp)
+    if not matched:
+        raise ValueError('no pairing ids found for hopping pool "%s"' % hp)
+    pattern = '{outdir}/%s/{pid}.txt' % subdir
+    return([pattern.format(outdir=wildcards.outdir, pid=pid) for pid in matched])
+
+
+rule collapse_putative_insertions_mvmod:
+    # Concatenates the files of every bin and reaction of one hopping pool into one file, and can drop rows below a
+    # minimum duplicate-read group size (config['min_dupcount'], default 1 = no filtering; the published run used the
+    # default). The count is the end of column 12, matched with "[fr](NA|[0-9]+)$", which is unambiguous because the
+    # pool and tag letters come first and the original value is all digits. A row with an "NA" count is kept when no
+    # filter is asked for and dropped once min_dupcount > 1.
+    input:
+        lambda wildcards: get_hopping_pool_group(pairing_df, wildcards)
+    output:
+        '{outdir}/putative_insertions_collapsed/{hp}.txt'
+    params:
+        min_dupcount=config.get('min_dupcount', 1)
+    shell:
+        """
+        awk -F'\\t' -v min="{params.min_dupcount}" 'BEGIN{{OFS="\\t"}}
+             {{
+               tag = $12
+               if (match(tag, /[fr](NA|[0-9]+)$/)) {{
+                 dc = substr(tag, RSTART+1)
+                 if (dc == "NA") {{
+                   if (min <= 1) print
+                 }} else if (dc+0 >= min) {{
+                   print
+                 }}
+               }}
+             }}
+        ' {input} > {output}
+        """
+
+
+def get_hp_pairing_ids(pairing_df, hp):
+    matched = sorted(pid for pid in pairing_df['id']
+                     if parse_pair_id(pid)[0] == hp)
+    if not matched:
+        raise ValueError('no pairing ids found for hopping pool "%s"' % hp)
+    return(matched)
+
+
+def get_hp_bam_files(pairing_df, wildcards):
+    """
+    All sorted BAM files (forward + reverse, across every pool/tag replicate)
+    belonging to a hopping pool, deduplicated but order-preserved.
+    """
+    id_list = get_hp_pairing_ids(pairing_df, wildcards.hp)
+    seen = set()
+    name_list = []
+    for pid in id_list:
+        for name in get_pairs(pairing_df, pid):
+            if name != '-' and name not in seen:
+                seen.add(name)
+                name_list.append(name)
+    return(['{outdir}/sorted/{name}.bam'.format(outdir=wildcards.outdir, name=name)
+           for name in name_list])
+
+
+def get_hp_from_config(config, input_df, pairing_df, hp, column, info):
+    """
+    Like get_from_config, but for a whole hopping pool (all pool/tag
+    replicates) instead of a single pairing id. Raises if the samples in
+    the pool don't agree on `column`.
+    """
+    id_list = get_hp_pairing_ids(pairing_df, hp)
+    name_list = []
+    for pid in id_list:
+        name_list.extend(n for n in get_pairs(pairing_df, pid) if n != '-')
+    this_input = input_df[input_df['sample_name'].isin(name_list)]
+    info_list = this_input[column].tolist()
+    if not info_list:
+        raise ValueError('no samples found in input file for hopping pool '
+                         '"%s"' % hp)
+    if all(x == info_list[0] for x in info_list):
+        return(config[info][info_list[0]])
+    else:
+        raise ValueError(('%s definition for hopping pool "%s" is not the '
+                          'same for every sample') % (column, hp))
+
+
+def get_hp_setting(pairing_df, hp, setting_dict):
+    """
+    Like get_setting, but for a whole hopping pool: 'single' if every
+    pool/tag replicate is single-end, 'paired' if every replicate is
+    paired-end, and an error if the pool mixes the two.
+    """
+    id_list = get_hp_pairing_ids(pairing_df, hp)
+    is_single = ['-' in list(get_pairs(pairing_df, pid)) for pid in id_list]
+    if all(is_single):
+        return(setting_dict['single'])
+    elif not any(is_single):
+        return(setting_dict['paired'])
+    else:
+        raise ValueError(('hopping pool "%s" mixes single-end and '
+                          'paired-end pairing rows; cannot pick a single '
+                          'setting for it') % hp)
+
+
+def get_strand_mode(config):
+    mode = config.get('strand_mode', 'ignore')
+    if mode not in ('respect', 'ignore'):
+        raise ValueError(('config["strand_mode"] must be "respect" or '
+                          '"ignore", got "%s"') % mode)
+    return(mode)
+
+
+rule map_insertions_mvmod:
+    # The last step: one integration table per hopping pool, which is what 02_sortseq reads.
+    input:
+        bam=lambda wildcards: get_hp_bam_files(pairing_df, wildcards),
+        putative='{outdir}/putative_insertions_collapsed/{hp}.txt'
+    output:
+        '{outdir}/insertions_collapsed/{hp}.txt'
+    params:
+        overhang=lambda wildcards: get_hp_from_config(config, input_df, pairing_df,
+                                                      wildcards.hp,
+                                                      'construct_type',
+                                                      'insertion_site'),
+        depth=lambda wildcards: get_hp_setting(pairing_df, wildcards.hp,
+                                               config['min_depth']),
+        strand_mode=lambda wildcards: get_strand_mode(config)
+    shell:
+        'Rscript {path}/scripts/map_insertions.R'
+        '    --bam "{input.bam}"'
+        '    --input "{input.putative}"'
+        '    --overhang {params.overhang}'
+        '    --depth {params.depth}'
+        '    --strand_mode {params.strand_mode}'
+        '    --samtools {samtools}'
+        '    --out "{output}"'
+
+
+
+rule bamtobed:
+    input:
+        '{outdir}/{bam_dir}/{name}.bam'
+    output:
+        '{outdir}/{bam_dir}_bed/{name}.bed'
+    threads:
+        5
+    shell:
+        "sambamba view -f bam -F 'second_of_pair' {input} |"
+        "    bamToBed -i - |"
+        "    awk -vOFS='\t' '{{"
+        "        print $1, $6==\"+\"?$2:$3-4, $6==\"+\"?$2+4:$3, $4, $5, $6"
+        "    }}' |"
+        "    sort -k1,1 -k2n |"
+        "    bedtools merge -i - > {output}"
+
+## Preparing and deduplicating the alignments. samtools markdup is used rather than sambamba markdup because it
+## supports --duplicate-count, which writes the size of each PCR-duplicate group (the surviving read included) into a
+## "dc:i:N" tag on the representative read. That count is what records how many reads a Tn5 end was collapsed from.
+## The two tools apply the same duplicate definition, so the duplication rate is comparable, but the read chosen as the
+## representative of a group can differ.
+
+rule name_collate:
+    input:
+        '{outdir}/mapped/{name}.bam'
+    output:
+        temp('{outdir}/mapped/{name}.namecollate.bam')
+    params:
+        # older samtools collate takes a prefix, not a full filename, and
+        # writes "<prefix>.bam" itself
+        prefix='{outdir}/mapped/{name}.namecollate'
+    threads: 5
+    shell:
+        '{samtools_new} collate -@ {threads} {input} {params.prefix}'
+
+rule fixmate:
+    # markdup needs the mate score and MC tags that -m adds, so this step needs the newer samtools as well
+    input:
+        '{outdir}/mapped/{name}.namecollate.bam'
+    output:
+        temp('{outdir}/mapped/{name}.fixmate.bam')
+    threads: 5
+    shell:
+        '{samtools_new} fixmate -@ {threads} -m {input} {output}'
+
+rule coord_sort_for_markdup:
+    input:
+        '{outdir}/mapped/{name}.fixmate.bam'
+    output:
+        temp('{outdir}/mapped/{name}.possort.bam')
+    threads: 10
+    shell:
+        '{samtools_new} sort -@ {threads} -o {output} {input}'
+
+rule mark_duplicates:
+    # Marks duplicates without removing them (so the counts stay computable) and writes each group's size into the
+    # "dc" tag of its representative read.
+    input:
+        '{outdir}/mapped/{name}.possort.bam'
+    output:
+        bam='{outdir}/marked/{name}.bam',
+        stats='{outdir}/marked/{name}.markdup_stats.txt'
+    threads: 5
+    shell:
+        '{samtools_new} markdup -@ {threads} --duplicate-count -t '
+        '                    -f {output.stats} '
+        '                    {input} {output.bam}'
+
+rule duplicate_counts:
+    # read name -> duplicate-group size, per representative read (1 where the tag is missing, e.g. singletons)
+    input:
+        '{outdir}/marked/{name}.bam'
+    output:
+        '{outdir}/marked/{name}.dup_counts.txt'
+    shell:
+        """
+        {samtools_new} view -F 0x400 {input} | \
+        awk 'BEGIN{{OFS="\\t"}} {{
+              dc = 1
+              for (i=12; i<=NF; i++) {{
+                if ($i ~ /^dc:i:/) {{ split($i, a, ":"); dc = a[3] }}
+              }}
+              print $1, dc
+            }}' | sort -u > {output}
+        """
+
+## filter duplicates, sort and index the bam file with read alignments from both alleles
+rule sort_and_index:
+    input:
+        '{outdir}/marked/{name}.bam'
+    output:
+        '{outdir}/sorted/{name}.bam',
+        '{outdir}/sorted/{name}.bam.bai'
+    threads: 5
+    shell:
+        "sambamba view -f bam -F 'not duplicate and proper_pair' {input} > {output[0]}; "
+        "{samtools_new} index {output[0]}"
+
+
+
+def get_bowtie_index(config, pairing_df, wildcards):
+    if wildcards.construct == "home":
+        if 'add_to_refgenome' in config:
+            index = '{outdir}/ref_index/{genome}'.format(**wildcards)
+        else:
+            index = config['bowtie_index'][wildcards.genome]
+    elif wildcards.construct == "hopping":
+        this_pair = pairing_df.query(("forward == @wildcards.name | "
+                                      "reverse == @wildcards.name"))
+        pair_list = this_pair.ix[:,'home_location':'home_sequence'].values[0]
+        index = '%s/%s/home/insilico_index/%s-%s' % (wildcards.outdir, wildcards.genome,
+                                                     pair_list[0], pair_list[1])
+
+    return(index)
+
+
+rule map_reads:
+    input:
+        fwd="{outdir}/{genome}/parsed/{name}.1.fastq.gz",
+        rev="{outdir}/{genome}/parsed/{name}.2.fastq.gz",
+        index=lambda wildcards: '.'.join((get_bowtie_index(config,
+                                                           pairing_df,
+                                                           wildcards),
+                                          '1.bt2'))
+    params:
+        mapper = config["mapper"],
+        index = lambda wildcards: get_bowtie_index(config, pairing_df,
+                                                   wildcards),
+        opt = config['mapper_options']
+    threads: 10
+    log: "{outdir}/{genome}/{construct}/mapped/{name}.mapping.log"
+    output:
+        "{outdir}/{genome}/{construct}/mapped/{name}.bam",
+        "{outdir}/{genome}/{construct}/mapped/{name}.mapping.log"
+    shell:
+        "({params.mapper} -X 2000 -I 0 -p {threads} {params.opt} "
+        "-x {params.index} --reorder -1 {input.fwd} -2 {input.rev}) "
+        "2> {log} | {samtools} view -Sb - > {output[0]}"
+
+
+def get_raw_input(config, input_df, wildcards):
+    this_input = input_df[input_df['sample_name']==wildcards.name]
+    mate1 = this_input[this_input['mate']=='R1']['file'].values[0]
+    mate2 = this_input[this_input['mate']=='R2']['file'].values[0]
+    if 'input_dir' in config:
+        for i in (mate1, mate2):
+            yield('/'.join((config['input_dir'], i)))
+    else:
+        for i in (mate1, mate2):
+            yield(i)
+
+
+
+def get_structure(config, input_df, wildcards):
+    this_input = input_df[input_df['sample_name']==wildcards.name]
+    structure_list = this_input.structure.tolist()
+    if all(structure == structure_list[0] for structure in structure_list):
+        structure = config['structure'][structure_list[0]]
+        return(structure)
+    else:
+        raise ValueError(('read pairs for sample "%s" do not have same'
+                          'structure key') % wildcards.name)
+
+
+rule add_to_refgenome:
+    """
+    Add transposon to reference genome.
+
+    Description:
+    Transposon sequences have to included in the reference genome for proper
+    mapping of transposon integrations. Adding the transposon to the reference
+    genome sequence file (.fa) is needed before indexing it, and subsequent
+    alignment with Bowtie2.
+
+    Input:
+    - ref_genome:       Path to .fa file of reference genome (string)
+    - add_to_refgenome: Path to .fa file of transposon(s) (string)
+
+    Params:
+    - add_to_refgenome: Key-value pair of name and path to .fa file
+                        of transposon(s) (dict)
+    Output:
+    - {genome}.fa:      Reference genome updated to include transposon sequence
+
+    Method:
+    Name and sequence of transposon(s) are added to the reference genome file
+    with the 'cat' function, according to FASTA conventions of header-sequence.
+    """
+    input:
+        ref_genome= lambda wildcards: config['ref_fasta'][wildcards.genome],
+        add_to_refgenome=config['add_to_refgenome'].values()
+    output:
+        '{outdir}/ref_genome/{genome}.fa'
+    params:
+        add_to_refgenome=config['add_to_refgenome']
+    run:
+        sed_list = ["<(sed 's/>.*/>{key}/' {file})".format(key=key, file=file)
+                    for key,file in params.add_to_refgenome.items()]
+        sed_str = ' '.join(sed_list)
+        cmd = 'cat {input.ref_genome} %s > {output}' % sed_str
+        shell(cmd)
+
+rule parse_reads:
+    input:
+        lambda wildcards: get_raw_input(config, input_df, wildcards)
+    output:
+        '{outdir}/parsed/{name}.statistics.txt',
+        '{outdir}/parsed/{name}.1.fastq.gz',
+        '{outdir}/parsed/{name}.2.fastq.gz',
+        structure = '{outdir}/parsed/{name}.structure.txt',
+    log:
+        '{outdir}/parsed/{name}.parser.log'
+    params:
+        structure= lambda wildcards: get_structure(config, input_df, wildcards),
+        outdir = '{outdir}/parsed/',
+        name= '{name}',
+        parser= config['parser']
+    run:
+        with open(output.structure, 'w') as f:
+            f.write(params.structure)
+        shell('{params.parser} -r -x -M 16 -a -n 1000000 -l {log} -p {input[1]} '
+              '-b {wildcards.name} {input[0]} {output.structure} {params.outdir}')

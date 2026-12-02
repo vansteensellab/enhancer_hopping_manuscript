@@ -1,0 +1,1420 @@
+{
+ "kind": "nanog-explorer-template",
+ "version": 1,
+ "name": "Supplementary Figure S2",
+ "legend": "Supplementary Figure S2. Relationship between enhancer activity, genomic distance, and chromatin contacts with the Nanog promoter for the -45SE.\n(A-D) Measured Nanog expression for -45SE integrations in the Nanog TAD against contact measures from the Nanog promoter (viewpoint chr6:122,707,250, 3 bins of 500 bp; 7-bin rolling mean; ICE-balanced); as for the -5SE integration in Figure 4B-E. Each point is one integration of the -45SE: 1132 integrations in 885 unique positions (an integration found in more than one pool is plotted once per pool). The measured log2 fold-change of the integrations is shown against the distance decay (A), WT contacts (B), and the differential 4C (see methods), where integrations are colored based on their position relative to the Nanog promoter (C) or in the Nanog gene body (D). Spearman correlation (ρ) is shown across all integrations, and when excluding the integrations in the Nanog gene body.\n ",
+ "order": 100,
+ "board": {
+  "chipColors": {},
+  "connectors": [],
+  "delColor": "#fa8072",
+  "font": 8,
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "gapH": 4,
+  "gapV": 3,
+  "geneColors": {
+   "Apobec1": "#F8766D",
+   "C3ar1": "#8A6F4E",
+   "Dppa3": "#7CAE00",
+   "Foxj2": "#C77CFF",
+   "GFP": "#00BE67",
+   "Gdf3": "#CD9600",
+   "Nanog": "#00BFC4",
+   "Necap1": "#FF61CC",
+   "Slc2a3": "#00A9FF"
+  },
+  "hidden": [
+   "r1",
+   "rcmctracks_ro6yx7e0",
+   "rcmcdose_efj9mwwj",
+   "rcmcdose_frmtt00c",
+   "rcmcdose_jr7js9xw",
+   "blank_q2kko8j3",
+   "blank_q2nl70q8",
+   "rcmcdose_2uwbvk4u",
+   "rcmcdose_3bp8gt5s",
+   "rcmcdose_38j0fsvo"
+  ],
+  "name": "Supplementary Figure S2",
+  "padjAll": true,
+  "panels": {
+   "blank_q2h80bqb": {
+    "id": "blank_q2h80bqb",
+    "label": "",
+    "opts": {
+     "heightMM": 8
+    },
+    "style": {},
+    "texts": {},
+    "type": "blank"
+   },
+   "blank_q2kko8j3": {
+    "id": "blank_q2kko8j3",
+    "label": "",
+    "opts": {
+     "heightMM": 8
+    },
+    "style": {},
+    "texts": {},
+    "type": "blank"
+   },
+   "blank_q2nl70q8": {
+    "id": "blank_q2nl70q8",
+    "label": "",
+    "opts": {
+     "heightMM": 8
+    },
+    "style": {},
+    "texts": {
+     "Space for a panel#1": {
+      "dx": -6.2,
+      "dy": -5.3
+     }
+    },
+    "type": "blank"
+   },
+   "r1": {
+    "id": "r1",
+    "label": "A",
+    "opts": {
+     "cbsSize": 0.7,
+     "chipColors": {
+      "H3K27ac": "#f7ca26"
+     },
+     "chipHeight": 46,
+     "colorB": "#bf1818",
+     "diffAlpha": 0.25,
+     "diffHeight": 60,
+     "diffMax": 2.1,
+     "dmodAlpha": 0.2,
+     "dmodHeight": 70,
+     "dmodMax": 45,
+     "dmodMin": 0,
+     "elements": [
+      "genes",
+      "hop",
+      "profA",
+      "decay",
+      "d4only",
+      "oeB",
+      "chip:H3K27ac",
+      "axis"
+     ],
+     "end": 122850000,
+     "geneRows": 1,
+     "hop": {
+      "bgCtcf": false,
+      "bgGeneOff": [
+       "Aicda",
+       "Apobec1",
+       "Gdf3",
+       "Dppa3",
+       "Slc2a3",
+       "Foxj2",
+       "C3ar1"
+      ],
+      "bgLP": false,
+      "interpMax": 4.3,
+      "interpMin": -0.5,
+      "interpZero": true,
+      "series": [
+       {
+        "ribbon": false,
+        "screen": "HP2396"
+       }
+      ]
+     },
+     "hopHeight": 46,
+     "legendAlign": "start",
+     "legendDx": -1,
+     "legendDy": 0,
+     "modelArrows": false,
+     "nameA": "WT",
+     "nameB": "RAD21-IAA",
+     "oeHeight": 58,
+     "pCap": false,
+     "pRef": 2000,
+     "profBase": true,
+     "profHeight": 110,
+     "singleAlpha": 0.1,
+     "singleFill": false,
+     "singleGap": 0.5,
+     "singleHeight": 46,
+     "singleLog": true,
+     "singleLogMin": 0.05,
+     "singleY": {
+      "d4only": {
+       "max": 50,
+       "maxP": 0.5,
+       "min": 0.2,
+       "minP": 0.004,
+       "scale": "log"
+      },
+      "decay": {
+       "max": 50,
+       "maxP": 0.5,
+       "min": 0.2,
+       "minP": 0.005,
+       "scale": "log"
+      },
+      "oeB": {
+       "scale": "lin"
+      },
+      "profA": {
+       "max": 50,
+       "maxP": 0.5,
+       "min": 0.11,
+       "minP": 0.0017,
+       "scale": "log"
+      }
+     },
+     "start": 122550000,
+     "unit": "p",
+     "vpChip": true,
+     "vpColor": "#a6a6a6"
+    },
+    "style": {},
+    "texts": {
+     "122.55#1": {
+      "size": 0.875
+     },
+     "122.60#1": {
+      "hide": true,
+      "size": 0.875
+     },
+     "122.65#1": {
+      "size": 0.875
+     },
+     "122.70#1": {
+      "hide": true,
+      "size": 0.875
+     },
+     "122.75#1": {
+      "size": 0.875
+     },
+     "122.80#1": {
+      "hide": true,
+      "size": 0.875
+     },
+     "122.85#1": {
+      "size": 0.875
+     },
+     "Aicda#1": {
+      "dx": -6,
+      "dy": 0
+     },
+     "B#1": {
+      "t": "C"
+     },
+     "CTCF#1": {
+      "size": 0.8824
+     },
+     "Dppa3#1": {
+      "dx": -11,
+      "dy": 0
+     },
+     "Foxj2#1": {
+      "dx": 3,
+      "dy": 0
+     },
+     "Genomic coordinates (chr6)#1": {
+      "dx": 3,
+      "dy": -2
+     },
+     "H3K27ac#1": {
+      "size": 0.8824
+     },
+     "RAD21#1": {
+      "size": 0.8824
+     },
+     "WT distance decay#1": {
+      "t": "distance decay"
+     },
+     "log2(Fold-Change)#1": {
+      "t": "log2(FC)"
+     }
+    },
+    "type": "rcmctracks"
+   },
+   "rcmcdose_2uwbvk4u": {
+    "id": "rcmcdose_2uwbvk4u",
+    "label": "",
+    "opts": {
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipPal": "blueyellow",
+     "chipScale": "rank",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 165,
+     "legendAlign": "start",
+     "legendDx": -33.2,
+     "legendDy": 78.4,
+     "legendPos": "bottomright",
+     "screens": [
+      "HP2715"
+     ],
+     "statsDx": -173.7,
+     "statsDy": -9.6,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "d4:DMSO:IAA@p1000",
+     "ymin": -0.9
+    },
+    "style": {
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "Δ4C DMSO/IAA, contact prob., ref. 2 kb#1": {
+      "t": "Contact probability"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.25], R² = 0.84#1": {
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.25], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.25], R² = 0.84, n = 416 integrations#1": {
+      "lines": "centre",
+      "size": 0.8814,
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.25], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.35], R² = 0.84#1": {
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.35], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.86, n = 416"
+     },
+     "ρ = 0.87, ρ | distance = 0.55, n = 416 · Hill n = 1.87 [1.59–2.29], R² = 0.84#1": {
+      "t": "ρ = 0.87, ρ | distance = 0.55, n = 416 · \nHill n = 1.87 [1.59–2.29], R² = 0.84"
+     },
+     "ρ = 0.87, ρ | distance = 0.55, n = 416#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.87, n = 416"
+     },
+     "ρ = 0.89, ρ | distance = 0.59, n = 1132#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.89, n = 1132"
+     },
+     "ρ = 0.89, ρ | distance = 0.66, n = 357 · Hill n = 1.90 [1.51–2.36], R² = 0.85, n = 357 integrations#1": {
+      "t": "ρ = 0.89, ρ | distance = 0.66, n = 357 · \nHill n = 1.90 [1.51–2.36], R² = 0.85, n = 357 integrations"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_301h4o8f": {
+    "id": "rcmcdose_301h4o8f",
+    "label": "C",
+    "opts": {
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipPal": "blueyellow",
+     "chipScale": "rank",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 180,
+     "legendAlign": "start",
+     "legendDx": -356.4,
+     "legendDy": -175.1,
+     "legendPos": "bottomright",
+     "screens": [
+      "HP2715"
+     ],
+     "statsDx": 6.5,
+     "statsDy": -41.6,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "d4:DMSO:IAA@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "padTop": 20,
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "Δ4C DMSO/IAA, contact prob., ref. 2 kb#1": {
+      "t": "Relative contact probability"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.25], R² = 0.84#1": {
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.25], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.25], R² = 0.84, n = 416 integrations#1": {
+      "lines": "centre",
+      "size": 0.8814,
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.25], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.35], R² = 0.84#1": {
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.35], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.86, n = 416"
+     },
+     "ρ = 0.87, ρ | distance = 0.55, n = 416 · Hill n = 1.87 [1.59–2.29], R² = 0.84#1": {
+      "t": "ρ = 0.87, ρ | distance = 0.55, n = 416 · \nHill n = 1.87 [1.59–2.29], R² = 0.84"
+     },
+     "ρ = 0.87, ρ | distance = 0.55, n = 416#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.87, n = 416"
+     },
+     "ρ = 0.89, ρ | distance = 0.59, n = 1132#1": {
+      "size": 1.1218,
+      "t": "Distance + cohesin contr.:\nρ = 0.89, n = 1132\nWithout nanog gene body:\nρ = 0.90, n = 1049"
+     },
+     "ρ = 0.89, ρ | distance = 0.66, n = 357 · Hill n = 1.90 [1.51–2.36], R² = 0.85, n = 357 integrations#1": {
+      "t": "ρ = 0.89, ρ | distance = 0.66, n = 357 · \nHill n = 1.90 [1.51–2.36], R² = 0.85, n = 357 integrations"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_38j0fsvo": {
+    "id": "rcmcdose_38j0fsvo",
+    "label": "",
+    "opts": {
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipPal": "blueyellow",
+     "chipScale": "rank",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 170,
+     "intragenic": "excludeBody",
+     "legendDx": 46.4,
+     "legendDy": -412.3,
+     "legendPos": "bottomright",
+     "screens": [
+      "HP2715"
+     ],
+     "statsDx": 3.6,
+     "statsDy": -29.4,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "dec:DMSO@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "padTop": 20,
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "DMSO decay, contact prob., ref. 2 kb#1": {
+      "t": "Contact probability"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "ρ = 0.80, ρ | distance = -0.04, n = 416#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.80, n = 416"
+     },
+     "ρ = 0.81, ρ | distance = -0.03, n = 357 · Hill n = 1.92 [1.25–4.33], R² = 0.68, n = 357 integrations#1": {
+      "t": "ρ = 0.81, ρ | distance = -0.03, n = 357 · \nHill n = 1.92 [1.25–4.33], R² = 0.68, n = 357 integrations"
+     },
+     "ρ = 0.81, ρ | distance = -0.04, n = 416#1": {
+      "t": "ρ = 0.81, n = 416"
+     },
+     "ρ = 0.81, ρ | distance = -0.05, n = 416#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.81, n = 416"
+     },
+     "ρ = 0.81, ρ | distance = 0.05, n = 416 · Hill n = 1.92 [1.40–6.16], R² = 0.70#1": {
+      "t": "ρ = 0.81, ρ | distance = 0.05, n = 416 · \nHill n = 1.92 [1.40–6.16], R² = 0.70"
+     },
+     "ρ = 0.81, ρ | distance = 0.05, n = 416 · Hill n = 1.92 [1.40–6.16], R² = 0.70, n = 416 integrations#1": {
+      "t": "ρ = 0.81, ρ | distance = 0.05, n = 416 · \nHill n = 1.92 [1.40–6.16], R² = 0.70"
+     },
+     "ρ = 0.81, ρ | distance = 0.05, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.81, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.84, ρ | distance = -0.01, n = 1132#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.84, n = 1132"
+     },
+     "ρ = 0.84, ρ | distance = -0.02, n = 1049#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.84, n = 1049"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_3bp8gt5s": {
+    "id": "rcmcdose_3bp8gt5s",
+    "label": "",
+    "opts": {
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipMax": 22,
+     "chipMin": 2,
+     "chipPal": "blueyellow",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 180,
+     "intragenic": "excludeBody",
+     "legendDx": 171.8,
+     "legendDy": -412.3,
+     "legendPos": "bottomright",
+     "screens": [
+      "HP2715"
+     ],
+     "statsDx": 5.5,
+     "statsDy": -20.3,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "c:DMSO@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "padTop": 20,
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contact probability, ref. 2 kb#1": {
+      "t": "Contact probability"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "ρ = 0.81, ρ | distance = 0.28, n = 416#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.81, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.25, n = 416 · Hill n = 1.35 [0.99–2.08], R² = 0.70#1": {
+      "t": "ρ = 0.82, ρ | distance = 0.25, n = 416 · \nHill n = 1.35 [0.99–2.08], R² = 0.70"
+     },
+     "ρ = 0.82, ρ | distance = 0.25, n = 416 · Hill n = 1.35 [0.99–2.08], R² = 0.70, n = 416 integrations#1": {
+      "t": "ρ = 0.82, ρ | distance = 0.25, n = 416 · \nHill n = 1.35 [0.99–2.08], R² = 0.70"
+     },
+     "ρ = 0.82, ρ | distance = 0.25, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.82, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.29, n = 416#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.82, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.82, ρ | distance = 0.31, n = 357 · Hill n = 1.25 [0.84–2.10], R² = 0.68, n = 357 integrations#1": {
+      "t": "ρ = 0.82, ρ | distance = 0.31, n = 357 · \nHill n = 1.25 [0.84–2.10], R² = 0.68, n = 357 integrations"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.86, ρ | distance = 0.35, n = 1132#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.86, n = 1132"
+     },
+     "ρ = 0.86, ρ | distance = 0.36, n = 1049#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.86, n = 1049"
+     },
+     "ρ = 0.86, ρ | distance = 0.38, n = 1132#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.86, n = 1132"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_efj9mwwj": {
+    "id": "rcmcdose_efj9mwwj",
+    "label": "F",
+    "opts": {
+     "bodyColor": "#ff8080",
+     "chipKeyDx": 143.8,
+     "chipKeyDy": -68.8,
+     "chipMin": 1,
+     "chipPal": "coolwarm",
+     "colorBy": "chip",
+     "colorChipBin": 1000,
+     "colorChipCentred": true,
+     "colorChipSource": "bins",
+     "errorBars": true,
+     "grid": false,
+     "height": 165,
+     "legendDx": 12.3,
+     "legendDy": -412.3,
+     "legendPos": "bottomright",
+     "otherColor": "#000000",
+     "screens": [
+      "HP2396"
+     ],
+     "statPartial": false,
+     "statsDx": 3.7,
+     "statsDy": -8.6,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "oe:IAA",
+     "xmin": 0.18,
+     "xs": "log10",
+     "yChipScale": "lin",
+     "yChipSource": "bins",
+     "ymin": -0.33
+    },
+    "style": {
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "E"
+     },
+     "IAA observed / expected#1": {
+      "t": "RAD21-IAA [O/E]"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "ρ = -0.01, n = 416#1": {
+      "size": 1.1218
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_frmtt00c": {
+    "id": "rcmcdose_frmtt00c",
+    "label": "G",
+    "opts": {
+     "bodyColor": "#ff8080",
+     "chipKey": false,
+     "chipKeyDx": 16,
+     "chipKeyDy": 160.9,
+     "chipMin": 1,
+     "chipPal": "coolwarm",
+     "colorBy": "chip",
+     "colorChipBin": 5000,
+     "colorChipCentred": true,
+     "colorChipSource": "bins",
+     "errorBars": true,
+     "grid": false,
+     "height": 165,
+     "legend": true,
+     "legendDx": 12.3,
+     "legendDy": -412.3,
+     "legendPos": "bottomright",
+     "otherColor": "#000000",
+     "statPartial": false,
+     "statsDx": 4.1,
+     "statsDy": -8.4,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "oe:IAA",
+     "xmin": 0.18,
+     "xs": "log10",
+     "yChipScale": "lin",
+     "yChipSource": "bins",
+     "yVar": "chip"
+    },
+    "style": {
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "E"
+     },
+     "IAA observed / expected#1": {
+      "t": "RAD21-IAA [O/E]"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "ρ = 0.48, n = 416#1": {
+      "size": 1.1218
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_j3hswve2": {
+    "id": "rcmcdose_j3hswve2",
+    "label": "A",
+    "opts": {
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipPal": "blueyellow",
+     "chipScale": "rank",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 180,
+     "legendDx": 11.4,
+     "legendDy": -412.3,
+     "legendPos": "bottomright",
+     "screens": [
+      "HP2715"
+     ],
+     "statsDx": 6.3,
+     "statsDy": -41.9,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "dec:DMSO@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "padTop": 20,
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "DMSO decay, contact prob., ref. 2 kb#1": {
+      "t": "Relative contact probability"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "ρ = 0.80, ρ | distance = -0.04, n = 416#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.80, n = 416"
+     },
+     "ρ = 0.81, ρ | distance = -0.03, n = 357 · Hill n = 1.92 [1.25–4.33], R² = 0.68, n = 357 integrations#1": {
+      "t": "ρ = 0.81, ρ | distance = -0.03, n = 357 · \nHill n = 1.92 [1.25–4.33], R² = 0.68, n = 357 integrations"
+     },
+     "ρ = 0.81, ρ | distance = -0.04, n = 416#1": {
+      "t": "ρ = 0.81, n = 416"
+     },
+     "ρ = 0.81, ρ | distance = -0.05, n = 416#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.81, n = 416"
+     },
+     "ρ = 0.81, ρ | distance = 0.05, n = 416 · Hill n = 1.92 [1.40–6.16], R² = 0.70#1": {
+      "t": "ρ = 0.81, ρ | distance = 0.05, n = 416 · \nHill n = 1.92 [1.40–6.16], R² = 0.70"
+     },
+     "ρ = 0.81, ρ | distance = 0.05, n = 416 · Hill n = 1.92 [1.40–6.16], R² = 0.70, n = 416 integrations#1": {
+      "t": "ρ = 0.81, ρ | distance = 0.05, n = 416 · \nHill n = 1.92 [1.40–6.16], R² = 0.70"
+     },
+     "ρ = 0.81, ρ | distance = 0.05, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.81, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.84, ρ | distance = -0.01, n = 1132#1": {
+      "size": 1.1218,
+      "t": "Distance-decay:\nρ = 0.84, n = 1132\nWithout nanog gene body:\nρ = 0.84, n = 1049"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_jmx09o82": {
+    "id": "rcmcdose_jmx09o82",
+    "label": "B",
+    "opts": {
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipMax": 22,
+     "chipMin": 2,
+     "chipPal": "blueyellow",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 180,
+     "legendDx": 11.4,
+     "legendDy": -412.3,
+     "legendPos": "bottomright",
+     "screens": [
+      "HP2715"
+     ],
+     "statsDx": 6.4,
+     "statsDy": -41.6,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "c:DMSO@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "padTop": 20,
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contact probability, ref. 2 kb#1": {
+      "t": "Relative contact probability"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "ρ = 0.81, ρ | distance = 0.28, n = 416#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.81, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.25, n = 416 · Hill n = 1.35 [0.99–2.08], R² = 0.70#1": {
+      "t": "ρ = 0.82, ρ | distance = 0.25, n = 416 · \nHill n = 1.35 [0.99–2.08], R² = 0.70"
+     },
+     "ρ = 0.82, ρ | distance = 0.25, n = 416 · Hill n = 1.35 [0.99–2.08], R² = 0.70, n = 416 integrations#1": {
+      "t": "ρ = 0.82, ρ | distance = 0.25, n = 416 · \nHill n = 1.35 [0.99–2.08], R² = 0.70"
+     },
+     "ρ = 0.82, ρ | distance = 0.25, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.82, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.29, n = 416#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.82, n = 416"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.82, ρ | distance = 0.31, n = 357 · Hill n = 1.25 [0.84–2.10], R² = 0.68, n = 357 integrations#1": {
+      "t": "ρ = 0.82, ρ | distance = 0.31, n = 357 · \nHill n = 1.25 [0.84–2.10], R² = 0.68, n = 357 integrations"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.86, ρ | distance = 0.35, n = 1132#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.86, n = 1132\nWithout Nanog gene body:\nρ = 0.86, n = 1049"
+     },
+     "ρ = 0.86, ρ | distance = 0.38, n = 1132#1": {
+      "size": 1.1218,
+      "t": "WT contacts:\nρ = 0.86, n = 1132"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_jnwzrd3x": {
+    "id": "rcmcdose_jnwzrd3x",
+    "label": "D",
+    "opts": {
+     "bodyColor": "#ff9494",
+     "bodyStats": "without",
+     "chipKeyDx": -1.6,
+     "chipKeyDy": 106.3,
+     "chipPal": "blueyellow",
+     "chipScale": "rank",
+     "colorBy": "body",
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitWidth": 1,
+     "grid": false,
+     "height": 180,
+     "legendAlign": "start",
+     "legendDx": -7.4,
+     "legendDy": -176,
+     "legendPos": "bottomright",
+     "otherColor": "#000000",
+     "screens": [
+      "HP2715"
+     ],
+     "shapes": {
+      "in": "cross"
+     },
+     "statsDx": 9.7,
+     "statsDy": -42.4,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "d4:DMSO:IAA@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "padTop": 20,
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "B"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "without Nanog body: ρ = 0.90, ρ | distance = 0.61, n = 1049#1": {
+      "size": 1.1218,
+      "t": "Distance + cohesin contr.:\nρ = 0.89, n = 1132\nWithout nanog gene body:\nρ = 0.90, n = 1049"
+     },
+     "Δ4C DMSO/IAA, contact prob., ref. 2 kb#1": {
+      "t": "Relative contact probability"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.25], R² = 0.84#1": {
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.25], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.25], R² = 0.84, n = 416 integrations#1": {
+      "lines": "centre",
+      "size": 0.8814,
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.25], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416 · Hill n = 1.87 [1.57–2.35], R² = 0.84#1": {
+      "t": "ρ = 0.86, ρ | distance = 0.54, n = 416 · \nHill n = 1.87 [1.57–2.35], R² = 0.84"
+     },
+     "ρ = 0.86, ρ | distance = 0.54, n = 416#1": {
+      "size": 1.1218,
+      "t": "ρ = 0.86, n = 416"
+     },
+     "ρ = 0.87, ρ | distance = 0.55, n = 416 · Hill n = 1.87 [1.59–2.29], R² = 0.84#1": {
+      "t": "ρ = 0.87, ρ | distance = 0.55, n = 416 · \nHill n = 1.87 [1.59–2.29], R² = 0.84"
+     },
+     "ρ = 0.87, ρ | distance = 0.55, n = 416#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.87, n = 416"
+     },
+     "ρ = 0.89, ρ | distance = 0.59, n = 1132#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.89, n = 1132"
+     },
+     "ρ = 0.89, ρ | distance = 0.66, n = 357 · Hill n = 1.90 [1.51–2.36], R² = 0.85, n = 357 integrations#1": {
+      "t": "ρ = 0.89, ρ | distance = 0.66, n = 357 · \nHill n = 1.90 [1.51–2.36], R² = 0.85, n = 357 integrations"
+     },
+     "ρ = 0.90, ρ | distance = 0.61, n = 1049#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.90, n = 1049"
+     },
+     "ρ = 0.91, ρ | distance = 0.62, n = 933#1": {
+      "size": 1.1218,
+      "t": "Differential (ΔRAD21):\nρ = 0.91, n = 933"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmcdose_jr7js9xw": {
+    "id": "rcmcdose_jr7js9xw",
+    "label": "E",
+    "opts": {
+     "bodyColor": "#ff9999",
+     "bodyStats": "without",
+     "chipKeyDx": 88,
+     "chipKeyDy": 35.9,
+     "chipPal": "greys",
+     "chipRev": true,
+     "colorBy": "body",
+     "colorChip": "H3K36me3",
+     "colorChipBin": 5000,
+     "colorChipCentred": true,
+     "colorChipSource": "bins",
+     "curvesOnTop": true,
+     "errorBars": true,
+     "fitColor": "#000000",
+     "fitWidth": 1,
+     "grid": false,
+     "height": 165,
+     "legend": true,
+     "legendBg": false,
+     "legendDx": 146.5,
+     "legendDy": -65,
+     "legendFloat": true,
+     "legendFrame": false,
+     "legendPos": "top",
+     "otherColor": "#000000",
+     "screens": [
+      "HP2396"
+     ],
+     "shapes": {
+      "in": "cross"
+     },
+     "span": 0.6,
+     "statPartial": false,
+     "statsDx": 5.2,
+     "statsDy": -19.3,
+     "statsFloat": true,
+     "statsLines": 1,
+     "statsPos": "top",
+     "trendWidth": 1,
+     "x": "d4:DMSO:IAA@p2000",
+     "ymin": -0.9
+    },
+    "style": {
+     "ptAlpha": 0.7,
+     "ptColor": "#2c67a7",
+     "ptSize": 0.5,
+     "ptStroke": false
+    },
+    "texts": {
+     "B#1": {
+      "t": "B"
+     },
+     "DMSO contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "E#1": {
+      "t": "E"
+     },
+     "WT contacts (per 1000)#1": {
+      "t": "4C contacts (WT)"
+     },
+     "log2 MFI#1": {
+      "t": "log2 fold-change"
+     },
+     "log2(WT contacts per 1000 + 1)#1": {
+      "t": "log2(WT contacts per 1000)"
+     },
+     "without Nanog body: ρ = 0.91, n = 391 · Hill n = 1.73 [1.39–2.32], R² = 0.87, n = 391 integrations#1": {
+      "size": 1.1218,
+      "t": "Without Nanog body: \nρ = 0.91, n = 391 \n\n\n\n\n\n\n\nHill n = 1.73 [1.39–2.32], R² = 0.87"
+     },
+     "without Nanog body: ρ = 0.91, n = 391 · Hill n = 1.73 [1.40–2.18], R² = 0.87#1": {
+      "t": "without Nanog body: ρ = 0.91, n = 391 · \nHill n = 1.73 [1.40–2.18], R² = 0.87"
+     },
+     "without Nanog body: ρ = 0.91, n = 391 · Hill n = 1.73 [1.40–2.18], R² = 0.87, n = 391 integrations#1": {
+      "size": 1.1218,
+      "t": "without Nanog body: \nρ = 0.91, n = 391 \n\n\n\n\n\n\n\n\nHill n = 1.73 [1.40–2.18], R² = 0.87"
+     },
+     "without Nanog body: ρ = 0.91, n = 391#1": {
+      "size": 1.1218,
+      "t": "without Nanog body: \nρ = 0.91, n = 391"
+     },
+     "Δ4C DMSO/IAA, contact prob., ref. 2 kb#1": {
+      "t": "Contact probability"
+     },
+     "ρ = 0.82, ρ | distance = 0.30, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.82, n = 389"
+     },
+     "ρ = 0.83, ρ | distance = 0.33, n = 389#1": {
+      "size": 1.2821,
+      "t": "ρ = 0.83, n = 389"
+     }
+    },
+    "type": "rcmcdose"
+   },
+   "rcmctracks_ro6yx7e0": {
+    "id": "rcmctracks_ro6yx7e0",
+    "label": "A",
+    "opts": {
+     "cbsSize": 0.7,
+     "chipColors": {
+      "H3K27ac": "#f7ca26"
+     },
+     "chipHeight": 46,
+     "colorB": "#bf1818",
+     "diffAlpha": 0.25,
+     "diffHeight": 60,
+     "diffMax": 2.1,
+     "dmodAlpha": 0.2,
+     "dmodHeight": 70,
+     "dmodMax": 45,
+     "dmodMin": 0,
+     "elements": [
+      "genes",
+      "hop",
+      "profA",
+      "decay",
+      "d4only",
+      "oeB",
+      "chip:H3K27ac",
+      "axis"
+     ],
+     "end": 122850000,
+     "geneRows": 1,
+     "hop": {
+      "bgCtcf": false,
+      "bgGeneOff": [
+       "Aicda",
+       "Apobec1",
+       "Gdf3",
+       "Dppa3",
+       "Slc2a3",
+       "Foxj2",
+       "C3ar1"
+      ],
+      "bgLP": false,
+      "interpMax": 4.3,
+      "interpMin": -0.5,
+      "interpZero": true,
+      "series": [
+       {
+        "ribbon": false,
+        "screen": "HP2396"
+       }
+      ]
+     },
+     "hopHeight": 46,
+     "legendAlign": "start",
+     "legendDx": -1,
+     "legendDy": 0,
+     "modelArrows": false,
+     "nameA": "WT",
+     "nameB": "RAD21-IAA",
+     "oeHeight": 58,
+     "pCap": false,
+     "pRef": 2000,
+     "profBase": true,
+     "profHeight": 110,
+     "singleAlpha": 0.1,
+     "singleFill": false,
+     "singleGap": 0.5,
+     "singleHeight": 46,
+     "singleLog": true,
+     "singleLogMin": 0.05,
+     "singleY": {
+      "d4only": {
+       "max": 50,
+       "maxP": 0.15,
+       "min": 0.2,
+       "minP": 0,
+       "scale": "lin"
+      },
+      "decay": {
+       "max": 50,
+       "maxP": 0.15,
+       "min": 0.2,
+       "minP": 0,
+       "scale": "lin"
+      },
+      "oeB": {
+       "max": 7
+      },
+      "profA": {
+       "max": 50,
+       "maxP": 0.15,
+       "min": 0.11,
+       "minP": 0,
+       "scale": "lin"
+      }
+     },
+     "start": 122550000,
+     "unit": "p",
+     "vpChip": true,
+     "vpColor": "#a6a6a6"
+    },
+    "style": {},
+    "texts": {
+     "122.55#1": {
+      "size": 0.875
+     },
+     "122.60#1": {
+      "hide": true,
+      "size": 0.875
+     },
+     "122.65#1": {
+      "size": 0.875
+     },
+     "122.70#1": {
+      "hide": true,
+      "size": 0.875
+     },
+     "122.75#1": {
+      "size": 0.875
+     },
+     "122.80#1": {
+      "hide": true,
+      "size": 0.875
+     },
+     "122.85#1": {
+      "size": 0.875
+     },
+     "Aicda#1": {
+      "dx": -6,
+      "dy": 0
+     },
+     "B#1": {
+      "t": "C"
+     },
+     "CTCF#1": {
+      "size": 0.8824
+     },
+     "Dppa3#1": {
+      "dx": -11,
+      "dy": 0
+     },
+     "Foxj2#1": {
+      "dx": 3,
+      "dy": 0
+     },
+     "Genomic coordinates (chr6)#1": {
+      "dx": 3,
+      "dy": -2
+     },
+     "H3K27ac#1": {
+      "size": 0.8824
+     },
+     "RAD21#1": {
+      "size": 0.8824
+     },
+     "WT distance decay#1": {
+      "t": "distance decay"
+     },
+     "log2(Fold-Change)#1": {
+      "t": "log2(FC)"
+     }
+    },
+    "type": "rcmctracks"
+   }
+  },
+  "root": {
+   "c": [
+    {
+     "id": "blank_q2h80bqb",
+     "k": "p",
+     "w": 1
+    },
+    {
+     "c": [
+      {
+       "id": "rcmcdose_j3hswve2",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "rcmcdose_jmx09o82",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "rcmcdose_301h4o8f",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "rcmcdose_jnwzrd3x",
+       "k": "p",
+       "w": 1
+      }
+     ],
+     "k": "row",
+     "w": 1
+    }
+   ],
+   "k": "col",
+   "w": 1
+  },
+  "savedIdU": "ufmvqkphm7awrr",
+  "scope": "locus",
+  "theme": "original",
+  "widthMM": 180,
+  "wtColor": "#87ceeb"
+ }
+}

@@ -1,0 +1,910 @@
+sample	gate	name	plot	parent	shape	vertex	x	y
+hp1	cells	Cells	all	all	polygon	1	171.96427545782353	97.73509843065915
+hp1	cells	Cells	all	all	polygon	2	168.81828964809662	81.425193900677883
+hp1	cells	Cells	all	all	polygon	3	167.79120093459446	79.3884437220526
+hp1	cells	Cells	all	all	polygon	4	165.75424125770368	77.343402615617791
+hp1	cells	Cells	all	all	polygon	5	145.35778274621023	66.066195145378728
+hp1	cells	Cells	all	all	polygon	6	132.06981368918707	61.002439952282522
+hp1	cells	Cells	all	all	polygon	7	129.00685437058397	60.000023491473975
+hp1	cells	Cells	all	all	polygon	8	127.98629222483423	60.000093955963862
+hp1	cells	Cells	all	all	polygon	9	124.92160814952111	62.003077376232994
+hp1	cells	Cells	all	all	polygon	10	112.6067540088239	72.080566701481871
+hp1	cells	Cells	all	all	polygon	11	108.48378971997663	76.143538122974405
+hp1	cells	Cells	all	all	polygon	12	102.27846705205901	84.307619898440464
+hp1	cells	Cells	all	all	polygon	13	100.19832894179673	88.40223456570385
+hp1	cells	Cells	all	all	polygon	14	90.010011606264683	115.14114878770071
+hp1	cells	Cells	all	all	polygon	15	87.050026913529322	123.31233177068844
+hp1	cells	Cells	all	all	polygon	16	86.11020724209024	131.4563648189457
+hp1	cells	Cells	all	all	polygon	17	85.212307462139634	143.61606855608699
+hp1	cells	Cells	all	all	polygon	18	84.337486742918301	159.74905018803216
+hp1	cells	Cells	all	all	polygon	19	96.475252109951953	161.85125768830017
+hp1	cells	Cells	all	all	polygon	20	106.61137880016241	161.92139761397391
+hp1	cells	Cells	all	all	polygon	21	114.73814379006909	160.96510689839033
+hp1	cells	Cells	all	all	polygon	22	135.13251904497639	157.9911804592094
+hp1	cells	Cells	all	all	polygon	23	147.4221383394142	149.90653142383294
+hp1	cells	Cells	all	all	polygon	24	154.59331738739181	144.80496861915145
+hp1	cells	Cells	all	all	polygon	25	174.91957194370696	129.39292167202512
+hp1	cells	Cells	all	all	polygon	26	176.93878131118143	127.34451364236627
+hp1	cells	Cells	all	all	polygon	27	176.95111060691968	125.3088504709481
+hp1	sca	Single cells (FSC)	cells	cells	polygon	1	292	47
+hp1	sca	Single cells (FSC)	cells	cells	polygon	2	325	47
+hp1	sca	Single cells (FSC)	cells	cells	polygon	3	325	170
+hp1	sca	Single cells (FSC)	cells	cells	polygon	4	292	170
+hp1	scb	Single cells (SSC)	sca	sca	polygon	1	516	27
+hp1	scb	Single cells (SSC)	sca	sca	polygon	2	555	27
+hp1	scb	Single cells (SSC)	sca	sca	polygon	3	555	175
+hp1	scb	Single cells (SSC)	sca	sca	polygon	4	516	175
+hp1	mch	mCherry	scb	scb	polygon	1	741	42
+hp1	mch	mCherry	scb	scb	polygon	2	896	42
+hp1	mch	mCherry	scb	scb	polygon	3	896	93
+hp1	mch	mCherry	scb	scb	polygon	4	741	93
+hp1	P1	P1	big	mch	polygon	1	100	568.03172764587703
+hp1	P1	P1	big	mch	polygon	2	378	521.05759619753894
+hp1	P1	P1	big	mch	polygon	3	378	498.70484705523018
+hp1	P1	P1	big	mch	polygon	4	104	544.79563849718602
+hp1	P2	P2	big	mch	polygon	1	103	544.36326414587847
+hp1	P2	P2	big	mch	polygon	2	381	497.43349961654451
+hp1	P2	P2	big	mch	polygon	3	381	474.06779347506159
+hp1	P2	P2	big	mch	polygon	4	108	521.04669927856366
+hp1	P3	P3	big	mch	polygon	1	103	519.45928552120756
+hp1	P3	P3	big	mch	polygon	2	381	472.44426203102779
+hp1	P3	P3	big	mch	polygon	3	381	450.11779347506098
+hp1	P3	P3	big	mch	polygon	4	108	497.09669927856294
+hp1	P4	P4	big	mch	polygon	1	104	494.29567851424696
+hp1	P4	P4	big	mch	polygon	2	382	447.30073200898602
+hp1	P4	P4	big	mch	polygon	3	382	424.77493328449589
+hp1	P4	P4	big	mch	polygon	4	109	471.7321839907998
+hp1	P5	P5	big	mch	polygon	1	104	469.49363455505852
+hp1	P5	P5	big	mch	polygon	2	382	421.49213056949679
+hp1	P5	P5	big	mch	polygon	3	382	400.22493328449605
+hp1	P5	P5	big	mch	polygon	4	109	447.18218399080007
+hp1	P6	P6	big	mch	polygon	1	101	445.70775462689664
+hp1	P6	P6	big	mch	polygon	2	379	397.68518312845498
+hp1	P6	P6	big	mch	polygon	3	379	374.61779347506047
+hp1	P6	P6	big	mch	polygon	4	106	421.5966992785622
+hp1	P7	P7	big	mch	polygon	1	103	416.94363455505857
+hp1	P7	P7	big	mch	polygon	2	381	368.94213056949678
+hp1	P7	P7	big	mch	polygon	3	381	347.86779347506052
+hp1	P7	P7	big	mch	polygon	4	108	394.84669927856226
+hp1	P8	P8	big	mch	polygon	1	105	393.28172764587697
+hp1	P8	P8	big	mch	polygon	2	383	346.30759619753894
+hp1	P8	P8	big	mch	polygon	3	383	327.38176967914444
+hp1	P8	P8	big	mch	polygon	4	110	373.33272307447879
+hp2	cells	Cells	all	all	polygon	1	168.80815242437308	81.411026605881105
+hp2	cells	Cells	all	all	polygon	2	167.77670465490408	78.370135031097675
+hp2	cells	Cells	all	all	polygon	3	147.46900997748924	67.116807132606041
+hp2	cells	Cells	all	all	polygon	4	145.43213027924028	66.098188810357883
+hp2	cells	Cells	all	all	polygon	5	130.1512701813545	60.011507545687387
+hp2	cells	Cells	all	all	polygon	6	128.11575573086427	60.006722289200006
+hp2	cells	Cells	all	all	polygon	7	124.04602837473215	63.001059867299588
+hp2	cells	Cells	all	all	polygon	8	118.94542558286993	67.001490293990628
+hp2	cells	Cells	all	all	polygon	9	112.80274742167487	72.019647297987049
+hp2	cells	Cells	all	all	polygon	10	108.69089605214482	76.048971740998013
+hp2	cells	Cells	all	all	polygon	11	102.48287068146847	84.144092722361165
+hp2	cells	Cells	all	all	polygon	12	101.43720902291798	86.173400752410785
+hp2	cells	Cells	all	all	polygon	13	95.119742579958725	101.52550355695509
+hp2	cells	Cells	all	all	polygon	14	90.000346810010427	114.97366561670206
+hp2	cells	Cells	all	all	polygon	15	87.02214268629514	123.20927272644548
+hp2	cells	Cells	all	all	polygon	16	86.084332987748965	131.40193770994429
+hp2	cells	Cells	all	all	polygon	17	85.205213245270542	143.60688879912766
+hp2	cells	Cells	all	all	polygon	18	84.326589254893534	156.73926853603757
+hp2	cells	Cells	all	all	polygon	19	84.335672491577128	157.74744161079823
+hp2	cells	Cells	all	all	polygon	20	88.397428320601307	159.79806476628571
+hp2	cells	Cells	all	all	polygon	21	92.456520093968336	160.83942217729805
+hp2	cells	Cells	all	all	polygon	22	98.552531090962617	161.8942994886753
+hp2	cells	Cells	all	all	polygon	23	112.81670632678218	162.98305820242666
+hp2	cells	Cells	all	all	polygon	24	117.92031133634511	161.99681980161157
+hp2	cells	Cells	all	all	polygon	25	133.27257874585405	156.96213347686725
+hp2	cells	Cells	all	all	polygon	26	138.39429396823277	154.91898436690471
+hp2	cells	Cells	all	all	polygon	27	148.63391275713477	148.77340456188324
+hp2	cells	Cells	all	all	polygon	28	154.75424960107003	144.65658780013467
+hp2	cells	Cells	all	all	polygon	29	161.86169827330144	139.50742101433556
+hp2	cells	Cells	all	all	polygon	30	175.97489505267191	128.22266485190934
+hp2	cells	Cells	all	all	polygon	31	176.99828049291608	119.05861789371215
+hp2	sca	Single cells (FSC)	cells	cells	polygon	1	292	47
+hp2	sca	Single cells (FSC)	cells	cells	polygon	2	325	47
+hp2	sca	Single cells (FSC)	cells	cells	polygon	3	325	170
+hp2	sca	Single cells (FSC)	cells	cells	polygon	4	292	170
+hp2	scb	Single cells (SSC)	sca	sca	polygon	1	516	27
+hp2	scb	Single cells (SSC)	sca	sca	polygon	2	555	27
+hp2	scb	Single cells (SSC)	sca	sca	polygon	3	555	175
+hp2	scb	Single cells (SSC)	sca	sca	polygon	4	516	175
+hp2	mch	mCherry	scb	scb	polygon	1	741	42
+hp2	mch	mCherry	scb	scb	polygon	2	896	42
+hp2	mch	mCherry	scb	scb	polygon	3	896	93
+hp2	mch	mCherry	scb	scb	polygon	4	741	93
+hp2	P1	P1	big	mch	polygon	1	100	567.68172764587712
+hp2	P1	P1	big	mch	polygon	2	378	520.70759619753903
+hp2	P1	P1	big	mch	polygon	3	378	498.65484705523022
+hp2	P1	P1	big	mch	polygon	4	104	544.74563849718606
+hp2	P2	P2	big	mch	polygon	1	103	544.86326414587847
+hp2	P2	P2	big	mch	polygon	2	381	497.93349961654451
+hp2	P2	P2	big	mch	polygon	3	381	474.3677934750616
+hp2	P2	P2	big	mch	polygon	4	108	521.34669927856373
+hp2	P3	P3	big	mch	polygon	1	103	519.00928552120752
+hp2	P3	P3	big	mch	polygon	2	381	471.9942620310278
+hp2	P3	P3	big	mch	polygon	3	381	449.96779347506094
+hp2	P3	P3	big	mch	polygon	4	108	496.9466992785629
+hp2	P4	P4	big	mch	polygon	1	104	493.74567851424695
+hp2	P4	P4	big	mch	polygon	2	382	446.75073200898601
+hp2	P4	P4	big	mch	polygon	3	382	424.37493328449591
+hp2	P4	P4	big	mch	polygon	4	109	471.33218399079982
+hp2	P5	P5	big	mch	polygon	1	104	469.79363455505853
+hp2	P5	P5	big	mch	polygon	2	382	421.79213056949681
+hp2	P5	P5	big	mch	polygon	3	382	400.27493328449606
+hp2	P5	P5	big	mch	polygon	4	109	447.23218399080008
+hp2	P6	P6	big	mch	polygon	1	101	445.50775462689666
+hp2	P6	P6	big	mch	polygon	2	379	397.48518312845499
+hp2	P6	P6	big	mch	polygon	3	379	375.21779347506043
+hp2	P6	P6	big	mch	polygon	4	106	422.19669927856216
+hp2	P7	P7	big	mch	polygon	1	103	419.14363455505855
+hp2	P7	P7	big	mch	polygon	2	381	371.14213056949677
+hp2	P7	P7	big	mch	polygon	3	381	350.06779347506051
+hp2	P7	P7	big	mch	polygon	4	108	397.04669927856224
+hp2	P8	P8	big	mch	polygon	1	105	393.18172764587695
+hp2	P8	P8	big	mch	polygon	2	383	346.20759619753892
+hp2	P8	P8	big	mch	polygon	3	383	326.58176967914443
+hp2	P8	P8	big	mch	polygon	4	110	372.53272307447878
+hp3	cells	Cells	all	all	polygon	1	160.98733843878821	101.84137211061338
+hp3	cells	Cells	all	all	polygon	2	157.86321751973864	86.495167836190788
+hp3	cells	Cells	all	all	polygon	3	156.82469313036461	83.434419554148647
+hp3	cells	Cells	all	all	polygon	4	155.805890561365	82.40793547386896
+hp3	cells	Cells	all	all	polygon	5	152.75514121804662	80.344437843673802
+hp3	cells	Cells	all	all	polygon	6	142.55355706194888	75.16718874937564
+hp3	cells	Cells	all	all	polygon	7	123.06035488728935	66.001823017907
+hp3	cells	Cells	all	all	polygon	8	119.98819337521172	65.000069700623527
+hp3	cells	Cells	all	all	polygon	9	116.91762874119395	65.003398286313583
+hp3	cells	Cells	all	all	polygon	10	113.84469810914743	66.012132942801713
+hp3	cells	Cells	all	all	polygon	11	100.45940409049042	77.158717608277982
+hp3	cells	Cells	all	all	polygon	12	98.395684504179428	79.203254882970015
+hp3	cells	Cells	all	all	polygon	13	94.262430396102616	84.324728884516261
+hp3	cells	Cells	all	all	polygon	14	90.137979122392167	90.493127228420946
+hp3	cells	Cells	all	all	polygon	15	79.032901673648823	119.25440288357007
+hp3	cells	Cells	all	all	polygon	16	76.080939053926272	127.39411543664524
+hp3	cells	Cells	all	all	polygon	17	75.142114778902226	135.5138413640629
+hp3	cells	Cells	all	all	polygon	18	74.246122061719333	148.6570145007332
+hp3	cells	Cells	all	all	polygon	19	74.360188056151287	163.7685315065165
+hp3	cells	Cells	all	all	polygon	20	88.514054830487794	165.87398929754761
+hp3	cells	Cells	all	all	polygon	21	115.91321033582217	160.99622665804119
+hp3	cells	Cells	all	all	polygon	22	132.23933253118406	155.97093765995405
+hp3	cells	Cells	all	all	polygon	23	144.51948833608461	147.85447754135029
+hp3	cells	Cells	all	all	polygon	24	159.81219558216526	136.58338523833848
+hp3	cells	Cells	all	all	polygon	25	165.89116877758158	131.45367191875155
+hp3	cells	Cells	all	all	polygon	26	163.97515885585645	118.22150667223526
+hp3	sca	Single cells (FSC)	cells	cells	polygon	1	281	46
+hp3	sca	Single cells (FSC)	cells	cells	polygon	2	314	46
+hp3	sca	Single cells (FSC)	cells	cells	polygon	3	314	169
+hp3	sca	Single cells (FSC)	cells	cells	polygon	4	281	169
+hp3	scb	Single cells (SSC)	sca	sca	polygon	1	510	28
+hp3	scb	Single cells (SSC)	sca	sca	polygon	2	549	28
+hp3	scb	Single cells (SSC)	sca	sca	polygon	3	549	176
+hp3	scb	Single cells (SSC)	sca	sca	polygon	4	510	176
+hp3	mch	mCherry	scb	scb	polygon	1	741	42
+hp3	mch	mCherry	scb	scb	polygon	2	896	42
+hp3	mch	mCherry	scb	scb	polygon	3	896	93
+hp3	mch	mCherry	scb	scb	polygon	4	741	93
+hp3	P1	P1	big	mch	polygon	1	100	568.19675068276797
+hp3	P1	P1	big	mch	polygon	2	399	517.62818058845914
+hp3	P1	P1	big	mch	polygon	3	399	495.07234114179562
+hp3	P1	P1	big	mch	polygon	4	104	544.695638497186
+hp3	P2	P2	big	mch	polygon	1	103	541.7132641458785
+hp3	P2	P2	big	mch	polygon	2	381	494.78349961654447
+hp3	P2	P2	big	mch	polygon	3	381	472.91779347506156
+hp3	P2	P2	big	mch	polygon	4	108	519.89669927856369
+hp3	P3	P3	big	mch	polygon	1	103	518.65928552120749
+hp3	P3	P3	big	mch	polygon	2	381	471.64426203102778
+hp3	P3	P3	big	mch	polygon	3	381	449.41779347506093
+hp3	P3	P3	big	mch	polygon	4	108	496.39669927856289
+hp3	P4	P4	big	mch	polygon	1	104	493.64567851424692
+hp3	P4	P4	big	mch	polygon	2	382	446.65073200898598
+hp3	P4	P4	big	mch	polygon	3	382	423.8249332844959
+hp3	P4	P4	big	mch	polygon	4	109	470.78218399079981
+hp3	P5	P5	big	mch	polygon	1	104	469.44363455505851
+hp3	P5	P5	big	mch	polygon	2	382	421.44213056949678
+hp3	P5	P5	big	mch	polygon	3	382	400.02493328449606
+hp3	P5	P5	big	mch	polygon	4	109	446.98218399080008
+hp3	P6	P6	big	mch	polygon	1	101	445.30775462689667
+hp3	P6	P6	big	mch	polygon	2	379	397.285183128455
+hp3	P6	P6	big	mch	polygon	3	379	374.76779347506044
+hp3	P6	P6	big	mch	polygon	4	106	421.74669927856218
+hp3	P7	P7	big	mch	polygon	1	103	418.79363455505859
+hp3	P7	P7	big	mch	polygon	2	381	370.79213056949681
+hp3	P7	P7	big	mch	polygon	3	381	349.41779347506048
+hp3	P7	P7	big	mch	polygon	4	108	396.39669927856221
+hp3	P8	P8	big	mch	polygon	1	105	393.18172764587695
+hp3	P8	P8	big	mch	polygon	2	383	346.20759619753892
+hp3	P8	P8	big	mch	polygon	3	383	323.23176967914441
+hp3	P8	P8	big	mch	polygon	4	110	369.18272307447876
+cm2562	cells	Cells	all	all	polygon	1	164.99894955747391	116.95417662580395
+cm2562	cells	Cells	all	all	polygon	2	156.74111382934026	82.328620605052109
+cm2562	cells	Cells	all	all	polygon	3	138.43699596668608	73.100536534871992
+cm2562	cells	Cells	all	all	polygon	4	127.21330218246064	68.023013726320826
+cm2562	cells	Cells	all	all	polygon	5	120.07423072802925	65.002758906273783
+cm2562	cells	Cells	all	all	polygon	6	117.01770939943242	64.000156823710967
+cm2562	cells	Cells	all	all	polygon	7	113.96094934953675	66.000762767557973
+cm2562	cells	Cells	all	all	polygon	8	106.80797060319098	72.018610826042405
+cm2562	cells	Cells	all	all	polygon	9	94.47601373957913	84.148273283916637
+cm2562	cells	Cells	all	all	polygon	10	89.281397858233404	93.304578572483948
+cm2562	cells	Cells	all	all	polygon	11	79.000015397506658	118.99445069587962
+cm2562	cells	Cells	all	all	polygon	12	76.01938069977264	127.19592291346756
+cm2562	cells	Cells	all	all	polygon	13	75.077879820189608	136.38690357194841
+cm2562	cells	Cells	all	all	polygon	14	74.172069222719927	147.56083030234859
+cm2562	cells	Cells	all	all	polygon	15	73.30753674918185	163.72145314904461
+cm2562	cells	Cells	all	all	polygon	16	78.362798514933132	164.77069726055603
+cm2562	cells	Cells	all	all	polygon	17	91.518849749103737	163.87663814431181
+cm2562	cells	Cells	all	all	polygon	18	103.7292023164693	162.96263628364736
+cm2562	cells	Cells	all	all	polygon	19	113.95006238305611	160.99875233887784
+cm2562	cells	Cells	all	all	polygon	20	124.20606266729538	157.97853879695549
+cm2562	cells	Cells	all	all	polygon	21	139.5976650984546	150.80174586378055
+cm2562	cells	Cells	all	all	polygon	22	146.74531938439168	146.66670759351459
+cm2562	cells	Cells	all	all	polygon	23	163.95943054231836	133.28194509122645
+cm2562	cells	Cells	all	all	polygon	24	165.97216336029661	131.23430407784926
+cm2562	cells	Cells	all	all	polygon	25	165.98054985194202	129.19627019095245
+cm2562	sca	Single cells (FSC)	cells	cells	polygon	1	281	46
+cm2562	sca	Single cells (FSC)	cells	cells	polygon	2	314	46
+cm2562	sca	Single cells (FSC)	cells	cells	polygon	3	314	169
+cm2562	sca	Single cells (FSC)	cells	cells	polygon	4	281	169
+cm2562	scb	Single cells (SSC)	sca	sca	polygon	1	516	27
+cm2562	scb	Single cells (SSC)	sca	sca	polygon	2	555	27
+cm2562	scb	Single cells (SSC)	sca	sca	polygon	3	555	175
+cm2562	scb	Single cells (SSC)	sca	sca	polygon	4	516	175
+cm2562	mch	mCherry	scb	scb	polygon	1	741	42
+cm2562	mch	mCherry	scb	scb	polygon	2	896	42
+cm2562	mch	mCherry	scb	scb	polygon	3	896	93
+cm2562	mch	mCherry	scb	scb	polygon	4	741	93
+cm2562	P1	P1	big	mch	polygon	1	100	565.98172764587707
+cm2562	P1	P1	big	mch	polygon	2	378	519.00759619753899
+cm2562	P1	P1	big	mch	polygon	3	378	497.95484705523018
+cm2562	P1	P1	big	mch	polygon	4	104	544.04563849718602
+cm2562	P2	P2	big	mch	polygon	1	103	544.06326414587852
+cm2562	P2	P2	big	mch	polygon	2	381	497.1334996165445
+cm2562	P2	P2	big	mch	polygon	3	381	474.26779347506158
+cm2562	P2	P2	big	mch	polygon	4	108	521.24669927856371
+cm2562	P3	P3	big	mch	polygon	1	103	519.20928552120756
+cm2562	P3	P3	big	mch	polygon	2	381	472.19426203102779
+cm2562	P3	P3	big	mch	polygon	3	381	450.01779347506096
+cm2562	P3	P3	big	mch	polygon	4	108	496.99669927856291
+cm2562	P4	P4	big	mch	polygon	1	104	494.09567851424697
+cm2562	P4	P4	big	mch	polygon	2	382	447.10073200898603
+cm2562	P4	P4	big	mch	polygon	3	382	425.3249332844959
+cm2562	P4	P4	big	mch	polygon	4	109	472.28218399079981
+cm2562	P5	P5	big	mch	polygon	1	104	469.54363455505853
+cm2562	P5	P5	big	mch	polygon	2	382	421.54213056949681
+cm2562	P5	P5	big	mch	polygon	3	382	400.07493328449607
+cm2562	P5	P5	big	mch	polygon	4	109	447.03218399080009
+cm2562	P6	P6	big	mch	polygon	1	101	446.25775462689666
+cm2562	P6	P6	big	mch	polygon	2	379	398.23518312845499
+cm2562	P6	P6	big	mch	polygon	3	379	375.06779347506045
+cm2562	P6	P6	big	mch	polygon	4	106	422.04669927856219
+cm2562	P7	P7	big	mch	polygon	1	103	418.8436345550586
+cm2562	P7	P7	big	mch	polygon	2	381	370.84213056949682
+cm2562	P7	P7	big	mch	polygon	3	381	349.46779347506049
+cm2562	P7	P7	big	mch	polygon	4	108	396.44669927856222
+cm2562	P8	P8	big	mch	polygon	1	105	393.13172764587694
+cm2562	P8	P8	big	mch	polygon	2	383	346.15759619753891
+cm2562	P8	P8	big	mch	polygon	3	383	324.53176967914442
+cm2562	P8	P8	big	mch	polygon	4	110	370.48272307447877
+hp3r2	cells	Cells	all	all	polygon	1	167.99644243075937	108.91572377451288
+hp3r2	cells	Cells	all	all	polygon	2	165.93572379640625	97.647266422297122
+hp3r2	cells	Cells	all	all	polygon	3	163.82922026904271	87.441078050700497
+hp3r2	cells	Cells	all	all	polygon	4	162.77827361267799	83.372074698862079
+hp3r2	cells	Cells	all	all	polygon	5	144.41782540794128	74.091472659476509
+hp3r2	cells	Cells	all	all	polygon	6	131.09632419486019	68.004649986444704
+hp3r2	cells	Cells	all	all	polygon	7	128.02701716134791	67.000365030127142
+hp3r2	cells	Cells	all	all	polygon	8	121.89485913598479	66.005542661189466
+hp3r2	cells	Cells	all	all	polygon	9	113.69102309338805	72.048930459335111
+hp3r2	cells	Cells	all	all	polygon	10	107.52043312965365	77.122494662770521
+hp3r2	cells	Cells	all	all	polygon	11	100.301067052199	85.284812797598974
+hp3r2	cells	Cells	all	all	polygon	12	96.174828601912651	91.43511756641
+hp3r2	cells	Cells	all	all	polygon	13	90.011185536446646	106.85084921499474
+hp3r2	cells	Cells	all	all	polygon	14	85.016910280228558	120.1831245556437
+hp3r2	cells	Cells	all	all	polygon	15	82.057966484647906	128.33551878628978
+hp3r2	cells	Cells	all	all	polygon	16	80.21046216991131	148.61370189413009
+hp3r2	cells	Cells	all	all	polygon	17	79.320997112935743	163.7341356001165
+hp3r2	cells	Cells	all	all	polygon	18	95.480053053104257	163.85419855561443
+hp3r2	cells	Cells	all	all	polygon	19	115.77873311836609	160.97521329312721
+hp3r2	cells	Cells	all	all	polygon	20	123.93871192252962	158.99812011880334
+hp3r2	cells	Cells	all	all	polygon	21	145.43568606767971	150.90009868927234
+hp3r2	cells	Cells	all	all	polygon	22	160.76898015065606	140.63927265536466
+hp3r2	cells	Cells	all	all	polygon	23	167.87169133166174	135.49005532576007
+hp3r2	cells	Cells	all	all	polygon	24	170.92609235976954	130.37729688731352
+hp3r2	cells	Cells	all	all	polygon	25	169.97985972509909	121.19968705298228
+hp3r2	sca	Single cells (FSC)	cells	cells	polygon	1	290	45
+hp3r2	sca	Single cells (FSC)	cells	cells	polygon	2	332	45
+hp3r2	sca	Single cells (FSC)	cells	cells	polygon	3	332	168
+hp3r2	sca	Single cells (FSC)	cells	cells	polygon	4	290	168
+hp3r2	scb	Single cells (SSC)	sca	sca	polygon	1	507	28
+hp3r2	scb	Single cells (SSC)	sca	sca	polygon	2	550	28
+hp3r2	scb	Single cells (SSC)	sca	sca	polygon	3	550	176
+hp3r2	scb	Single cells (SSC)	sca	sca	polygon	4	507	176
+hp3r2	mch	mCherry	scb	scb	polygon	1	741	42
+hp3r2	mch	mCherry	scb	scb	polygon	2	896	42
+hp3r2	mch	mCherry	scb	scb	polygon	3	896	93
+hp3r2	mch	mCherry	scb	scb	polygon	4	741	93
+hp3r2	P1	P1	big	mch	polygon	1	100	567.99675068276792
+hp3r2	P1	P1	big	mch	polygon	2	399	517.4281805884591
+hp3r2	P1	P1	big	mch	polygon	3	399	495.32234114179562
+hp3r2	P1	P1	big	mch	polygon	4	104	544.945638497186
+hp3r2	P2	P2	big	mch	polygon	1	103	543.91326414587854
+hp3r2	P2	P2	big	mch	polygon	2	381	496.98349961654452
+hp3r2	P2	P2	big	mch	polygon	3	381	473.91779347506156
+hp3r2	P2	P2	big	mch	polygon	4	108	520.89669927856369
+hp3r2	P3	P3	big	mch	polygon	1	103	519.20928552120756
+hp3r2	P3	P3	big	mch	polygon	2	381	472.19426203102779
+hp3r2	P3	P3	big	mch	polygon	3	381	449.76779347506096
+hp3r2	P3	P3	big	mch	polygon	4	108	496.74669927856291
+hp3r2	P4	P4	big	mch	polygon	1	104	494.04567851424696
+hp3r2	P4	P4	big	mch	polygon	2	382	447.05073200898602
+hp3r2	P4	P4	big	mch	polygon	3	382	424.77493328449589
+hp3r2	P4	P4	big	mch	polygon	4	109	471.7321839907998
+hp3r2	P5	P5	big	mch	polygon	1	104	469.29363455505853
+hp3r2	P5	P5	big	mch	polygon	2	382	421.29213056949681
+hp3r2	P5	P5	big	mch	polygon	3	382	400.27493328449606
+hp3r2	P5	P5	big	mch	polygon	4	109	447.23218399080008
+hp3r2	P6	P6	big	mch	polygon	1	101	445.10775462689668
+hp3r2	P6	P6	big	mch	polygon	2	379	397.08518312845501
+hp3r2	P6	P6	big	mch	polygon	3	379	375.01779347506044
+hp3r2	P6	P6	big	mch	polygon	4	106	421.99669927856218
+hp3r2	P7	P7	big	mch	polygon	1	103	418.94363455505857
+hp3r2	P7	P7	big	mch	polygon	2	381	370.94213056949678
+hp3r2	P7	P7	big	mch	polygon	3	381	348.7677934750605
+hp3r2	P7	P7	big	mch	polygon	4	108	395.74669927856223
+hp3r2	P8	P8	big	mch	polygon	1	105	393.08172764587698
+hp3r2	P8	P8	big	mch	polygon	2	383	346.10759619753895
+hp3r2	P8	P8	big	mch	polygon	3	383	325.83176967914443
+hp3r2	P8	P8	big	mch	polygon	4	110	371.78272307447878
+gfp	cells	Cells	all	all	polygon	1	169.87777266689636	87.520922610375251
+gfp	cells	Cells	all	all	polygon	2	168.82437929209448	81.433962207299018
+gfp	cells	Cells	all	all	polygon	3	152.60690366026546	73.205224593261477
+gfp	cells	Cells	all	all	polygon	4	139.36266392798979	68.068080005936665
+gfp	cells	Cells	all	all	polygon	5	130.17424408885222	65.015297508127432
+gfp	cells	Cells	all	all	polygon	6	128.13398950087551	65.009017248558223
+gfp	cells	Cells	all	all	polygon	7	117.91423850017276	72.003684304476039
+gfp	cells	Cells	all	all	polygon	8	107.59924876519224	82.083813093413767
+gfp	cells	Cells	all	all	polygon	9	105.51401035684681	85.126035431640489
+gfp	cells	Cells	all	all	polygon	10	102.37135379955079	90.222308573622698
+gfp	cells	Cells	all	all	polygon	11	96.060157932411215	104.6583907378445
+gfp	cells	Cells	all	all	polygon	12	91.009447084345268	118.13713103692422
+gfp	cells	Cells	all	all	polygon	13	88.062644865785742	126.34837530389247
+gfp	cells	Cells	all	all	polygon	14	86.267535155374091	146.68080485558428
+gfp	cells	Cells	all	all	polygon	15	86.308737821074132	150.72260404094266
+gfp	cells	Cells	all	all	polygon	16	87.367834407645489	155.77483331358627
+gfp	cells	Cells	all	all	polygon	17	97.545407202410601	160.89069938159844
+gfp	cells	Cells	all	all	polygon	18	98.560941895460331	160.89845866952132
+gfp	cells	Cells	all	all	polygon	19	120.98816650909119	158.99992998179519
+gfp	cells	Cells	all	all	polygon	20	135.31169949917091	155.95018073134358
+gfp	cells	Cells	all	all	polygon	21	151.67653755339325	146.73640813333955
+gfp	cells	Cells	all	all	polygon	22	156.78635274704598	141.61777775713702
+gfp	cells	Cells	all	all	polygon	23	174.98833380180514	122.15230330334363
+gfp	sca	Single cells (FSC)	cells	cells	polygon	1	296	39
+gfp	sca	Single cells (FSC)	cells	cells	polygon	2	329	39
+gfp	sca	Single cells (FSC)	cells	cells	polygon	3	329	162
+gfp	sca	Single cells (FSC)	cells	cells	polygon	4	296	162
+gfp	scb	Single cells (SSC)	sca	sca	polygon	1	515	29
+gfp	scb	Single cells (SSC)	sca	sca	polygon	2	554	29
+gfp	scb	Single cells (SSC)	sca	sca	polygon	3	554	177
+gfp	scb	Single cells (SSC)	sca	sca	polygon	4	515	177
+gfp	mch	mCherry	scb	scb	polygon	1	761	43
+gfp	mch	mCherry	scb	scb	polygon	2	896	43
+gfp	mch	mCherry	scb	scb	polygon	3	896	96
+gfp	mch	mCherry	scb	scb	polygon	4	761	96
+gfp	P9	P9	hist	mch	interval	1	591	
+gfp	P9	P9	hist	mch	interval	2	700.95000000000005	
+gfp	P10	P10	hist	mch	interval	1	703.89999999999998	
+gfp	P10	P10	hist	mch	interval	2	739.29999999999995	
+gfp	P11	P11	hist	mch	interval	1	740.95000000000005	
+gfp	P11	P11	hist	mch	interval	2	781.95000000000005	
+gfp	P12	P12	hist	mch	interval	1	783.79999999999995	
+gfp	P12	P12	hist	mch	interval	2	827.54999999999995	
+gfp	P13	P13	hist	mch	interval	1	827.54999999999995	
+gfp	P13	P13	hist	mch	interval	2	872.85000000000002	
+gfp	P14	P14	hist	mch	interval	1	875	
+gfp	P14	P14	hist	mch	interval	2	1091	
+h2715_1	cells	Cells	all	all	polygon	1	174.93163936787079	96.636615784281545
+h2715_1	cells	Cells	all	all	polygon	2	171.71082505665814	77.296631150229871
+h2715_1	cells	Cells	all	all	polygon	3	169.65720638368794	74.246289333205482
+h2715_1	cells	Cells	all	all	polygon	4	162.54121449626058	72.15911542466435
+h2715_1	cells	Cells	all	all	polygon	5	134.93867172658562	72.001882350181091
+h2715_1	cells	Cells	all	all	polygon	6	128.7757173002002	74.025475874813509
+h2715_1	cells	Cells	all	all	polygon	7	116.38789817123657	84.209221047811411
+h2715_1	cells	Cells	all	all	polygon	8	112.26240229028028	88.324759584580264
+h2715_1	cells	Cells	all	all	polygon	9	102.02180710654555	103.79230150892406
+h2715_1	cells	Cells	all	all	polygon	10	86.081689361052355	133.39586054412578
+h2715_1	cells	Cells	all	all	polygon	11	86.146225451138932	142.52064289077742
+h2715_1	cells	Cells	all	all	polygon	12	88.219316539367881	150.62492666313375
+h2715_1	cells	Cells	all	all	polygon	13	101.47760101186883	169.85270117696618
+h2715_1	cells	Cells	all	all	polygon	14	162.51794552138998	152.85541360573237
+h2715_1	cells	Cells	all	all	polygon	15	178.8263032328459	139.56322550314098
+h2715_1	cells	Cells	all	all	polygon	16	179.86907285025674	135.4946841223919
+h2715_1	cells	Cells	all	all	polygon	17	178.96094457077993	123.27674091112186
+h2715_1	sca	Single cells (FSC)	cells	cells	polygon	1	293	43
+h2715_1	sca	Single cells (FSC)	cells	cells	polygon	2	336	43
+h2715_1	sca	Single cells (FSC)	cells	cells	polygon	3	336	166
+h2715_1	sca	Single cells (FSC)	cells	cells	polygon	4	293	166
+h2715_1	scb	Single cells (SSC)	sca	sca	polygon	1	506	29
+h2715_1	scb	Single cells (SSC)	sca	sca	polygon	2	545	29
+h2715_1	scb	Single cells (SSC)	sca	sca	polygon	3	545	177
+h2715_1	scb	Single cells (SSC)	sca	sca	polygon	4	506	177
+h2715_1	mch	mCherry	scb	scb	polygon	1	741	40
+h2715_1	mch	mCherry	scb	scb	polygon	2	896	40
+h2715_1	mch	mCherry	scb	scb	polygon	3	896	92
+h2715_1	mch	mCherry	scb	scb	polygon	4	741	92
+h2715_1	P1	P1	big	mch	polygon	1	97	529.03513082037591
+h2715_1	P1	P1	big	mch	polygon	2	355	491.95337492675134
+h2715_1	P1	P1	big	mch	polygon	3	359	442.52139197138848
+h2715_1	P1	P1	big	mch	polygon	4	100	481.93601234174326
+h2715_1	P2	P2	big	mch	polygon	1	100	482.68601234174326
+h2715_1	P2	P2	big	mch	polygon	2	359	443.27139197138848
+h2715_1	P2	P2	big	mch	polygon	3	362	424.12862044934371
+h2715_1	P2	P2	big	mch	polygon	4	102	463.17712893936448
+h2715_1	P3	P3	big	mch	polygon	1	102	462.92712893936448
+h2715_1	P3	P3	big	mch	polygon	2	362	423.87862044934371
+h2715_1	P3	P3	big	mch	polygon	3	361	407.89725274342652
+h2715_1	P3	P3	big	mch	polygon	4	101	447.35850278054664
+h2715_1	P4	P4	big	mch	polygon	1	101	446.70850278054661
+h2715_1	P4	P4	big	mch	polygon	2	361	407.24725274342649
+h2715_1	P4	P4	big	mch	polygon	3	360	390.30009158476139
+h2715_1	P4	P4	big	mch	polygon	4	105	428.85696091233473
+h2715_1	P5	P5	big	mch	polygon	1	100	428.67348146076301
+h2715_1	P5	P5	big	mch	polygon	2	360	388.24535636242888
+h2715_1	P5	P5	big	mch	polygon	3	361	371.85576330153009
+h2715_1	P5	P5	big	mch	polygon	4	102	410.47631070381368
+h2715_1	P6	P6	big	mch	polygon	1	101	409.13757502671945
+h2715_1	P6	P6	big	mch	polygon	2	360	369.39847015477125
+h2715_1	P6	P6	big	mch	polygon	3	363	351.47376042343046
+h2715_1	P6	P6	big	mch	polygon	4	106	391.85287749339068
+h2715_1	P7	P7	big	mch	polygon	1	106	390.75287749339066
+h2715_1	P7	P7	big	mch	polygon	2	363	350.37376042343044
+h2715_1	P7	P7	big	mch	polygon	3	368	334.4157953898395
+h2715_1	P7	P7	big	mch	polygon	4	109	375.18513562905105
+h2715_1	P8	P8	big	mch	polygon	1	109	373.78513562905107
+h2715_1	P8	P8	big	mch	polygon	2	368	333.01579538983952
+h2715_1	P8	P8	big	mch	polygon	3	370	300.83345588235284
+h2715_1	P8	P8	big	mch	polygon	4	116	342.17830882352928
+h2715_2	cells	Cells	all	all	polygon	1	178.98397349142772	119.82168519924704
+h2715_2	cells	Cells	all	all	polygon	2	169.87042671824094	108.5077019925164
+h2715_2	cells	Cells	all	all	polygon	3	164.76324294680364	103.3538883965177
+h2715_2	cells	Cells	all	all	polygon	4	160.66795086744699	100.25579462600919
+h2715_2	cells	Cells	all	all	polygon	5	146.2670658783785	91.036321725571284
+h2715_2	cells	Cells	all	all	polygon	6	142.15820827501273	90.012594236538234
+h2715_2	cells	Cells	all	all	polygon	7	130.86801035463068	88.008748904910931
+h2715_2	cells	Cells	all	all	polygon	8	122.68501261198587	87.050904143201521
+h2715_2	cells	Cells	all	all	polygon	9	108.43456938495925	87.175204134603817
+h2715_2	cells	Cells	all	all	polygon	10	100.31708502207471	89.269502133524469
+h2715_2	cells	Cells	all	all	polygon	11	93.235997479310001	91.354786741937744
+h2715_2	cells	Cells	all	all	polygon	12	87.109433220946968	102.5451474831914
+h2715_2	cells	Cells	all	all	polygon	13	76.000359520089688	125.97318748567004
+h2715_2	cells	Cells	all	all	polygon	14	76.000024478697242	128.00699691326858
+h2715_2	cells	Cells	all	all	polygon	15	78.034513754281178	143.26045404456025
+h2715_2	cells	Cells	all	all	polygon	16	80.104567088935212	155.4451964754825
+h2715_2	cells	Cells	all	all	polygon	17	82.153455396367974	161.53231779423714
+h2715_2	cells	Cells	all	all	polygon	18	92.227089792365703	163.63451541426093
+h2715_2	cells	Cells	all	all	polygon	19	105.37268255352845	165.77876364922383
+h2715_2	cells	Cells	all	all	polygon	20	127.78745818836474	165.97715197298413
+h2715_2	cells	Cells	all	all	polygon	21	148.30973750441572	164.95082210657847
+h2715_2	cells	Cells	all	all	polygon	22	170.7549529860735	157.65577891763817
+h2715_2	cells	Cells	all	all	polygon	23	174.80997837129766	155.58645974971006
+h2715_2	cells	Cells	all	all	polygon	24	183.90212298755745	150.43147898595464
+h2715_2	cells	Cells	all	all	polygon	25	188.93653374016338	147.3505774572553
+h2715_2	cells	Cells	all	all	polygon	26	190.95656998694184	144.29150276170571
+h2715_2	cells	Cells	all	all	polygon	27	191.97138648686183	141.23750430131318
+h2715_2	cells	Cells	all	all	polygon	28	190.97827648158969	139.20730442727668
+h2715_2	cells	Cells	all	all	polygon	29	185.99878204177986	130.04933997383529
+h2715_2	sca	Single cells (FSC)	cells	cells	polygon	1	293	43
+h2715_2	sca	Single cells (FSC)	cells	cells	polygon	2	336	43
+h2715_2	sca	Single cells (FSC)	cells	cells	polygon	3	336	166
+h2715_2	sca	Single cells (FSC)	cells	cells	polygon	4	293	166
+h2715_2	scb	Single cells (SSC)	sca	sca	polygon	1	504	-478
+h2715_2	scb	Single cells (SSC)	sca	sca	polygon	2	546	-478
+h2715_2	scb	Single cells (SSC)	sca	sca	polygon	3	546	169
+h2715_2	scb	Single cells (SSC)	sca	sca	polygon	4	504	169
+h2715_2	mch	mCherry	scb	scb	polygon	1	741	40
+h2715_2	mch	mCherry	scb	scb	polygon	2	896	40
+h2715_2	mch	mCherry	scb	scb	polygon	3	896	92
+h2715_2	mch	mCherry	scb	scb	polygon	4	741	92
+h2715_2	P1	P1	big	mch	polygon	1	100	527.33477614906178
+h2715_2	P1	P1	big	mch	polygon	2	358	490.18091740261934
+h2715_2	P1	P1	big	mch	polygon	3	358	443.27047148828876
+h2715_2	P1	P1	big	mch	polygon	4	103	481.71555805947969
+h2715_2	P2	P2	big	mch	polygon	1	100	482.42563066136722
+h2715_2	P2	P2	big	mch	polygon	2	359	443.90148215785393
+h2715_2	P2	P2	big	mch	polygon	3	362	424.37862044934371
+h2715_2	P2	P2	big	mch	polygon	4	102	463.42712893936448
+h2715_2	P3	P3	big	mch	polygon	1	102	463.5271289393645
+h2715_2	P3	P3	big	mch	polygon	2	362	424.47862044934374
+h2715_2	P3	P3	big	mch	polygon	3	361	408.24725274342649
+h2715_2	P3	P3	big	mch	polygon	4	101	447.70850278054661
+h2715_2	P4	P4	big	mch	polygon	1	101	445.75850278054662
+h2715_2	P4	P4	big	mch	polygon	2	361	406.2972527434265
+h2715_2	P4	P4	big	mch	polygon	3	360	388.9537484933374
+h2715_2	P4	P4	big	mch	polygon	4	105	427.49641184964167
+h2715_2	P5	P5	big	mch	polygon	1	100	428.90087901932679
+h2715_2	P5	P5	big	mch	polygon	2	360	388.5041514860834
+h2715_2	P5	P5	big	mch	polygon	3	361	372.16162996066322
+h2715_2	P5	P5	big	mch	polygon	4	102	410.766856557962
+h2715_2	P6	P6	big	mch	polygon	1	101	409.4655812161343
+h2715_2	P6	P6	big	mch	polygon	2	360	369.76143886247235
+h2715_2	P6	P6	big	mch	polygon	3	363	351.31047649885039
+h2715_2	P6	P6	big	mch	polygon	4	106	391.73511099962934
+h2715_2	P7	P7	big	mch	polygon	1	106	390.88511099962938
+h2715_2	P7	P7	big	mch	polygon	2	363	350.46047649885043
+h2715_2	P7	P7	big	mch	polygon	3	368	334.19750566613953
+h2715_2	P7	P7	big	mch	polygon	4	109	374.89963309864078
+h2715_2	P8	P8	big	mch	polygon	1	109	373.84963309864082
+h2715_2	P8	P8	big	mch	polygon	2	368	333.14750566613958
+h2715_2	P8	P8	big	mch	polygon	3	370	300.83345588235284
+h2715_2	P8	P8	big	mch	polygon	4	116	342.17830882352928
+h2715_3	cells	Cells	all	all	polygon	1	176.98622708644695	116.83460310172691
+h2715_3	cells	Cells	all	all	polygon	2	167.90220705285901	105.56869681919622
+h2715_3	cells	Cells	all	all	polygon	3	149.58076449887861	93.18592838346845
+h2715_3	cells	Cells	all	all	polygon	4	138.30530319295761	89.04774480291789
+h2715_3	cells	Cells	all	all	polygon	5	117.77850597902899	86.024838270503764
+h2715_3	cells	Cells	all	all	polygon	6	114.70780588364573	86.043640967853634
+h2715_3	cells	Cells	all	all	polygon	7	104.48670928295999	88.141785201828498
+h2715_3	cells	Cells	all	all	polygon	8	95.321931674168425	91.265001125508377
+h2715_3	cells	Cells	all	all	polygon	9	93.277339678994139	93.308796657673227
+h2715_3	cells	Cells	all	all	polygon	10	90.205374891079458	97.392899566568246
+h2715_3	cells	Cells	all	all	polygon	11	86.109402172043374	104.54520827971595
+h2715_3	cells	Cells	all	all	polygon	12	84.06841528191714	108.63647570502856
+h2715_3	cells	Cells	all	all	polygon	13	78.002341193168263	121.93161209791879
+h2715_3	cells	Cells	all	all	polygon	14	75.008699990961333	132.13162177661744
+h2715_3	cells	Cells	all	all	polygon	15	79.148317596621411	154.52405828280379
+h2715_3	cells	Cells	all	all	polygon	16	81.210391722587829	160.61361125172391
+h2715_3	cells	Cells	all	all	polygon	17	83.250694284472914	163.66222424047933
+h2715_3	cells	Cells	all	all	polygon	18	110.64048956184163	166.9331410637493
+h2715_3	cells	Cells	all	all	polygon	19	114.72408032834323	166.96118069830433
+h2715_3	cells	Cells	all	all	polygon	20	142.36756601591412	164.92999743222495
+h2715_3	cells	Cells	all	all	polygon	21	171.80433572728069	158.59417509020474
+h2715_3	cells	Cells	all	all	polygon	22	180.8939106299807	152.44824522931933
+h2715_3	cells	Cells	all	all	polygon	23	190.95470675412224	145.29754833831393
+h2715_3	cells	Cells	all	all	polygon	24	191.96778302511746	142.25178565545818
+h2715_3	cells	Cells	all	all	polygon	25	190.97727806443896	139.21196128129083
+h2715_3	cells	Cells	all	all	polygon	26	182.99991272244426	126.01321164236887
+h2715_3	sca	Single cells (FSC)	cells	cells	polygon	1	293	43
+h2715_3	sca	Single cells (FSC)	cells	cells	polygon	2	349	43
+h2715_3	sca	Single cells (FSC)	cells	cells	polygon	3	349	166
+h2715_3	sca	Single cells (FSC)	cells	cells	polygon	4	293	166
+h2715_3	scb	Single cells (SSC)	sca	sca	polygon	1	504	-478
+h2715_3	scb	Single cells (SSC)	sca	sca	polygon	2	542	-478
+h2715_3	scb	Single cells (SSC)	sca	sca	polygon	3	542	169
+h2715_3	scb	Single cells (SSC)	sca	sca	polygon	4	504	169
+h2715_3	mch	mCherry	scb	scb	polygon	1	741	40
+h2715_3	mch	mCherry	scb	scb	polygon	2	896	40
+h2715_3	mch	mCherry	scb	scb	polygon	3	896	92
+h2715_3	mch	mCherry	scb	scb	polygon	4	741	92
+h2715_3	P1	P1	big	mch	polygon	1	98	531.08513082037541
+h2715_3	P1	P1	big	mch	polygon	2	356	494.00337492675101
+h2715_3	P1	P1	big	mch	polygon	3	356	444.93876381396763
+h2715_3	P1	P1	big	mch	polygon	4	101	484.15837291192986
+h2715_3	P2	P2	big	mch	polygon	1	100	482.96038525177681
+h2715_3	P2	P2	big	mch	polygon	2	359	443.93206043716799
+h2715_3	P2	P2	big	mch	polygon	3	362	424.62862044934371
+h2715_3	P2	P2	big	mch	polygon	4	102	463.67712893936448
+h2715_3	P3	P3	big	mch	polygon	1	102	462.62712893936447
+h2715_3	P3	P3	big	mch	polygon	2	362	423.5786204493437
+h2715_3	P3	P3	big	mch	polygon	3	361	407.7972527434265
+h2715_3	P3	P3	big	mch	polygon	4	101	447.25850278054662
+h2715_3	P4	P4	big	mch	polygon	1	101	446.60850278054664
+h2715_3	P4	P4	big	mch	polygon	2	361	407.14725274342652
+h2715_3	P4	P4	big	mch	polygon	3	360	390.15374849333739
+h2715_3	P4	P4	big	mch	polygon	4	105	428.69641184964166
+h2715_3	P5	P5	big	mch	polygon	1	100	428.75087901932676
+h2715_3	P5	P5	big	mch	polygon	2	360	388.35415148608337
+h2715_3	P5	P5	big	mch	polygon	3	361	371.8116299606632
+h2715_3	P5	P5	big	mch	polygon	4	102	410.41685655796198
+h2715_3	P6	P6	big	mch	polygon	1	101	409.01558121613431
+h2715_3	P6	P6	big	mch	polygon	2	360	369.31143886247236
+h2715_3	P6	P6	big	mch	polygon	3	363	351.1104764988504
+h2715_3	P6	P6	big	mch	polygon	4	106	391.53511099962935
+h2715_3	P7	P7	big	mch	polygon	1	106	390.68511099962939
+h2715_3	P7	P7	big	mch	polygon	2	363	350.26047649885044
+h2715_3	P7	P7	big	mch	polygon	3	368	334.29750566613956
+h2715_3	P7	P7	big	mch	polygon	4	109	374.9996330986408
+h2715_3	P8	P8	big	mch	polygon	1	109	373.44963309864079
+h2715_3	P8	P8	big	mch	polygon	2	368	332.74750566613955
+h2715_3	P8	P8	big	mch	polygon	3	370	300.83345588235284
+h2715_3	P8	P8	big	mch	polygon	4	116	342.17830882352928
+h2712	cells	Cells	all	all	polygon	1	175.77866062519914	87.372554679063995
+h2712	cells	Cells	all	all	polygon	2	174.72004399769685	82.306071587711855
+h2712	cells	Cells	all	all	polygon	3	172.66132196075731	78.249897830812273
+h2712	cells	Cells	all	all	polygon	4	165.55668178570923	76.169274179130326
+h2712	cells	Cells	all	all	polygon	5	135.97012827901747	76.000446259430973
+h2712	cells	Cells	all	all	polygon	6	133.92016144767254	77.003192192264592
+h2712	cells	Cells	all	all	polygon	7	130.83976778867981	79.012920652401519
+h2712	cells	Cells	all	all	polygon	8	119.49456718642912	88.137134036500555
+h2712	cells	Cells	all	all	polygon	9	115.3589677526591	92.232486053632201
+h2712	cells	Cells	all	all	polygon	10	108.13564014279278	101.49712622135499
+h2712	cells	Cells	all	all	polygon	11	93.045894713954624	132.29947137282261
+h2712	cells	Cells	all	all	polygon	12	89.097711909457146	141.43113362390858
+h2712	cells	Cells	all	all	polygon	13	89.144339079052017	147.51753684734757
+h2712	cells	Cells	all	all	polygon	14	90.287777402823892	164.70195368228377
+h2712	cells	Cells	all	all	polygon	15	95.360469575425327	168.76876578750836
+h2712	cells	Cells	all	all	polygon	16	125.76056891010582	164.97091336029126
+h2712	cells	Cells	all	all	polygon	17	149.27844126185244	159.9604532595072
+h2712	cells	Cells	all	all	polygon	18	169.67655096943338	153.73639580780906
+h2712	cells	Cells	all	all	polygon	19	181.8547727787157	145.5190024053573
+h2712	cells	Cells	all	all	polygon	20	183.89684044141816	141.44235418234362
+h2712	cells	Cells	all	all	polygon	21	181.98135326428431	127.19221282651924
+h2712	sca	Single cells (FSC)	cells	cells	polygon	1	293	43
+h2712	sca	Single cells (FSC)	cells	cells	polygon	2	329	43
+h2712	sca	Single cells (FSC)	cells	cells	polygon	3	329	166
+h2712	sca	Single cells (FSC)	cells	cells	polygon	4	293	166
+h2712	scb	Single cells (SSC)	sca	sca	polygon	1	506	29
+h2712	scb	Single cells (SSC)	sca	sca	polygon	2	545	29
+h2712	scb	Single cells (SSC)	sca	sca	polygon	3	545	177
+h2712	scb	Single cells (SSC)	sca	sca	polygon	4	506	177
+h2712	mch	mCherry	scb	scb	polygon	1	741	43
+h2712	mch	mCherry	scb	scb	polygon	2	896	43
+h2712	mch	mCherry	scb	scb	polygon	3	896	95
+h2712	mch	mCherry	scb	scb	polygon	4	741	95
+h2712	P1	P1	big	mch	polygon	1	97	529.03513082037591
+h2712	P1	P1	big	mch	polygon	2	355	491.95337492675134
+h2712	P1	P1	big	mch	polygon	3	359	442.57139197138844
+h2712	P1	P1	big	mch	polygon	4	100	481.98601234174322
+h2712	P2	P2	big	mch	polygon	1	100	482.78601234174323
+h2712	P2	P2	big	mch	polygon	2	359	443.37139197138845
+h2712	P2	P2	big	mch	polygon	3	362	424.12862044934371
+h2712	P2	P2	big	mch	polygon	4	102	463.17712893936448
+h2712	P3	P3	big	mch	polygon	1	102	463.7771289393645
+h2712	P3	P3	big	mch	polygon	2	362	424.72862044934374
+h2712	P3	P3	big	mch	polygon	3	361	408.19725274342653
+h2712	P3	P3	big	mch	polygon	4	101	447.65850278054666
+h2712	P4	P4	big	mch	polygon	1	101	447.60850278054664
+h2712	P4	P4	big	mch	polygon	2	361	408.14725274342652
+h2712	P4	P4	big	mch	polygon	3	360	390.95009158476142
+h2712	P4	P4	big	mch	polygon	4	105	429.50696091233476
+h2712	P5	P5	big	mch	polygon	1	100	428.57348146076299
+h2712	P5	P5	big	mch	polygon	2	360	388.14535636242886
+h2712	P5	P5	big	mch	polygon	3	361	371.6557633015301
+h2712	P5	P5	big	mch	polygon	4	102	410.27631070381369
+h2712	P6	P6	big	mch	polygon	1	101	409.33757502671943
+h2712	P6	P6	big	mch	polygon	2	360	369.59847015477123
+h2712	P6	P6	big	mch	polygon	3	363	351.62376042343044
+h2712	P6	P6	big	mch	polygon	4	106	392.00287749339066
+h2712	P7	P7	big	mch	polygon	1	106	390.80287749339067
+h2712	P7	P7	big	mch	polygon	2	363	350.42376042343045
+h2712	P7	P7	big	mch	polygon	3	368	334.26579538983952
+h2712	P7	P7	big	mch	polygon	4	109	375.03513562905107
+h2712	P8	P8	big	mch	polygon	1	109	373.93513562905105
+h2712	P8	P8	big	mch	polygon	2	368	333.1657953898395
+h2712	P8	P8	big	mch	polygon	3	370	300.83345588235284
+h2712	P8	P8	big	mch	polygon	4	116	342.17830882352928
+sel_neg	cells	Cells	all	all	polygon	1	194.99336804422501	135.88502205118982
+sel_neg	cells	Cells	all	all	polygon	2	195.96310721667265	126.73088201622146
+sel_neg	cells	Cells	all	all	polygon	3	173.81240865388139	118.41691151692163
+sel_neg	cells	Cells	all	all	polygon	4	152.38340806973761	114.07642095516405
+sel_neg	cells	Cells	all	all	polygon	5	139.97131423791373	116.00041152114807
+sel_neg	cells	Cells	all	all	polygon	6	132.67102043013602	119.05566296132572
+sel_neg	cells	Cells	all	all	polygon	7	114.12406384349767	127.51757295916178
+sel_neg	cells	Cells	all	all	polygon	8	110.07453573076141	129.62116509352663
+sel_neg	cells	Cells	all	all	polygon	9	100.00043103808382	140.97064203048919
+sel_neg	cells	Cells	all	all	polygon	10	97.002191936302978	145.0661745269812
+sel_neg	cells	Cells	all	all	polygon	11	90.041732820255731	157.28587411954382
+sel_neg	cells	Cells	all	all	polygon	12	87.088780502696792	166.41192114261651
+sel_neg	cells	Cells	all	all	polygon	13	105.19769529474408	168.59691470071041
+sel_neg	cells	Cells	all	all	polygon	14	128.58678733149782	168.91063455380811
+sel_neg	cells	Cells	all	all	polygon	15	145.17666406279378	166.9842712069939
+sel_neg	cells	Cells	all	all	polygon	16	183.95688681756673	155.29046104449134
+sel_neg	cells	Cells	all	all	polygon	17	189.97988063264921	152.19958443265696
+sel_neg	cells	Cells	all	all	polygon	18	190.99052183759156	149.1373553393729
+sel_neg	sca	Single cells (FSC)	cells	cells	polygon	1	324	109
+sel_neg	sca	Single cells (FSC)	cells	cells	polygon	2	376	109
+sel_neg	sca	Single cells (FSC)	cells	cells	polygon	3	376	166
+sel_neg	sca	Single cells (FSC)	cells	cells	polygon	4	324	166
+sel_neg	scb	Single cells (SSC)	sca	sca	polygon	1	546	146
+sel_neg	scb	Single cells (SSC)	sca	sca	polygon	2	603	146
+sel_neg	scb	Single cells (SSC)	sca	sca	polygon	3	603	177
+sel_neg	scb	Single cells (SSC)	sca	sca	polygon	4	546	177
+sel_neg	gneg	GFP negative	gfp	scb	polygon	1	156	384
+sel_neg	gneg	GFP negative	gfp	scb	polygon	2	126	384
+sel_neg	gneg	GFP negative	gfp	scb	polygon	3	94	385
+sel_neg	gneg	GFP negative	gfp	scb	polygon	4	93	387
+sel_neg	gneg	GFP negative	gfp	scb	polygon	5	89	412
+sel_neg	gneg	GFP negative	gfp	scb	polygon	6	91	452
+sel_neg	gneg	GFP negative	gfp	scb	polygon	7	92	458
+sel_neg	gneg	GFP negative	gfp	scb	polygon	8	155	458
+sel_neg	gneg	GFP negative	gfp	scb	polygon	9	156	423
+sel_neg	gpos	GFP positive	gfp	scb	polygon	1	256	389
+sel_neg	gpos	GFP positive	gfp	scb	polygon	2	251	388
+sel_neg	gpos	GFP positive	gfp	scb	polygon	3	214	388
+sel_neg	gpos	GFP positive	gfp	scb	polygon	4	211	389
+sel_neg	gpos	GFP positive	gfp	scb	polygon	5	176	403
+sel_neg	gpos	GFP positive	gfp	scb	polygon	6	172	405
+sel_neg	gpos	GFP positive	gfp	scb	polygon	7	171	421
+sel_neg	gpos	GFP positive	gfp	scb	polygon	8	170	445
+sel_neg	gpos	GFP positive	gfp	scb	polygon	9	170	458
+sel_neg	gpos	GFP positive	gfp	scb	polygon	10	256	458
+sel_pos	cells	Cells	all	all	polygon	1	196.98999036093622	131.85886501052769
+sel_pos	cells	Cells	all	all	polygon	2	184.939864128333	122.6584514378996
+sel_pos	cells	Cells	all	all	polygon	3	178.8996566628303	119.56340191362646
+sel_pos	cells	Cells	all	all	polygon	4	147.36187674065118	110.0677740485399
+sel_pos	cells	Cells	all	all	polygon	5	139.12569203898809	112.00793069227245
+sel_pos	cells	Cells	all	all	polygon	6	132.89899633968727	115.00511394591972
+sel_pos	cells	Cells	all	all	polygon	7	119.33961225195853	122.24907522198511
+sel_pos	cells	Cells	all	all	polygon	8	107.05614164363398	130.6696495752719
+sel_pos	cells	Cells	all	all	polygon	9	97.006736860912753	145.11588069956017
+sel_pos	cells	Cells	all	all	polygon	10	90.083134791505415	160.39919693066477
+sel_pos	cells	Cells	all	all	polygon	11	87.133586753479889	168.49932763417868
+sel_pos	cells	Cells	all	all	polygon	12	94.190508302383947	170.58713132388817
+sel_pos	cells	Cells	all	all	polygon	13	100.23860547971974	170.64828881255747
+sel_pos	cells	Cells	all	all	polygon	14	130.83779339970167	168.98675681848147
+sel_pos	cells	Cells	all	all	polygon	15	169.88770439362452	158.46041384594704
+sel_pos	cells	Cells	all	all	polygon	16	190.99968189160637	142.02522133212767
+sel_pos	sca	Single cells (FSC)	cells	cells	polygon	1	324	109
+sel_pos	sca	Single cells (FSC)	cells	cells	polygon	2	376	109
+sel_pos	sca	Single cells (FSC)	cells	cells	polygon	3	376	166
+sel_pos	sca	Single cells (FSC)	cells	cells	polygon	4	324	166
+sel_pos	scb	Single cells (SSC)	sca	sca	polygon	1	546	146
+sel_pos	scb	Single cells (SSC)	sca	sca	polygon	2	603	146
+sel_pos	scb	Single cells (SSC)	sca	sca	polygon	3	603	177
+sel_pos	scb	Single cells (SSC)	sca	sca	polygon	4	546	177
+sel_pos	gneg	GFP negative	gfp	scb	polygon	1	155	385
+sel_pos	gneg	GFP negative	gfp	scb	polygon	2	125	385
+sel_pos	gneg	GFP negative	gfp	scb	polygon	3	90	386
+sel_pos	gneg	GFP negative	gfp	scb	polygon	4	89	387
+sel_pos	gneg	GFP negative	gfp	scb	polygon	5	88	394
+sel_pos	gneg	GFP negative	gfp	scb	polygon	6	87	402
+sel_pos	gneg	GFP negative	gfp	scb	polygon	7	86	411
+sel_pos	gneg	GFP negative	gfp	scb	polygon	8	86	422
+sel_pos	gneg	GFP negative	gfp	scb	polygon	9	87	443
+sel_pos	gneg	GFP negative	gfp	scb	polygon	10	88	453
+sel_pos	gneg	GFP negative	gfp	scb	polygon	11	153	453
+sel_pos	gneg	GFP negative	gfp	scb	polygon	12	154	449
+sel_pos	gneg	GFP negative	gfp	scb	polygon	13	155	418
+sel_pos	gpos	GFP positive	gfp	scb	polygon	1	256	390
+sel_pos	gpos	GFP positive	gfp	scb	polygon	2	242	389
+sel_pos	gpos	GFP positive	gfp	scb	polygon	3	214	389
+sel_pos	gpos	GFP positive	gfp	scb	polygon	4	199	395
+sel_pos	gpos	GFP positive	gfp	scb	polygon	5	182	402
+sel_pos	gpos	GFP positive	gfp	scb	polygon	6	175	405
+sel_pos	gpos	GFP positive	gfp	scb	polygon	7	173	406
+sel_pos	gpos	GFP positive	gfp	scb	polygon	8	172	407
+sel_pos	gpos	GFP positive	gfp	scb	polygon	9	171	413
+sel_pos	gpos	GFP positive	gfp	scb	polygon	10	169	448
+sel_pos	gpos	GFP positive	gfp	scb	polygon	11	169	458
+sel_pos	gpos	GFP positive	gfp	scb	polygon	12	256	458
+sel_2451	cells	Cells	all	all	polygon	1	197.97552472466543	128.78011022859982
+sel_2451	cells	Cells	all	all	polygon	2	197.96440089141223	125.73555544883041
+sel_2451	cells	Cells	all	all	polygon	3	187.92046113778551	120.60916589986721
+sel_2451	cells	Cells	all	all	polygon	4	170.78888261326767	115.385456085797
+sel_2451	cells	Cells	all	all	polygon	5	148.35498096328331	109.06512647074246
+sel_2451	cells	Cells	all	all	polygon	6	139.11564625800128	112.00670953744118
+sel_2451	cells	Cells	all	all	polygon	7	133.94538079959887	114.00149274266657
+sel_2451	cells	Cells	all	all	polygon	8	122.5028435332425	120.13233909413805
+sel_2451	cells	Cells	all	all	polygon	9	113.21271557954458	125.38340998928933
+sel_2451	cells	Cells	all	all	polygon	10	106.06541343411888	131.64426421198516
+sel_2451	cells	Cells	all	all	polygon	11	97.001626604435799	145.05701370913755
+sel_2451	cells	Cells	all	all	polygon	12	94.015181510638911	150.17358727779572
+sel_2451	cells	Cells	all	all	polygon	13	87.093561785596378	165.42233844659086
+sel_2451	cells	Cells	all	all	polygon	14	87.123821166014707	169.48198615216225
+sel_2451	cells	Cells	all	all	polygon	15	95.185405348721574	171.5800306492838
+sel_2451	cells	Cells	all	all	polygon	16	100.23585464018372	172.64504408304492
+sel_2451	cells	Cells	all	all	polygon	17	101.24530216978542	172.65607254558427
+sel_2451	cells	Cells	all	all	polygon	18	138.09429562931317	169.99554424024873
+sel_2451	cells	Cells	all	all	polygon	19	148.45908920303921	167.88839017534687
+sel_2451	cells	Cells	all	all	polygon	20	187.96426808158003	157.26492841834346
+sel_2451	cells	Cells	all	all	polygon	21	189.97897316663824	154.203989065889
+sel_2451	sca	Single cells (FSC)	cells	cells	polygon	1	324	109
+sel_2451	sca	Single cells (FSC)	cells	cells	polygon	2	376	109
+sel_2451	sca	Single cells (FSC)	cells	cells	polygon	3	376	166
+sel_2451	sca	Single cells (FSC)	cells	cells	polygon	4	324	166
+sel_2451	scb	Single cells (SSC)	sca	sca	polygon	1	546	146
+sel_2451	scb	Single cells (SSC)	sca	sca	polygon	2	603	146
+sel_2451	scb	Single cells (SSC)	sca	sca	polygon	3	603	177
+sel_2451	scb	Single cells (SSC)	sca	sca	polygon	4	546	177
+sel_2451	gneg	GFP negative	gfp	scb	polygon	1	156	404
+sel_2451	gneg	GFP negative	gfp	scb	polygon	2	156	389
+sel_2451	gneg	GFP negative	gfp	scb	polygon	3	113	389
+sel_2451	gneg	GFP negative	gfp	scb	polygon	4	90	390
+sel_2451	gneg	GFP negative	gfp	scb	polygon	5	87	412
+sel_2451	gneg	GFP negative	gfp	scb	polygon	6	87	426
+sel_2451	gneg	GFP negative	gfp	scb	polygon	7	88	434
+sel_2451	gneg	GFP negative	gfp	scb	polygon	8	89	437
+sel_2451	gneg	GFP negative	gfp	scb	polygon	9	153	437
+sel_2451	gneg	GFP negative	gfp	scb	polygon	10	154	436
+sel_2451	gneg	GFP negative	gfp	scb	polygon	11	155	429
+sel_2451	gpos	GFP positive	gfp	scb	polygon	1	256	394
+sel_2451	gpos	GFP positive	gfp	scb	polygon	2	237	393
+sel_2451	gpos	GFP positive	gfp	scb	polygon	3	214	393
+sel_2451	gpos	GFP positive	gfp	scb	polygon	4	176	409
+sel_2451	gpos	GFP positive	gfp	scb	polygon	5	172	411
+sel_2451	gpos	GFP positive	gfp	scb	polygon	6	169	438
+sel_2451	gpos	GFP positive	gfp	scb	polygon	7	169	458
+sel_2451	gpos	GFP positive	gfp	scb	polygon	8	256	458
+sel_old2	cells	Cells	all	all	polygon	1	197.96946328826201	125.75476351675944
+sel_old2	cells	Cells	all	all	polygon	2	197.96124726768591	123.72431233185658
+sel_old2	cells	Cells	all	all	polygon	3	171.79855014893178	115.39807171553329
+sel_old2	cells	Cells	all	all	polygon	4	152.42594251176354	110.09524977111218
+sel_old2	cells	Cells	all	all	polygon	5	147.2907166493093	110.0431908080425
+sel_old2	cells	Cells	all	all	polygon	6	136.96662342996774	113.00055715292325
+sel_old2	cells	Cells	all	all	polygon	7	127.60390888856534	117.08178878712877
+sel_old2	cells	Cells	all	all	polygon	8	110.08611841694443	128.59401914804781
+sel_old2	cells	Cells	all	all	polygon	9	107.05115815216404	130.68424828140576
+sel_old2	cells	Cells	all	all	polygon	10	98.001385718702153	143.05262620248484
+sel_old2	cells	Cells	all	all	polygon	11	93.025217345258866	151.22315639362526
+sel_old2	cells	Cells	all	all	polygon	12	90.053868537356522	157.32378272868715
+sel_old2	cells	Cells	all	all	polygon	13	86.109809566139091	167.45558862086594
+sel_old2	cells	Cells	all	all	polygon	14	88.13257675001023	169.49757100536223
+sel_old2	cells	Cells	all	all	polygon	15	102.24220137494416	171.65248850094349
+sel_old2	cells	Cells	all	all	polygon	16	128.69756787128841	169.95317092251233
+sel_old2	cells	Cells	all	all	polygon	17	148.3614961056754	167.93237361909351
+sel_old2	cells	Cells	all	all	polygon	18	187.96141303516148	155.27510902533643
+sel_old2	cells	Cells	all	all	polygon	19	190.9882728080629	149.15269858166806
+sel_old2	cells	Cells	all	all	polygon	20	193.99999958827564	141.00090744064272
+sel_old2	sca	Single cells (FSC)	cells	cells	polygon	1	324	109
+sel_old2	sca	Single cells (FSC)	cells	cells	polygon	2	384	109
+sel_old2	sca	Single cells (FSC)	cells	cells	polygon	3	384	166
+sel_old2	sca	Single cells (FSC)	cells	cells	polygon	4	324	166
+sel_old2	scb	Single cells (SSC)	sca	sca	polygon	1	546	146
+sel_old2	scb	Single cells (SSC)	sca	sca	polygon	2	603	146
+sel_old2	scb	Single cells (SSC)	sca	sca	polygon	3	603	177
+sel_old2	scb	Single cells (SSC)	sca	sca	polygon	4	546	177
+sel_old2	gneg	GFP negative	gfp	scb	polygon	1	156	386
+sel_old2	gneg	GFP negative	gfp	scb	polygon	2	147	386
+sel_old2	gneg	GFP negative	gfp	scb	polygon	3	93	387
+sel_old2	gneg	GFP negative	gfp	scb	polygon	4	92	388
+sel_old2	gneg	GFP negative	gfp	scb	polygon	5	91	392
+sel_old2	gneg	GFP negative	gfp	scb	polygon	6	88	412
+sel_old2	gneg	GFP negative	gfp	scb	polygon	7	88	424
+sel_old2	gneg	GFP negative	gfp	scb	polygon	8	89	436
+sel_old2	gneg	GFP negative	gfp	scb	polygon	9	90	445
+sel_old2	gneg	GFP negative	gfp	scb	polygon	10	154	445
+sel_old2	gneg	GFP negative	gfp	scb	polygon	11	155	442
+sel_old2	gneg	GFP negative	gfp	scb	polygon	12	156	415
+sel_old2	gpos	GFP positive	gfp	scb	polygon	1	260	424
+sel_old2	gpos	GFP positive	gfp	scb	polygon	2	260	388
+sel_old2	gpos	GFP positive	gfp	scb	polygon	3	193	388
+sel_old2	gpos	GFP positive	gfp	scb	polygon	4	172	409
+sel_old2	gpos	GFP positive	gfp	scb	polygon	5	171	418
+sel_old2	gpos	GFP positive	gfp	scb	polygon	6	170	435
+sel_old2	gpos	GFP positive	gfp	scb	polygon	7	169	453
+sel_old2	gpos	GFP positive	gfp	scb	polygon	8	169	458
+sel_old2	gpos	GFP positive	gfp	scb	polygon	9	259	458
+sel_new1	cells	Cells	all	all	polygon	1	194.99366100257427	137.88758197669821
+sel_new1	cells	Cells	all	all	polygon	2	196.97408656594143	130.77382448838918
+sel_new1	cells	Cells	all	all	polygon	3	196.95716578296279	126.71045956426565
+sel_new1	cells	Cells	all	all	polygon	4	194.94387246400083	124.66968988556059
+sel_new1	cells	Cells	all	all	polygon	5	180.85124428039057	118.47523035996514
+sel_new1	cells	Cells	all	all	polygon	6	148.25163385176495	109.03217749321173
+sel_new1	cells	Cells	all	all	polygon	7	144.14163456628279	109.01008098834608
+sel_new1	cells	Cells	all	all	polygon	8	110.14719224073836	126.47777502382293
+sel_new1	cells	Cells	all	all	polygon	9	107.0795709994681	130.6090902214323
+sel_new1	cells	Cells	all	all	polygon	10	96.000901903386492	146.04246166910607
+sel_new1	cells	Cells	all	all	polygon	11	93.014586392744107	152.1701764455938
+sel_new1	cells	Cells	all	all	polygon	12	88.069915039909162	164.36734448003588
+sel_new1	cells	Cells	all	all	polygon	13	87.086693385994934	167.40727267133283
+sel_new1	cells	Cells	all	all	polygon	14	90.111085441845816	169.45807303817355
+sel_new1	cells	Cells	all	all	polygon	15	94.136744639621782	170.50476745415909
+sel_new1	cells	Cells	all	all	polygon	16	104.22476501448271	172.63167295116224
+sel_new1	cells	Cells	all	all	polygon	17	140.0375840464431	168.99929347013426
+sel_new1	cells	Cells	all	all	polygon	18	185.95770528821697	158.28775090081749
+sel_new1	cells	Cells	all	all	polygon	19	188.97213979208362	156.23440184437754
+sel_new1	sca	Single cells (FSC)	cells	cells	polygon	1	324	109
+sel_new1	sca	Single cells (FSC)	cells	cells	polygon	2	384	109
+sel_new1	sca	Single cells (FSC)	cells	cells	polygon	3	384	166
+sel_new1	sca	Single cells (FSC)	cells	cells	polygon	4	324	166
+sel_new1	scb	Single cells (SSC)	sca	sca	polygon	1	546	146
+sel_new1	scb	Single cells (SSC)	sca	sca	polygon	2	603	146
+sel_new1	scb	Single cells (SSC)	sca	sca	polygon	3	603	177
+sel_new1	scb	Single cells (SSC)	sca	sca	polygon	4	546	177
+sel_new1	gneg	GFP negative	gfp	scb	polygon	1	156	386
+sel_new1	gneg	GFP negative	gfp	scb	polygon	2	147	386
+sel_new1	gneg	GFP negative	gfp	scb	polygon	3	93	387
+sel_new1	gneg	GFP negative	gfp	scb	polygon	4	92	388
+sel_new1	gneg	GFP negative	gfp	scb	polygon	5	91	392
+sel_new1	gneg	GFP negative	gfp	scb	polygon	6	88	412
+sel_new1	gneg	GFP negative	gfp	scb	polygon	7	88	424
+sel_new1	gneg	GFP negative	gfp	scb	polygon	8	89	436
+sel_new1	gneg	GFP negative	gfp	scb	polygon	9	90	445
+sel_new1	gneg	GFP negative	gfp	scb	polygon	10	154	445
+sel_new1	gneg	GFP negative	gfp	scb	polygon	11	155	442
+sel_new1	gneg	GFP negative	gfp	scb	polygon	12	156	415
+sel_new1	gpos	GFP positive	gfp	scb	polygon	1	260	424
+sel_new1	gpos	GFP positive	gfp	scb	polygon	2	260	388
+sel_new1	gpos	GFP positive	gfp	scb	polygon	3	193	388
+sel_new1	gpos	GFP positive	gfp	scb	polygon	4	172	409
+sel_new1	gpos	GFP positive	gfp	scb	polygon	5	171	418
+sel_new1	gpos	GFP positive	gfp	scb	polygon	6	170	435
+sel_new1	gpos	GFP positive	gfp	scb	polygon	7	169	453
+sel_new1	gpos	GFP positive	gfp	scb	polygon	8	169	458
+sel_new1	gpos	GFP positive	gfp	scb	polygon	9	259	458

@@ -1,0 +1,531 @@
+{
+ "kind": "nanog-explorer-template",
+ "version": 1,
+ "name": "Figure 1 (new)",
+ "legend": "Figure 1. High-throughput local transposition of the -5SE element. (A) Overview of the Nanog TAD, with (top to bottom) Micro-C contact map (data from {Jusuf, 2026, 42380620}); positions of protein-coding genes and the -45SE, -5SE and +60SE enhancers; ChIP-seq tracks of H3K27ac, H3K4me3 and H3K36me3 (data from {Joshi, 2015, 26637943; Marks, 2012, 22541430}). (B) SB launch site design. The endogenous -5SE was deleted on the 129 allele and reinserted as SB transposon cargo via a HyTK recombination cassette. The SB disrupts an inducible split-GFP reporter. Nanog genes are tagged with P2A-mCherry (CAST/EiJ allele) and P2A-mTurq2 (129/Sv allele). (C) Transposition and sorting strategy. SB is excised upon transient transposase expression, restoring the split-GFP reading frame. This reporter, driven by a Tet-response element, was transiently induced to enrich for cells with transposition events (hopping cell pool). After expansion, cells were sorted into eight bins based on mTurq2 fluorescence. (D) Strategy for identifying -5SE integration sites and deriving integration-specific fluorescence scores. Genomic DNA from each bin was subjected to Tn5 tagmentation. Fragments containing an SB end were PCR-amplified and sequenced. In paired-end reads, the SB end identified the integration site, whereas the paired Tn5 end represented a unique tagmentation event. For each integration, bin-specific abundance was calculated from unique reads and weighted by the fraction of the total hopping pool represented by that bin. A fluorescence score was derived from the weighted distribution across all eight bins. (E) Distribution of SB integrations across the Nanog TAD (5-kb bins; 1,580 integrations; the blue line marks the SB launch site), compiled from six hopping experiments (see Methods). An integration found in more than one pool is counted once per pool. (F) Distribution of tagmentation reads across the eight bins for three representative integrations: one that disrupts the Nanog-mTurq2 reading frame (ΔmTurq phenotype), one outside the Nanog TAD (Δ-5SE phenotype) and one at the native position of the -5SE (WT phenotype). The mean fluorescence score is indicated for each plot.",
+ "order": 20,
+ "board": {
+  "chipColors": {},
+  "connectors": [
+   {
+    "a0": 0.1,
+    "a1": 0,
+    "color": "#231f20",
+    "edgeAlpha": 0.5,
+    "edgeDash": true,
+    "edgeW": 0.5,
+    "edges": true,
+    "from": {
+     "bp0": 122700000,
+     "bp1": 122716000,
+     "gx": true,
+     "panel": "A",
+     "y": "bottom"
+    },
+    "id": "zoom",
+    "on": true,
+    "to": {
+     "art": true,
+     "panel": "B",
+     "x0": 234.12,
+     "x1": 525.46,
+     "y": 222.2
+    }
+   }
+  ],
+  "delColor": "#fa8072",
+  "font": 8,
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "gapH": 4,
+  "gapV": 3,
+  "geneColors": {
+   "Apobec1": "#F8766D",
+   "C3ar1": "#8A6F4E",
+   "Dppa3": "#7CAE00",
+   "Foxj2": "#C77CFF",
+   "GFP": "#00BE67",
+   "Gdf3": "#CD9600",
+   "Nanog": "#00BFC4",
+   "Necap1": "#FF61CC",
+   "Slc2a3": "#00A9FF"
+  },
+  "hidden": [
+   "intmap_ro0j7mdm"
+  ],
+  "name": "Figure 1 (new)",
+  "padjAll": true,
+  "panels": {
+   "A": {
+    "id": "A",
+    "label": "A",
+    "opts": {
+     "chip": [
+      "H3K27ac",
+      "H3K4me3",
+      "H3K36me3"
+     ],
+     "chipAgg": "max",
+     "chipAlpha": 1,
+     "chipColors": {
+      "H3K27ac": "#fec701",
+      "H3K27me3": "#613678",
+      "H3K36me3": "#a1a1a1",
+      "H3K4me3": "#000000"
+     },
+     "chipHeight": 15,
+     "chipScale": "max",
+     "chipStyle": "classic",
+     "elements": [
+      "tad",
+      "map",
+      "genes",
+      "chip",
+      "scale"
+     ],
+     "end": 122900000,
+     "enhLabelPos": "below",
+     "geneArrowLen": "short",
+     "geneArrows": false,
+     "geneBar": 0.8,
+     "geneFont": 0.96,
+     "geneGap": -0.4,
+     "geneLine": false,
+     "geneRows": 1,
+     "geneStyle": "models",
+     "geneTypes": "all",
+     "intronW": 1,
+     "italicGenes": false,
+     "mapFrame": true,
+     "mapHeight": 80,
+     "maxDist": 200,
+     "se45Color": "#fec701",
+     "se5Color": "#fec701",
+     "se5Label": true,
+     "se60Color": "#fec701",
+     "start": 122300000,
+     "tadEnd": 122900000,
+     "topGap": 0.5,
+     "zoomDash": "dashed",
+     "zoomEdgeAlpha": 0.5,
+     "zoomEdgeW": 0.5,
+     "zoomEnd": 122716000,
+     "zoomFill": 0.05,
+     "zoomLayer": "behind"
+    },
+    "style": {},
+    "texts": {
+     "+60SE#1": {
+      "bold": false,
+      "size": 0.9181
+     },
+     "ChIP-seq#1": {
+      "dx": 11,
+      "dy": 0
+     },
+     "−45SE#1": {
+      "bold": false,
+      "size": 0.9181
+     },
+     "−5SE#1": {
+      "bold": false,
+      "dx": -2,
+      "dy": 0,
+      "size": 0.9181
+     }
+    },
+    "type": "locusmap"
+   },
+   "B": {
+    "id": "B",
+    "label": "B",
+    "opts": {
+     "part": "B",
+     "src": "fig1"
+    },
+    "style": {},
+    "texts": {},
+    "type": "art"
+   },
+   "C": {
+    "id": "C",
+    "label": "C",
+    "opts": {
+     "added": [
+      {
+       "anchor": "end",
+       "fill": "#7f7f7f",
+       "size": 7,
+       "style": "italic",
+       "t": "Schematic",
+       "weight": "normal",
+       "x": 529.5,
+       "y": 318.5
+      }
+     ],
+     "part": "C",
+     "src": "fig1"
+    },
+    "style": {},
+    "texts": {
+     "Schematic#1": {
+      "hide": true
+     }
+    },
+    "type": "art"
+   },
+   "D": {
+    "id": "D",
+    "label": "D",
+    "opts": {
+     "added": [
+      {
+       "anchor": "end",
+       "fill": "#7f7f7f",
+       "size": 7,
+       "style": "italic",
+       "t": "Schematic",
+       "weight": "normal",
+       "x": 529.5,
+       "y": 473
+      },
+      {
+       "anchor": "start",
+       "fill": "#231f20",
+       "size": 6,
+       "style": "normal",
+       "t": "Mean fluorescence",
+       "weight": "normal",
+       "x": 412,
+       "y": 486
+      },
+      {
+       "anchor": "start",
+       "fill": "#231f20",
+       "size": 6,
+       "style": "normal",
+       "t": "= score (panel F)",
+       "weight": "normal",
+       "x": 412,
+       "y": 493
+      }
+     ],
+     "part": "D",
+     "replace": {
+      "28%": "C: 28%",
+      "64%": "B: 64%",
+      "8%": "A: 8%",
+      "Count sorted cells": "% of unique ends per gate"
+     },
+     "src": "fig1"
+    },
+    "style": {},
+    "texts": {
+     "= score (panel F)#1": {
+      "hide": true
+     },
+     "A: 8%#1": {
+      "t": "8%"
+     },
+     "B: 64%#1": {
+      "t": "64%"
+     },
+     "C: 28%#1": {
+      "t": "28%"
+     },
+     "Mean fluorescence#1": {
+      "hide": true
+     },
+     "Schematic#1": {
+      "hide": true
+     }
+    },
+    "type": "art"
+   },
+   "E": {
+    "id": "E",
+    "label": "E",
+    "opts": {
+     "binKb": 5,
+     "c4Height": 62,
+     "c4LegColor": "#000000",
+     "c4LegKey": false,
+     "c4Max": 13,
+     "c4excl": 7.5,
+     "c4val": "bal",
+     "elements": [
+      "title",
+      "hist",
+      "axis"
+     ],
+     "end": 122900000,
+     "geneFont": 1,
+     "geneNameArrows": false,
+     "geneRows": 1,
+     "geneStyle": "refseq",
+     "histAlpha": 1,
+     "histHeight": 105,
+     "histLegColor": "#000000",
+     "histLegPos": "tl",
+     "histMax": 208,
+     "ints": "combined",
+     "italicGenes": false,
+     "legendDx": -1.3,
+     "legendDy": 2.2,
+     "mark45SE": true,
+     "mark60SE": true,
+     "start": 122300000,
+     "topGap": 0.6,
+     "unique": false,
+     "vpTitleShow": false
+    },
+    "style": {
+     "padTop": 5
+    },
+    "texts": {
+     "122.30#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "122.40#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "122.50#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "122.55#1": {
+      "dx": 0,
+      "dy": -1,
+      "hide": true,
+      "size": 0.875
+     },
+     "122.60#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "122.65#1": {
+      "dx": 0,
+      "dy": -1,
+      "hide": true,
+      "size": 0.875
+     },
+     "122.70#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "122.75#1": {
+      "dx": 0,
+      "dy": -1,
+      "hide": true,
+      "size": 0.875
+     },
+     "122.80#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "122.85#1": {
+      "dx": 0,
+      "dy": -1,
+      "hide": true,
+      "size": 0.875
+     },
+     "122.90#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "123.00#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 0.875
+     },
+     "Viewpoint: −5SE#1": {
+      "dx": 0,
+      "dy": -3,
+      "size": 0.875,
+      "t": "Viewpoint: SB launch site"
+     },
+     "chr6 (Mb, mm10)#1": {
+      "dx": 0,
+      "dy": -4,
+      "size": 0.875
+     }
+    },
+    "type": "intmap"
+   },
+   "F": {
+    "id": "F",
+    "label": "F",
+    "opts": {
+     "cellHeight": 85,
+     "cols": 3,
+     "coordPt": 6,
+     "gapX": 1,
+     "items": [
+      {
+       "chr": "chr6",
+       "pool": "HP2396#3-mT_rep1",
+       "raw": 122712707,
+       "start": 122713548,
+       "strand": "+",
+       "sub": "phenotype",
+       "title": "ΔmTurq"
+      },
+      {
+       "chr": "chr17",
+       "pool": "HP2396#3-mT_rep1",
+       "raw": null,
+       "start": 24345810,
+       "strand": "+",
+       "sub": "phenotype",
+       "title": "Δ-5SE"
+      },
+      {
+       "chr": "chr6",
+       "pool": "HP2396#3-mT_rep1",
+       "raw": 122705256,
+       "start": 122706610,
+       "strand": "+",
+       "sub": "phenotype",
+       "title": "WT"
+      }
+     ],
+     "scheme": "fig1d",
+     "share": false,
+     "subPt": 6,
+     "subScale": 0.9,
+     "titleScale": 1.25,
+     "topGap": 0.7,
+     "yAxis": true
+    },
+    "style": {
+     "fontScale": 0.75,
+     "padLeft": 15,
+     "padTop": -4
+    },
+    "texts": {
+     "Mean: 243#1": {
+      "dx": 0,
+      "dy": 2,
+      "size": 1.087
+     },
+     "Mean: 666#1": {
+      "dx": 0,
+      "dy": 2,
+      "size": 1.087
+     },
+     "Mean: 7,373#1": {
+      "dx": 0,
+      "dy": 2,
+      "size": 1.087
+     },
+     "Share of cells#1": {
+      "dx": -8,
+      "dy": 0,
+      "size": 1.1667,
+      "t": "Share of reads"
+     }
+    },
+    "type": "gatehist"
+   },
+   "intmap_ro0j7mdm": {
+    "id": "intmap_ro0j7mdm",
+    "label": "",
+    "opts": {
+     "binAnchor": "start",
+     "binKb": 3,
+     "c4Height": 140,
+     "c4Max": 10,
+     "c4excl": 4,
+     "c4res": 500,
+     "c4src": "rcmc",
+     "c4val": "bal",
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27ac",
+      "H3K4me3",
+      "H3K36me3",
+      "H3K27me3"
+     ],
+     "chipColors": {
+      "H3K27ac": "#e0b000",
+      "H3K27me3": "#5c0000",
+      "H3K36me3": "#949494",
+      "H3K4me3": "#000000",
+      "RAD21": "#ff0000"
+     },
+     "elements": [
+      "title",
+      "c4",
+      "hist",
+      "genes",
+      "chip"
+     ],
+     "end": 122910000,
+     "histAlpha": 1,
+     "histHeight": 140,
+     "ints": "both",
+     "start": 122475000
+    },
+    "style": {},
+    "texts": {},
+    "type": "intmap"
+   }
+  },
+  "root": {
+   "c": [
+    {
+     "id": "A",
+     "k": "p",
+     "w": 1
+    },
+    {
+     "id": "B",
+     "k": "p",
+     "w": 1
+    },
+    {
+     "id": "C",
+     "k": "p",
+     "w": 1
+    },
+    {
+     "id": "D",
+     "k": "p",
+     "w": 1
+    },
+    {
+     "c": [
+      {
+       "id": "E",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "F",
+       "k": "p",
+       "w": 1
+      }
+     ],
+     "k": "row",
+     "w": 1
+    }
+   ],
+   "k": "col",
+   "w": 1
+  },
+  "savedIdU": "ufmwdy5kx1y04t",
+  "scope": "locus",
+  "theme": "original",
+  "widthMM": 167.746,
+  "wtColor": "#87ceeb"
+ }
+}

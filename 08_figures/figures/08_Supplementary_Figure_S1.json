@@ -1,0 +1,275 @@
+{
+ "kind": "nanog-explorer-template",
+ "version": 1,
+ "name": "Supplementary Figure S1",
+ "legend": "Supplementary Figure S1. Calibration of the fluorescence floor in the minCMV-GFP sort-seq using RNA-seq as a reference.\nThe low fluorescence of the minCMV-GFP reporter, close to the autofluorescence level, raised the possibility that the standard background correction of 365 a.u. (measured in cells lacking GFP) was insufficient. Given the potential for systematic biases in sort-seq-derived fluorescence estimates {Peterman and Levine, 2016, 26956374}, RNA-seq measurements from 15 clones carrying enhancer integrations at distinct positions within the Nanog TAD were used as an independent reference to calibrate the fluorescence floor. These 15 clones represent the subset of clones with RNA-seq measurements (Supplementary Table S2; Supplementary Figure S3; further analyzed in Figure 6) for which sort-seq integrations were available within ±1.5 kb of the corresponding enhancer integration site. RNA-seq fold-changes are relative to Δ-5SE clones (Supplementary Figure S3); sort-seq fold-changes are relative to the median of integrations outside the Nanog TAD (Methods).\n(A) Root-mean-square difference (RMSD) between sort-seq and RNA-seq log2 fold-changes across the 15 clones, as a function of the floor subtracted from sort-seq fluorescence. The RMSD is minimal at 567 a.u. (diamond; RMSD = 0.53 log2; 95% bootstrap interval over clones: 542-585 a.u.), compared to 1.26 log2 at the standard 365 a.u. (open circle). The vertical dashed line marks the median fluorescence of integrations outside the Nanog TAD (646 a.u.).\n(B) Sort-seq versus RNA-seq log2 fold-changes for the 15 clones using the standard 365 a.u. floor (open circles) or 567 a.u. floor (filled circles). RNA-seq values represent total GFP expression (DESeq2 estimate for total GFP counts) relative to Δ-5SE clones, while sort-seq values represent the median fold-change of integrations within ±1.5 kb of each clone's integration site. Solid lines show least-squares fits with 95% confidence bands; the dotted line indicates the identity relationship (x = y).\n(C) Effect of the revised fluorescence correction on the measured minCMV-GFP expression by -5SE integrations in the Nanog TAD. Log2 fold-changes relative to integrations outside the Nanog TAD are shown using the standard 365 a.u. correction (gray) or the calibrated 567 a.u. correction (green). RNA-seq fold-changes are shown at the corresponding integration sites (orange). The location of the GFP reporter is indicated by green shading. \n(D) Dynamic range of the minCMV-GFP reporter measured by RNA-seq and sort-seq. RNA-seq: near-WT (n = 3 with reconstituted GFP reporter) and Δ-5SE (n = 13) clones, relative to the Δ-5SE median. Sort-seq: integrations adjacent to the reporter (chr6:122,701,200-122,706,600; n = 26) and outside the Nanog TAD (n = 470 at 365 a.u.; n = 454 at 567 a.u.); both taken relative to the median outside the Nanog TAD. Violins show kernel density distributions, dots represent individual clones or integrations, and bars indicate medians. Arrows indicate the dynamic range between baseline and maximum medians: 4.0 log2 (15.7-fold) for RNA-seq, 2.4 log2 (5.4-fold) for sort-seq using 365 a.u., and 4.0 log2 (16.0-fold) using 567 a.u. as floor. With the 567 a.u. floor, 16 of the 470 integrations outside the Nanog TAD fell below the fluorescence floor and therefore lack a calculable log2 fold-change; however, all integrations within the Nanog TAD remained quantifiable. \n ",
+ "order": 90,
+ "board": {
+  "chipColors": {},
+  "connectors": [],
+  "delColor": "#fa8072",
+  "font": 8,
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "gapH": 4,
+  "gapV": 3,
+  "geneColors": {
+   "Apobec1": "#F8766D",
+   "C3ar1": "#8A6F4E",
+   "Dppa3": "#7CAE00",
+   "Foxj2": "#C77CFF",
+   "GFP": "#00BE67",
+   "Gdf3": "#CD9600",
+   "Nanog": "#00BFC4",
+   "Necap1": "#FF61CC",
+   "Slc2a3": "#00A9FF"
+  },
+  "hidden": [
+   "gfprange_a06mivow"
+  ],
+  "name": "Supplementary Figure: GFP sort-seq floor",
+  "padjAll": true,
+  "panels": {
+   "afit_u8kchnvl": {
+    "id": "afit_u8kchnvl",
+    "label": "A",
+    "opts": {
+     "cloneLabels": false,
+     "fitMarkColor": "#00BE67",
+     "height": 190,
+     "legendDx": 0,
+     "legendDy": -4,
+     "legendPos": "top",
+     "otherModel": false,
+     "ser": {
+      "fit": {
+       "color": "#0bc06e",
+       "shape": "circle"
+      },
+      "meas": {
+       "err": false
+      }
+     },
+     "stats": false,
+     "statsPos": "top",
+     "view": "curve",
+     "xlab": "Floor subtracted (a.u.)",
+     "ylab": "RMS distance from RNA-seq (log2)"
+    },
+    "style": {
+     "ptAlpha": 1,
+     "ptSize": 0.7,
+     "ptStroke": false
+    },
+    "texts": {
+     "100#1": {
+      "hide": true
+     },
+     "300#1": {
+      "hide": true
+     },
+     "500#1": {
+      "hide": true
+     },
+     "floor 365 a.u. (measured)#1": {
+      "t": "autofluorescence (365 a.u.)"
+     },
+     "floor 567 a.u. (fitted)#1": {
+      "t": "floor (567 a.u.)"
+     }
+    },
+    "type": "afit"
+   },
+   "afit_u8kqykdg": {
+    "id": "afit_u8kqykdg",
+    "label": "B",
+    "opts": {
+     "errorBars": false,
+     "height": 190,
+     "legendDx": -1.3,
+     "legendDy": -1.5,
+     "legendPos": "top",
+     "stats": false,
+     "statsDx": -37.8,
+     "statsDy": 39.3,
+     "statsFloat": false,
+     "statsLines": 1,
+     "trendCats": [
+      "meas",
+      "fit"
+     ],
+     "view": "scatter",
+     "xlab": "GFP mRNA, log2FC (RNA-seq)",
+     "ylab": "GFP sort-seq, log2FC"
+    },
+    "style": {
+     "ptSize": 0.7,
+     "ptStroke": false
+    },
+    "texts": {
+     "GFP mRNA, log2FC (RNA-seq)#1": {
+      "t": "GFP mRNA, log2FC"
+     },
+     "floor 365 a.u. (measured)#1": {
+      "t": "autofluorescence (365 a.u.)"
+     },
+     "floor 567 a.u. (fitted)#1": {
+      "t": "floor (567 a.u.)"
+     },
+     "floor 569 a.u. (fitted)#1": {
+      "dx": 0,
+      "dy": 0
+     }
+    },
+    "type": "afit"
+   },
+   "gfprange_4vj8w80m": {
+    "id": "gfprange_4vj8w80m",
+    "label": "D",
+    "opts": {
+     "arrowGap": 0.2,
+     "fcAxis": false,
+     "grid": false,
+     "height": 260,
+     "nearEnd": 122706600,
+     "nearStart": 122701200,
+     "pairPlace": "arrow",
+     "rnaMax": "deseq",
+     "titlePos": "violin",
+     "violinWidth": 0.32
+    },
+    "style": {},
+    "texts": {
+     "RNA-seq maximum#1": {
+      "dx": 0,
+      "dy": -12
+     },
+     "floor 365 a.u. (measured)#1": {
+      "t": "autofluorescence (365 a.u.)"
+     },
+     "floor 567 a.u. (fitted)#1": {
+      "t": "floor (567 a.u.)"
+     }
+    },
+    "type": "gfprange"
+   },
+   "gfprange_a06mivow": {
+    "id": "gfprange_a06mivow",
+    "label": "",
+    "opts": {
+     "arrowGap": 0.2,
+     "fcAxis": false,
+     "grid": false,
+     "height": 260,
+     "nearEnd": 122706600,
+     "nearStart": 122701200,
+     "rnaMax": "deseq",
+     "violinWidth": 0.32
+    },
+    "style": {},
+    "texts": {},
+    "type": "gfprange"
+   },
+   "hoplocus_floorC": {
+    "id": "hoplocus_floorC",
+    "label": "C",
+    "opts": {
+     "bgGenes": false,
+     "colorBy": "single",
+     "dotColor": "#9a9a9a",
+     "dotSeries": [
+      {
+       "color": "#00BE67",
+       "gfpAf": 567,
+       "label": "floor 567 a.u. (fitted)",
+       "screen": "HP2396_GFP",
+       "shape": "square"
+      }
+     ],
+     "dotsHeight": 133,
+     "dotsKeyLabel": "floor 365 a.u. (measured)",
+     "dotsMax": 6.9,
+     "dotsMin": -1,
+     "dotsYlab": "log2FC (sort-seq)",
+     "elements": [
+      "dots",
+      "axis"
+     ],
+     "end": 122910000,
+     "errBars": false,
+     "legend": true,
+     "legendAlign": "end",
+     "legendDx": -5.4,
+     "legendDy": -2,
+     "legendKey": "right",
+     "outLegend": false,
+     "outMode": "same",
+     "rna": true,
+     "rnaLabel": "RNA-seq (GFP), clones",
+     "rnaSize": 2,
+     "screen": "HP2396_GFP",
+     "start": 122550000,
+     "strandGap": 0,
+     "trackGap": 0,
+     "zeroLine": true
+    },
+    "style": {
+     "ptAlpha": 1,
+     "ptShape": "circle",
+     "ptSize": 0.7,
+     "ptStroke": false
+    },
+    "texts": {
+     "265 integrations in Nanog locus#1": {
+      "dx": -169.4,
+      "dy": -16.7,
+      "hide": true
+     },
+     "floor 365 a.u. (measured)#1": {
+      "t": "autofluorescence (365 a.u.)"
+     },
+     "floor 567 a.u. (fitted)#1": {
+      "t": "floor (567 a.u.)"
+     }
+    },
+    "type": "hoplocus"
+   }
+  },
+  "root": {
+   "c": [
+    {
+     "c": [
+      {
+       "id": "afit_u8kchnvl",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "afit_u8kqykdg",
+       "k": "p",
+       "w": 0.95
+      },
+      {
+       "id": "hoplocus_floorC",
+       "k": "p",
+       "w": 2.2
+      }
+     ],
+     "k": "row",
+     "w": 1
+    },
+    {
+     "id": "gfprange_4vj8w80m",
+     "k": "p",
+     "w": 1
+    }
+   ],
+   "k": "col",
+   "w": 1
+  },
+  "savedIdU": "ufmmwdu95ue",
+  "scope": "locus",
+  "theme": "original",
+  "widthMM": 180,
+  "wtColor": "#87ceeb"
+ }
+}

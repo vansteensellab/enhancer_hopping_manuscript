@@ -1,0 +1,16 @@
+sample	fcs_file	table_S3_sample	printout_page	events_in_printout
+hp1	2025-07-23_sortseq_HP2396-pool1_mTurq2.fcs	HP2396#1-mT_rep1	2025-07-23_sortseq_HP2396-pool1-pool2_printout.pdf p1	135885
+hp2	2025-07-23_sortseq_HP2396-pool2_mTurq2.fcs	HP2396#2-mT_rep1	2025-07-23_sortseq_HP2396-pool1-pool2_printout.pdf p2	206760
+hp3	2025-07-29_sortseq_HP2396-pool3_mTurq2.fcs	HP2396#3-mT_rep1	2025-07-29_sortseq_HP2396-pool3_printout.pdf p4	128336
+cm2562	2025-07-29_control_CM2562.fcs		2025-07-29_sortseq_HP2396-pool3_printout.pdf p1	133543
+hp3r2	2026-06-10_sortseq_HP2396-pool3_mTurq2_second-sort.fcs	HP2396#3-mT	2026-06-10_sortseq_HP2396-pool3_mTurq2_second-sort_printout.pdf p1	16940
+gfp	2026-06-10_sortseq_HP2396-pool3_GFP.fcs	HP2396#3-GFP	2026-06-10_sortseq_HP2396-pool3_GFP_printout.pdf p1	10000
+h2715_1	2026-06-11_sortseq_HP2715-pool1_mTurq2.fcs	HP2715#1	2026-06-11_sortseq_HP2715-pool1_mTurq2_printout.pdf p1	14612
+h2715_2	2026-06-11_sortseq_HP2715-pool2_mTurq2.fcs	HP2715#2	2026-06-11_sortseq_HP2715-pool2_mTurq2_printout.pdf p1	31492
+h2715_3	2026-06-11_sortseq_HP2715-pool3_mTurq2.fcs	HP2715#3	2026-06-11_sortseq_HP2715-pool3_mTurq2_printout.pdf p1	43227
+h2712	2026-06-11_sortseq_HP2712-pool1_mTurq2.fcs	HP2712#1-slanted	2026-06-11_sortseq_HP2712-pool1_mTurq2_printout.pdf p1	56012
+sel_neg	2025-04-17_selection_negative-control.fcs		2025-04-17_selection_printout.pdf p1	10000
+sel_pos	2025-04-17_selection_GFP-positive-control.fcs		2025-04-17_selection_printout.pdf p2	10000
+sel_2451	2025-04-17_selection_2451.fcs		2025-04-17_selection_printout.pdf p3	80000
+sel_old2	2025-04-17_selection_2396-old-2.fcs		2025-04-17_selection_printout.pdf p4	50000
+sel_new1	2025-04-17_selection_2396-new-1.fcs		2025-04-17_selection_printout.pdf p5	50000

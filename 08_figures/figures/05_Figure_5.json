@@ -1,0 +1,352 @@
+{
+ "kind": "nanog-explorer-template",
+ "version": 1,
+ "name": "Figure 5",
+ "legend": "Figure 5. CBSs linked -5SE shift the realm-of-activation. (A) The Nanog-P2A-mTurq2 gene with the RMCE cassette in the SB launch site 3.4 kb upstream of the TSS. The full 2.6-kb -5SE sequence is replaced with constructs that contain three tandem CTCF-binding sites (CBSs) in various configurations with the 0.8-kb active core of the -5SE sequence (indicated by gray shading). (B) Measured mTurq2 expression of cell lines carrying indicated constructs, normalized to inert sequence (Δ-5SE phenotype). Bars show mean ± SD in three to five independent clones (top bar is one reference clone measured on four separate days). Chevrons indicate the three CTCF sites, pointing away from or towards the Nanog promoter, which is located to the right of the inserted constructs. (C) Effects of integrations of the \"-5SE <<<\" construct (0.8-kb core followed by three CBSs that point towards this core) on Nanog-mTurq2 expression, plotted as in Figure 2A but separately for integrations in the -5SE <<< orientation (red) or the >>> -5SE orientation (blue) (47 and 49 integrations, respectively). Dashed line shows the -5SE trend of Figure 2A (note the separate y-axis on the right side).",
+ "order": 60,
+ "board": {
+  "chipColors": {
+   "CTCF": "#00008b",
+   "RAD21": "#ff0000"
+  },
+  "connectors": [],
+  "delColor": "#fa8072",
+  "font": 8,
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "gapH": 4,
+  "gapV": 3,
+  "geneColors": {
+   "Apobec1": "#F8766D",
+   "C3ar1": "#8A6F4E",
+   "Dppa3": "#7CAE00",
+   "Foxj2": "#C77CFF",
+   "GFP": "#00BE67",
+   "Gdf3": "#CD9600",
+   "Nanog": "#00BFC4",
+   "Necap1": "#FF61CC",
+   "Slc2a3": "#00A9FF"
+  },
+  "hidden": [],
+  "name": "Figure 5",
+  "padjAll": true,
+  "panels": {
+   "A": {
+    "id": "A",
+    "label": "A",
+    "opts": {
+     "bandBottom": 4,
+     "bandFill": "#fff5f5",
+     "bandSide": 1,
+     "bandSites": true,
+     "cassPos": "center",
+     "coreFill": "#ebebeb",
+     "gapIn": 15,
+     "gapRmce": 15,
+     "inBand": true
+    },
+    "style": {
+     "padLeft": 5
+    },
+    "texts": {
+     "+#1": {
+      "bold": true,
+      "dx": 3,
+      "dy": 10,
+      "size": 1.5574
+     },
+     "2.6 kb#1": {
+      "dx": 0,
+      "dy": 1,
+      "size": 1.0063
+     },
+     "3×, 0.32 kb#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 1.0063,
+      "t": "3×CBS, 0.32 kb"
+     },
+     "CTCF-binding sites (CBS)#1": {
+      "size": 1.082
+     },
+     "Core 0.8 kb#1": {
+      "dx": -1,
+      "dy": -1,
+      "size": 1.0063,
+      "t": "Core, 0.8 kb"
+     },
+     "F3#1": {
+      "bold": true,
+      "size": 1.0063
+     },
+     "FRT#1": {
+      "bold": true,
+      "size": 1.0063
+     },
+     "Forward#1": {
+      "color": "#787878",
+      "italic": true
+     },
+     "Nanog gene#1": {
+      "dx": 0,
+      "dy": 1,
+      "size": 1.0063,
+      "t": "Nanog-P2A-mTurq2"
+     },
+     "RMCE#1": {
+      "hide": true,
+      "t": ""
+     },
+     "RMCE#2": {
+      "size": 1.082
+     },
+     "Reverse#1": {
+      "color": "#787878"
+     },
+     "full −5SE#1": {
+      "dx": 0,
+      "dy": 1,
+      "size": 1.082,
+      "t": "Full −5SE"
+     },
+     "mTurq2#1": {
+      "hide": true
+     },
+     "−5SE#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.082,
+      "t": "−5SE"
+     }
+    },
+    "type": "hopcass"
+   },
+   "B": {
+    "id": "B",
+    "label": "B",
+    "opts": {
+     "barAlpha": 0.5,
+     "barColor": "#e0e0e0",
+     "barColors": {
+      "Δ-5SE": "#ffffff"
+     },
+     "barFill": "#e1c7c7",
+     "barWidth": 0.1,
+     "cassFrac": 0.35,
+     "clonePts": true,
+     "coreFill": "#ebebeb",
+     "ctcfBox": true,
+     "ctcfTop": "pMV001",
+     "ctcfWide": 1.8,
+     "dataset": "ctcf",
+     "groupGap": 0,
+     "grpGapPx": 0,
+     "height": 280,
+     "orient": "h",
+     "rowGap": 17.5,
+     "rowOrder": [
+      "WT",
+      "Δ-5SE",
+      "-5SE",
+      "<<<",
+      ">>>",
+      "-5SE <<<",
+      "-5SE >>>",
+      "<<< -5SE",
+      ">>> -5SE"
+     ],
+     "valueDigits": 2
+    },
+    "style": {
+     "padLeft": 5
+    },
+    "texts": {
+     "0.0#1": {
+      "size": 1.0684
+     },
+     "0.5#1": {
+      "size": 1.0684
+     },
+     "1.0#1": {
+      "size": 1.0684
+     },
+     "<<< −5SE#1": {
+      "dx": 0,
+      "dy": -2,
+      "size": 1.1954
+     },
+     "<<<#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 1.1954
+     },
+     ">>> −5SE#1": {
+      "dx": 0,
+      "dy": -3,
+      "size": 1.1954
+     },
+     ">>>#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 1.1954
+     },
+     "Normalized expression#1": {
+      "dx": -8,
+      "dy": 0,
+      "size": 1.0989
+     },
+     "WT#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 1.1954,
+      "t": "−5SE (2.6 kb)"
+     },
+     "Δ−5SE#1": {
+      "dx": 0,
+      "dy": -1,
+      "size": 1.1954
+     },
+     "−5SE <<<#1": {
+      "dx": 0,
+      "dy": -2,
+      "size": 1.1954
+     },
+     "−5SE >>>#1": {
+      "dx": 0,
+      "dy": -2,
+      "size": 1.1954
+     },
+     "−5SE#1": {
+      "dx": 0,
+      "dy": -2,
+      "size": 1.1954,
+      "t": "−5SE (0.8 kb)"
+     }
+    },
+    "type": "hopfacs"
+   },
+   "C": {
+    "id": "C",
+    "label": "C",
+    "opts": {
+     "axis2LegendTitle": "Right axis:",
+     "axisBalance": true,
+     "bandAlpha": 0.15,
+     "bgCtcf": false,
+     "bgGeneAlpha": 0.05,
+     "bgLP": false,
+     "chipHeight": 30,
+     "ciB": 1000,
+     "dotsHeight": 201,
+     "dotsMin": -0.3,
+     "errAlpha": 0.5,
+     "geneRows": 1,
+     "interpHeight": 130,
+     "interpLegendTitle": "Left axis:",
+     "interpMin": -0.6,
+     "interpZero": true,
+     "marginL": 30,
+     "minusColor": "#c25b5b",
+     "modelArrows": false,
+     "plusColor": "#6090c3",
+     "screen": "HP2712_sl_bc",
+     "series": [
+      {
+       "alpha": 0.25,
+       "axis2": true,
+       "color": "#000000",
+       "dash": true,
+       "fold": 0.66,
+       "ribbon": true,
+       "ribbonColor": "#d9d9d9",
+       "screen": "HP2396"
+      }
+     ],
+     "splitDots": true,
+     "splitInterp": true,
+     "strandGap": 0.5,
+     "zeroLine": true
+    },
+    "style": {
+     "ptAlpha": 1,
+     "ptSize": 1,
+     "ptStroke": false,
+     "ptStrokeW": 0.05
+    },
+    "texts": {
+     "+ (41 integrations in Nanog locus)#1": {
+      "bold": false,
+      "t": "[>>> −5SE] CBS array pointing right\n(41 integrations in Nanog locus)"
+     },
+     "+ (49 integrations in Nanog locus)#1": {
+      "bold": false,
+      "t": "[>>> −5SE] CBS array pointing right\n(52 integrations in Nanog locus)"
+     },
+     "+#1": {
+      "t": "[>>> −5SE] CBS array pointing right"
+     },
+     "Nanog-mTurq (−5SE) ×0.65#1": {
+      "t": "−5SE (re-scaled)"
+     },
+     "Nanog-mTurq (−5SE) ×0.66#1": {
+      "t": "−5SE (scaled down)"
+     },
+     "Nanog-mTurq (−5SE)#1": {
+      "bold": false,
+      "t": "log2(Fold-Change) [−5SE]"
+     },
+     "Nanog-mTurq (−5SE)#2": {},
+     "− (38 integrations in Nanog locus)#1": {
+      "t": "[−5SE <<<] CBS array pointing left\n(38 integrations in Nanog locus)"
+     },
+     "− (47 integrations in Nanog locus)#1": {
+      "t": "[−5SE <<<] CBS array pointing left\n(50 integrations in Nanog locus)"
+     },
+     "−#1": {
+      "t": "[−5SE <<<] CBS array pointing left"
+     }
+    },
+    "type": "hoplocus"
+   }
+  },
+  "root": {
+   "c": [
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "id": "A",
+         "k": "p",
+         "w": 1
+        },
+        {
+         "id": "B",
+         "k": "p",
+         "w": 1
+        }
+       ],
+       "gap": 3,
+       "k": "col",
+       "w": 1
+      },
+      {
+       "id": "C",
+       "k": "p",
+       "w": 2.8
+      }
+     ],
+     "gap": 4,
+     "k": "row",
+     "w": 0.5
+    }
+   ],
+   "k": "col",
+   "w": 1
+  },
+  "savedIdU": "ufmvp3pb7bwsx8",
+  "scope": "locus",
+  "theme": "original",
+  "widthMM": 180,
+  "wtColor": "#87ceeb"
+ }
+}

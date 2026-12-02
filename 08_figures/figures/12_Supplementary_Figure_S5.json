@@ -1,0 +1,1349 @@
+{
+ "kind": "nanog-explorer-template",
+ "version": 1,
+ "name": "Supplementary Figure S5",
+ "legend": "Supplementary Figure S5. H3K9me2 at three -5SE integration sites.\npA-DamID of H3K9me2 around the integration sites of cl158 (A), cl117 (B) and cl326 (C), plotted as in Figure 7. In each panel the clone carrying the integration (experimental, grey) is compared with the other clones in which H3K9me2 was profiled (pooled control, blue). From top to bottom: gene track; domainogram of the difference between control and integration clone over window sizes of ~31 kb to ~1.2 Mb (log10 scale in bp); log2 DamID ratio of the integration clone and the pooled controls, smoothed over 75 GATC fragments (bar, the width of this window in each region). Dashed line indicates the -5SE integration site.\n",
+ "order": 130,
+ "board": {
+  "chipColors": {},
+  "connectors": [],
+  "delColor": "#fa8072",
+  "font": 8,
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "gapH": 4,
+  "gapV": 3,
+  "geneColors": {
+   "Apobec1": "#F8766D",
+   "C3ar1": "#8A6F4E",
+   "Dppa3": "#7CAE00",
+   "Foxj2": "#C77CFF",
+   "GFP": "#00BE67",
+   "Gdf3": "#CD9600",
+   "Nanog": "#00BFC4",
+   "Necap1": "#FF61CC",
+   "Slc2a3": "#00A9FF"
+  },
+  "hidden": [
+   "damlocus_kz2o0b8p",
+   "damlocus_kym38zy0",
+   "d2",
+   "d4",
+   "d3",
+   "damlocus_l5i5oy7x",
+   "damlocus_l39idfpt"
+  ],
+  "name": "Supplementary Figure S5",
+  "padjAll": true,
+  "panels": {
+   "blank_lm9wl2cz": {
+    "id": "blank_lm9wl2cz",
+    "label": "",
+    "opts": {
+     "heightMM": 2
+    },
+    "style": {},
+    "texts": {},
+    "type": "blank"
+   },
+   "d1": {
+    "id": "d1",
+    "label": "A",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Blues",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 1,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 40,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "legendDx": -10.9,
+     "legendDy": 70.5,
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K9me2",
+     "markBadgePos": "tr",
+     "markLabel": [
+      "badge"
+     ],
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl158",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Npl",
+      "Rgs16"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "title",
+      "genes",
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "31.5 kb window#1": {
+      "t": "31.5 kb window"
+     },
+     "4.5#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "cl158 · H3K9me2 · CAS · vs the other clones#1": {
+      "dx": -3.2,
+      "dy": -15.3,
+      "t": "-5SE integration:\nchr1:153,563,827 (Rgs16 locus)"
+     },
+     "log10 scale (bp)#1": {
+      "size": 0.8824
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 5,
+      "size": 0.8824
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "d2": {
+    "id": "d2",
+    "label": "B",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Reds",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 70,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "legendDx": -1.3,
+     "legendDy": -1.6,
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mcKeyBg": false,
+     "mcKeyDx": 0.3,
+     "mcKeyDy": -0.3,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl210",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Arhgef16",
+      "Prdm16",
+      "Ttc34",
+      "Mmel1"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "genes",
+      "microc",
+      "cbs",
+      "chip",
+      "title",
+      "domainogram",
+      "damid",
+      "axis",
+      "rna"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+3.00 **#1": {
+      "size": 1.1
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr4 (Mb)#1": {
+      "size": 0.875
+     },
+     "cl210 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": -1.2999999999999998,
+      "dy": 0,
+      "t": "-5SE integration: chr4:154,628,395 (Prdm16 locus)"
+     },
+     "cl210 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "log2 DamID ratio#1": {
+      "dx": 9,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "d3": {
+    "id": "d3",
+    "label": "C",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Reds",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 70,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl117",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Fbln2",
+      "Wnt7a",
+      "Chchd4",
+      "Tmem43",
+      "Slc6a6"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "genes",
+      "microc",
+      "cbs",
+      "chip",
+      "title",
+      "domainogram",
+      "damid",
+      "axis",
+      "rna"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+1.01 *#1": {
+      "size": 1.1
+     },
+     "+10.73 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "6/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr6 (Mb)#1": {
+      "size": 0.875
+     },
+     "cl117 · H3K27me3 · 129S1 · vs the other clones#1": {
+      "dx": 0,
+      "dy": -1,
+      "t": "-5SE integration: chr6:91,418,133 (Wnt7a locus)"
+     },
+     "cl117 · H3K27me3 · 129S1 · vs the other four clones#1": {
+      "hide": true
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": false
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "d4": {
+    "id": "d4",
+    "label": "D",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Reds",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 70,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "legendDx": 1.9,
+     "legendDy": 0,
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mcKeyBg": false,
+     "mcKeyDx": -1.3,
+     "mcKeyDy": -0.5,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl326",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Bms1",
+      "Ret",
+      "Zfp248",
+      "Zfp9",
+      "Csgalnact2"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "genes",
+      "microc",
+      "cbs",
+      "chip",
+      "title",
+      "domainogram",
+      "damid",
+      "axis",
+      "rna"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+5.54 **#1": {
+      "size": 1.1
+     },
+     "1/13 n.d.#1": {
+      "hide": true
+     },
+     "7/13 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr6 (Mb)#1": {
+      "size": 0.875
+     },
+     "cl326 · H3K27me3 · 129S1 · vs the other clones#1": {
+      "dx": -3.2,
+      "dy": -0.4,
+      "t": "-5SE integration: chr6:118,319,448 (Ret locus)"
+     },
+     "cl326 · H3K27me3 · 129S1 · vs the other four clones#1": {
+      "hide": true
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "damlocus_kya16qiz": {
+    "id": "damlocus_kya16qiz",
+    "label": "B",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Blues",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 1,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 40,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "legendDx": -7.7,
+     "legendDy": 70.4,
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K9me2",
+     "markBadgePos": "tr",
+     "markLabel": [
+      "badge"
+     ],
+     "markSubAlign": "right",
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl117",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Wnt7a"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "title",
+      "genes",
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "4.5#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "chr6 (Mb)#1": {
+      "size": 0.875
+     },
+     "cl117 · H3K9me2 · 129S1 · vs the other clones#1": {
+      "dx": -3.8,
+      "dy": -15.4,
+      "t": "-5SE integration:\nchr6:91,418,133 (Wnt7a locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "log10 scale (bp)#1": {
+      "size": 0.8824
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 5,
+      "size": 0.8824
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "damlocus_kyi10y11": {
+    "id": "damlocus_kyi10y11",
+    "label": "C",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Blues",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 1,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 40,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "legendDx": -7.1,
+     "legendDy": 70.4,
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K9me2",
+     "markBadgePos": "tr",
+     "markLabel": [
+      "badge"
+     ],
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl326",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Ret",
+      "Dhx9",
+      "Npl",
+      "Rgs8",
+      "Rgs16",
+      "Rnasel"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "title",
+      "genes",
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 1000,
+     "viewShift": 0
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "4.5#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "chr6 (Mb)#1": {
+      "size": 0.875
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "cl326 · H3K9me2 · 129S1 · vs the other clones#1": {
+      "dx": -1.9,
+      "dy": -16,
+      "t": "-5SE integration:\nchr6:118,319,448 (Ret locus)"
+     },
+     "log10 scale (bp)#1": {
+      "size": 0.8824
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 9,
+      "size": 0.8824
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "damlocus_kym38zy0": {
+    "id": "damlocus_kym38zy0",
+    "label": "",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Blues",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 70,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K27me3",
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "Nanog",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Csgalnact2",
+      "Ret",
+      "Bms1",
+      "Zfp248",
+      "Zfp9",
+      "Ankrd26",
+      "Dhx9",
+      "Npl",
+      "Rgs8",
+      "Rgs16",
+      "Rnasel"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "title",
+      "genes",
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "damlocus_kz2o0b8p": {
+    "id": "damlocus_kz2o0b8p",
+    "label": "",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Blues",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 70,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K9me2",
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "Nanog",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Csgalnact2",
+      "Ret",
+      "Bms1",
+      "Zfp248",
+      "Zfp9",
+      "Ankrd26",
+      "Dhx9",
+      "Npl",
+      "Rgs8",
+      "Rgs16",
+      "Rnasel"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "title",
+      "genes",
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 750
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "damlocus_l39idfpt": {
+    "id": "damlocus_l39idfpt",
+    "label": "",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Greens",
+     "design": "cl110",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 40,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K9me3",
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl326",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Csgalnact2",
+      "Ret",
+      "Bms1",
+      "Zfp248",
+      "Zfp9",
+      "Ankrd26",
+      "Dhx9",
+      "Npl",
+      "Rgs8",
+      "Rgs16",
+      "Rnasel"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 1000,
+     "viewShift": 0
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   },
+   "damlocus_l5i5oy7x": {
+    "id": "damlocus_l5i5oy7x",
+    "label": "",
+    "opts": {
+     "allele": "129S1",
+     "cbsSize": 0.7,
+     "chip": [
+      "CTCF",
+      "RAD21",
+      "H3K27me3"
+     ],
+     "ctrlPal": "Reds",
+     "design": "others",
+     "envelope": false,
+     "expPal": "Greys",
+     "geneRows": 2,
+     "heights": {
+      "cbs": 8,
+      "chip": 16,
+      "damid": 70,
+      "domainogram": 30,
+      "geneRow": 14,
+      "genes": 40,
+      "microc": 50,
+      "rna": 88
+     },
+     "lfcMode": "sig",
+     "lfcShort": true,
+     "mark": "H3K27me3",
+     "mcKeyBg": false,
+     "mcKeyScale": 0.9,
+     "mcKeyTitle": "contacts (ICE)",
+     "mcKeyWidth": 46,
+     "mcMax": 300000,
+     "mcPal": "fall",
+     "mcRes": "2000",
+     "nsColor": "#ffc7c7",
+     "refColor": "#c2c2c2",
+     "region": "cl326",
+     "rnaCols": 5,
+     "rnaGenes": [
+      "Csgalnact2",
+      "Ret",
+      "Bms1",
+      "Zfp248",
+      "Zfp9",
+      "Ankrd26",
+      "Dhx9",
+      "Npl",
+      "Rgs8",
+      "Rgs16",
+      "Rnasel"
+     ],
+     "rnaN": 4,
+     "rnaSort": "custom",
+     "sigMode": "stars",
+     "siteLine": true,
+     "statLayout": "line",
+     "statPos": "above",
+     "threshold": 0.05,
+     "tracks": [
+      "title",
+      "genes",
+      "domainogram",
+      "damid",
+      "axis"
+     ],
+     "viewKb": 1000,
+     "viewShift": 0
+    },
+    "style": {
+     "frameW": 0.5,
+     "ptSize": 0.5,
+     "ptStroke": false,
+     "tickPt": 6
+    },
+    "texts": {
+     "+2.33 *#1": {
+      "dx": 0,
+      "dy": 0,
+      "size": 1.1
+     },
+     "+8.37 ***#1": {
+      "size": 1.1
+     },
+     "1/12 n.d.#1": {
+      "hide": true
+     },
+     "3/12 n.d.#1": {
+      "hide": true
+     },
+     "9/12 n.d.#1": {
+      "hide": true
+     },
+     "H3K27me3 (ChIP)#1": {
+      "t": "H3K27me3"
+     },
+     "TPM, enh. allele#1": {
+      "dx": 9,
+      "dy": 0,
+      "size": 1.464,
+      "t": "TPM"
+     },
+     "chr1 (Mb)#1": {
+      "bold": false,
+      "hide": false,
+      "size": 0.875
+     },
+     "cl158 · H3K27me3 · CAS · vs the other clones#1": {
+      "dx": 0,
+      "dy": 0,
+      "t": "-5SE integration: chr1:153,563,827 (Rgs16 locus)"
+     },
+     "cl158 · H3K27me3 · CAS · vs the other four clones#1": {
+      "hide": true
+     },
+     "log2 DamID ratio#1": {
+      "dx": 10,
+      "dy": 0
+     },
+     "micro-C, 5 kb#1": {
+      "size": 1.21
+     }
+    },
+    "type": "damlocus"
+   }
+  },
+  "root": {
+   "c": [
+    {
+     "c": [
+      {
+       "id": "d1",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "damlocus_kya16qiz",
+       "k": "p",
+       "w": 1
+      },
+      {
+       "id": "damlocus_kyi10y11",
+       "k": "p",
+       "w": 1
+      }
+     ],
+     "k": "row",
+     "w": 1
+    },
+    {
+     "id": "blank_lm9wl2cz",
+     "k": "p",
+     "w": 1
+    }
+   ],
+   "k": "col",
+   "w": 1
+  },
+  "savedIdU": "ufmvp3xbjryi3j",
+  "scope": "locus",
+  "theme": "original",
+  "widthMM": 180,
+  "wtColor": "#87ceeb"
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "kind": "nanog-explorer-template",
+ "version": 1,
+ "name": "Figure 2",
+ "legend": "Figure 2. Systematic mapping of -5SE enhancer activity across the Nanog TAD. (A) Upper panel: Activation of Nanog-mTurq2 by 386 individual -5SE integrations, calculated as the log2 fold-change over the median score of 710 integrations outside the Nanog TAD. Data are combined from three independent experiments. Black: + strand integrations (same orientation as endogenous -5SE); red: - strand integrations. Error bars represent 95% confidence intervals (see Methods). Integrations in the 5′ UTR and exons of Nanog were left out because they disrupt Nanog-P2A-mTurq2 protein expression. Middle panel: Line representing the median of 1,000 linear interpolations through randomly resampled subsets of the integrations; band indicates 2.5–97.5% quantiles. Shaded regions indicate gene bodies. The green shade marks the SB launch site from which the -5SE was mobilized. Lower composite panel: CBSs (triangles denote motif orientation) and CTCF and RAD21 ChIP-seq in wild-type mESCs (data from {Eder, 2025, 40966339; Justice, 2020, 32294452}). (B) Technical reproducibility of the score: the score of each integration calculated from the 5′ ITR library against the score from the 3′ ITR library, two independent library preparations from the same sorted cells (log2 fold-change over the baseline of the pool; dotted line, y = x; r, Pearson correlation; ρ, Spearman correlation). (C) Nanog activation by -5SE integrations in + versus - orientation at matched positions, per 3kb bin (44 bins containing integrations in both orientations). Blue line: linear fit with 95% confidence interval; r: Pearson correlation coefficient. [draft: n and the counting unit follow the settings of the panel]",
+ "order": 30,
+ "board": {
+  "chipColors": {
+   "CTCF": "#00008b",
+   "RAD21": "#ff0000"
+  },
+  "connectors": [],
+  "delColor": "#fa8072",
+  "font": 8,
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "gapH": 4,
+  "gapV": 3,
+  "geneColors": {
+   "Apobec1": "#F8766D",
+   "C3ar1": "#8A6F4E",
+   "Dppa3": "#7CAE00",
+   "Foxj2": "#C77CFF",
+   "GFP": "#00BE67",
+   "Gdf3": "#CD9600",
+   "Nanog": "#00BFC4",
+   "Necap1": "#FF61CC",
+   "Slc2a3": "#00A9FF"
+  },
+  "hidden": [
+   "blank_tqmws5pl"
+  ],
+  "name": "Figure 2",
+  "padjAll": true,
+  "panels": {
+   "A": {
+    "id": "A",
+    "label": "A",
+    "opts": {
+     "bgCtcf": false,
+     "bgGeneAlpha": 0.05,
+     "cbsSize": 0.7,
+     "colorBy": "strand",
+     "dotsHeight": 130,
+     "elements": [
+      "models",
+      "dots",
+      "interp",
+      "cbs",
+      "chip:CTCF",
+      "chip:RAD21",
+      "axis"
+     ],
+     "errAlpha": 0.3,
+     "interpBin": 2.1,
+     "interpHeight": 125,
+     "interpZero": true,
+     "legendReverse": false,
+     "lpColor": "#4ed728",
+     "screen": "HP2396",
+     "series": [
+      {
+       "screen": "HP2396"
+      }
+     ],
+     "zeroLine": true
+    },
+    "style": {
+     "ptAlpha": 0.7,
+     "ptShape": "square",
+     "ptSize": 0.7,
+     "ptStroke": false
+    },
+    "texts": {},
+    "type": "hoplocus"
+   },
+   "B": {
+    "id": "B",
+    "label": "C",
+    "opts": {
+     "bins": 100,
+     "fitColor": "#ff3333",
+     "screen": "HP2396"
+    },
+    "style": {
+     "ptAlpha": 1,
+     "ptSize": 0.7,
+     "ptStroke": false
+    },
+    "texts": {
+     "n = 44#1": {
+      "t": "n = 44  bins"
+     }
+    },
+    "type": "hopstrand"
+   },
+   "C": {
+    "id": "C",
+    "label": "B",
+    "opts": {
+     "aspect": 1,
+     "colorBy": "pool",
+     "legendCols": 5,
+     "legendDx": -3,
+     "legendDy": -6.6,
+     "legendPos": "top",
+     "legendPt": 0.8,
+     "pointAlpha": 0.7,
+     "poolColors": [
+      "#878787",
+      "#007cd9",
+      "#001d8f"
+     ],
+     "screen": "HP2396",
+     "shapeByPool": true,
+     "unit": "posstrand",
+     "xmax": 4.8,
+     "xmin": -1.9,
+     "ymax": 4.8,
+     "ymin": -1.9
+    },
+    "style": {
+     "ptAlpha": 0.65,
+     "ptSize": 0.4,
+     "ptStroke": false
+    },
+    "texts": {
+     "n = 962 positions#1": {
+      "hide": true
+     },
+     "n = 983 sites#1": {
+      "hide": true
+     },
+     "ρ = 0.87#1": {
+      "hide": true
+     },
+     "ρ = 0.874#1": {
+      "hide": true
+     }
+    },
+    "type": "hopitr"
+   },
+   "blank_tqmws5pl": {
+    "id": "blank_tqmws5pl",
+    "label": "",
+    "opts": {
+     "heightMM": 40
+    },
+    "style": {},
+    "texts": {},
+    "type": "blank"
+   }
+  },
+  "root": {
+   "c": [
+    {
+     "c": [
+      {
+       "id": "A",
+       "k": "p",
+       "w": 2.8
+      },
+      {
+       "c": [
+        {
+         "id": "C",
+         "k": "p",
+         "w": 1
+        },
+        {
+         "id": "B",
+         "k": "p",
+         "w": 1
+        }
+       ],
+       "k": "col",
+       "w": 1
+      }
+     ],
+     "k": "row",
+     "w": 1
+    }
+   ],
+   "k": "col",
+   "w": 1
+  },
+  "savedIdU": "ufmvp3njiujufc",
+  "scope": "locus",
+  "theme": "original",
+  "widthMM": 180,
+  "wtColor": "#87ceeb"
+ }
+}
