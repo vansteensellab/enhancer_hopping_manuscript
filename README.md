@@ -45,22 +45,6 @@ Run times on one desktop core: the sort-seq bootstrap about 30 minutes, the pA-D
 domainograms about 10 minutes, the pA-DamID sensitivity about 25 minutes, the Micro-C extraction a few minutes; every other
 script seconds to a few minutes.
 
-## Seeds
-
-Every random draw is seeded from `config.R`, so a second run gives the same tables:
-
-| Seed | Draw |
-|---|---|
-| `SEED` (123) | Poisson bootstrap of the sort-seq scores |
-| `SEED_FIG` + offset + `seed_index` | the random subsets of the sort-seq profiles; `seed_index` per screen is in `R/sortseq_screens.R` |
-| `SEED_FACS_MC` | the error draws behind the FACS fold-change intervals |
-| `SEED_GFP_FLOOR`, `SEED_GFP_RANGE` | the resampling behind the intervals of Supplementary Figure S1 |
-| `SEED_PADAMID` (1818) | the 50,000 fragments of the pA-DamID LOESS fit |
-| `set.seed(1)` in `map_insertions.R` | the pick among tied positions in the mapping workflow |
-
-The bootstrap draws also depend on the row order of dplyr (1.1 or later). The mapping workflow resolves tied positions at
-random with a fixed seed (`set.seed(1)` in `01_integration_mapping/map_insertions.R`); the published insertion tables were
-made before that seed was added and can differ at tied positions.
 
 ## Figure panels
 
