@@ -11,11 +11,11 @@ re-integrated -5SE against the other clones, on the allele that carries the -5SE
 | `03_sensitivity.R` | how far other LOESS seeds and a pseudocount of 30 move the colored domainogram cells | `padamid_sensitivity.tsv` | (no panel) | ~25 min |
 
 Input: the count tables `<clone>_<mark>_rep<n>[_<allele>]-gatc.counts.txt.gz` in `DATA_DIR/gatc_counts` (unpack
-`gatc_counts.tar` with `tar -xzf`; it is gzip-compressed). H3K14ac libraries are not used.
+`gatc_counts.tar` with `tar -xzf`; it is gzip-compressed). 
 
 ## The calculation
 
-That of `plot_domainograms_martijn2.R` (V. Franceschini-Santos), without its plotting: a fragment with more than 100x the library
+That of `plot_domainograms_martijn2.R` (original R script), without its plotting: a fragment with more than 100x the library
 mean is set to the mean, log2 ratio of antibody to Dam over 75-fragment windows (pseudocount 30), a LOESS correction of the
 experimental against the control profile fitted on 50,000 random fragments (seed 1818), and domainograms over 28 window
 sizes (75 to 2,917 fragments) that rank the difference genome-wide; the top and bottom 5% are colored. The domainograms use
