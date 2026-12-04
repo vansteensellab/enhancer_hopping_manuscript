@@ -1,0 +1,30 @@
+# Local paths to the large inputs; every absolute path lives here and nowhere else.
+config_local.R
+
+# Large inputs, fetched from the accessions in README.md
+data/*
+!data/README.md
+!data/*.csv
+!data/*.tsv
+!data/*.bed
+!data/*.xlsx
+!data/sort_gating/
+!data/sort_gating/*.tsv
+
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/staging/
+
+# Snakemake
+.snakemake/
+
+# Outputs: made by the scripts, archived on Zenodo
+results/
+08_figures/pdf/
+
+# OS
+.DS_Store
