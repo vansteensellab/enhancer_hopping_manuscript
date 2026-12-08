@@ -1,0 +1,265 @@
+###############################################################################
+## snakemake config - damid pipeline ##########################################
+###############################################################################
+## Tom van Schaik
+## 171120
+## version 1.3
+
+# Introduction snakemake:
+# Snakemake is a bioinformatics pipeline tool written in python. It follows the 
+# 'make'-logic: you determine rules with which files can be generated, and 
+# which input files these require. Snakemake will try to execute the first rule
+# given, and execute other rules based on the input the final rule requires. 
+# In this way, you have a pipeline. 
+# Some cool features of snakemake:
+# - You give input and output file names, and snakemake will do the rest.
+# - If a rule gives an error, the output file is automatically removed, to 
+#   prevent "partial" data files.
+# - Given a number of cores to snakemake, it will automatically parallelize 
+#   things when possible. 
+# - You can create a fancy workflow overview picture.
+
+# This is the config file for a damid snakemake pipeline, where you list 
+# parameters which will be used in the pipeline.
+
+# Versions:
+# 1.0 - Initial version
+# 1.1 - Updated pipeline
+# 1.2 - Added replicates + changed basename scheme
+# 1.3 - Changed mapping to bwa mem for 4DN compatibility
+
+###############################################################################
+### Parameters and file locations #############################################
+###############################################################################
+
+# FastQC
+conda_fastqc: ../../bin/fastqc/conda_fastqc.yaml
+
+# Parsing
+read_parser: bin/read_parser/read_parser.py
+read_structure: bin/read_parser/read_structure_directligation.txt
+conda_parser: ../../bin/read_parser/conda_parser.yaml
+
+# Mapping
+mapper: bin/mapping/mapping_bwa.sh
+genome_index: /DATA/scratch/usr/t.v.schaik/data/genomes/mm10/ENCODE/mm10_no_alt_analysis_set_ENCODE
+conda_mapping: /DATA/usr/v.franceschini/MISC/vf230516_ste_conda_env.yaml
+
+# Counting
+gatc_counting: bin/gatc_counting/gatc_counting_mm10.R
+gatc_gff: /DATA/scratch/usr/t.v.schaik/data/genomes/mm10/ENCODE/mm10_no_alt_analysis_set_ENCODE_gatc_fragments.gff
+#bins: "5,10,20,25,50,100"
+bins: "10,25"
+
+# Normalizing
+normalize_damid: bin/normalization/normalize_damid.R
+normalize_method: dam-log2
+pseudo: 1
+combine_replicates: bin/normalization/combine_replicates.R
+
+# Tracks
+bed2bigwig: bin/data_tracks/bed2BigWig.R
+chrom_sizes: /DATA/scratch/usr/t.v.schaik/data/genomes/mm10/mm10.chrom.sizes
+
+# HMM
+hmm_calling: "bin/HMM_calling/HMM.R"
+
+# File report - the locations should be relative from the snakemake file
+report_relative_location: "./"    # required for previous versions of snakemake
+file_report: "../../bin/reports/experiment_statistics_mm10.Rmd"
+replicate_report: "../../bin/reports/replicate_statistics.Rmd"
+# Centromeres - only relevant for human and not for mouse
+#centromeres_bed: "bin/reports/ts171110_hg38_centromeres.bed.gz"
+
+# Statistics
+gather_statistics: "bin/statistics/gather_statistics_strainspecific.R"
+merge_statistics: "bin/statistics/merge_statistics.R"
+
+# Multiqc
+conda_multiqc: ../../bin/multiqc/conda_multiqc.yaml
+
+
+###############################################################################
+### WASP strain specific config ###############################################
+###############################################################################
+
+# Note: I have integrated the WASP snakefile (from some time ago) in the DamID
+# pipeline. Many WASP-specific things are not not required anymore, and 
+# commented. In this document, I have added the WASP configuration. The actual
+# WASP rules are in a separate document.
+
+
+# py2 is a hack so that python2 scripts can be called
+# by snakemake (which is written in python3). The value should
+# be a command to do whatever is needed to setup a python2 environment and
+# call the python2 interpreter. Depending on your system configuration,
+# this might involve setting the PATH environment variable or
+# just calling python2
+# "py2" : "PATH=$HOME/anaconda2/bin:$PATH; python ",
+#py2: "PATH=/home/t.v.schaik/mydata/miniconda3/envs/WASP_python2/bin:$PATH; python "
+# "py2" : "/home/t.v.schaik/mydata/miniconda3/envs/WASP_python2/bin/python",
+
+# WASP directory containing scripts
+wasp_dir: "/home/t.v.schaik/mydata/src/WASP/"
+
+# # directory to write all output data files to
+# "output_dir" :  "WASP_ts190215_newparsing",
+
+# location of chromInfo file containing chromosome names and lengths
+# (can be downloaded from UCSC genome browser)
+chrom_info: "/home/t.v.schaik/mydata/data/genomes/mm10/mm10.chrom.sizes"
+
+# directory to read VCF files from (used to write SNP input files)
+# "vcf_dir" : "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP",
+# vcf_dir: "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP"
+
+# OLD way: directory to write SNP plain text input files to
+snp_dir: "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP/SNP_tables"
+
+## directory to write SNP HDF5 input files to
+#snp_h5_dir: "WASP_output/SNPs"
+
+# path to samtools
+samtools: "samtools"
+
+## path to bowtie2 aligner
+#bowtie2: "bowtie2"
+
+## prefix for bowtie2 reference genome index
+#bowtie2_index : "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/bowtie2_index/GRCm38_68"
+
+# WASP conda
+conda_WASP: "../../bin/WASP/conda_WASP.yaml"
+
+# split genomes - custom function to split genomes based on SNP presence
+split_genomes: "bin/WASP/split_bam_genomes.py"
+
+
+###############################################################################
+### Input and output ##########################################################
+###############################################################################
+
+# Note #1: use spaces instead of tabs for some reason!
+
+# Output directories
+output_dir: "results_mm10_nextseq_strainspecific"
+
+out_fastqc: fastqc
+out_fastqc_parsed: fastqc_parsed
+out_parse: parsed
+out_map: mapped
+out_count: counts
+out_norm: normalized
+out_tracks_norm: tracks/normalized
+out_tracks_counts: tracks/counts
+out_hmm: "HMM"
+out_report_experiment: "reports/experiment"
+out_report_replicate: "reports/replicate"
+out_statistics: statistics
+out_multiqc: multiqc
+
+out_WASP: "WASP_tmp"
+out_map_strainspecific: "mapped_strainspecific"
+
+
+# Basename target to basename dam-only control list
+basenames:
+
+  #####################################
+  ### F1 hybrid mESCs ############################
+  #####################################
+
+  ###   LD EXXX
+  ###   Martijn performed pA-DamID on some recombined clones
+  ###   Ab: H3K9me2, H3K27me3
+
+
+  T48h20r16_rep1_Dam:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_1_CM2021_DAM_rep1_CAACCATACA-ACCGGTTATA_S1_R1_001.fastq.gz
+  T201h65r21_rep1_Dam:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_2_CM2027_DAM_rep1_GTAGGCCGTT-GCCACTGTCT_S2_R1_001.fastq.gz
+  T201h49r7_rep1_Dam:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_3_CM2071_DAM_rep1_CGGATTGATC-AGTCACAACA_S3_R1_001.fastq.gz
+  T48h20r16_rep2_Dam:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_4_CM2021_DAM_rep2_ACCTTCGGAC-GACCGTAGAT_S4_R1_001.fastq.gz
+  T201h65r21_rep2_Dam:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_5_CM2027_DAM_rep2_TATCATGTCG-TAATCTGCAC_S5_R1_001.fastq.gz
+  T201h49r7_rep2_Dam:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_6_CM2071_DAM_rep2_CGTCTAGTAA-TTAATCCAGC_S6_R1_001.fastq.gz
+  T48h20r16_rep1_K9me2:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_11_CM2071_H3K9me2_rep1_GTCTTCTCGA-TGGTGCCAAC_S11_R1_001.fastq.gz
+  T48h20r16_rep1_K27me3:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_12_CM2071_H3K27me3_rep1_ATACACAGAG-AGTCAGAAGG_S12_R1_001.fastq.gz
+  T201h65r21_rep1_K9me2:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_9_CM2027_H3K9me2_rep1_TCCAGCGAAG-GTTCTATGTC_S9_R1_001.fastq.gz
+  T201h65r21_rep1_K27me3:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_10_CM2027_H3K27me3_rep1_GTACTAAGAG-CGCTCTAGAT_S10_R1_001.fastq.gz
+  T201h49r7_rep1_K9me2:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_7_CM2021_H3K9me2_rep1_TTAAGTGCGT-ACCTGTCGCT_S7_R1_001.fastq.gz
+  T201h49r7_rep1_K27me3:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_8_CM2021_H3K27me3_rep1_TCGGAGACCT-AAGGTTACTC_S8_R1_001.fastq.gz
+  T48h20r16_rep2_K9me2:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_13_CM2021_H3K9me2_rep2_CGTGGCAGAA-TCTTCCGATG_S13_R1_001.fastq.gz
+  T48h20r16_rep2_K27me3:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_14_CM2021_H3K27me3_rep2_CAACAGGTAG-GACGATAGTG_S14_R1_001.fastq.gz
+  T201h65r21_rep2_K9me2:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_15_CM2027_H3K9me2_rep2_TGATTCCACA-CTCTAGCCGT_S15_R1_001.fastq.gz
+  T201h65r21_rep2_K27me3:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_16_CM2027_H3K27me3_rep2_TAAGGCGATC-GTTAGCACAA_S16_R1_001.fastq.gz
+  T201h49r7_rep2_K9me2:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_17_CM2071_H3K9me2_rep2_AATCCAGGAT-CATGCAGAGT_S17_R1_001.fastq.gz
+  T201h49r7_rep2_K27me3:
+    - /shared/gcf/m.verkuilen/8116/NOVA353_fastq_files/8116_18_CM2071_H3K27me3_rep2_AAGGTACCGT-CTGATCTTGT_S18_R1_001.fastq.gz
+
+
+# Bam control list, using basenames only
+dam_controls:
+
+  T48h20r16_rep1_K9me2: T48h20r16_rep1_Dam
+  T48h20r16_rep1_K27me3: T48h20r16_rep1_Dam
+  T201h65r21_rep1_K9me2: T201h65r21_rep1_Dam
+  T201h65r21_rep1_K27me3: T201h65r21_rep1_Dam
+  T201h49r7_rep1_K9me2: T201h49r7_rep1_Dam
+  T201h49r7_rep1_K27me3: T201h49r7_rep1_Dam
+  T48h20r16_rep2_K9me2: T48h20r16_rep2_Dam
+  T48h20r16_rep2_K27me3: T48h20r16_rep2_Dam
+  T201h65r21_rep2_K9me2: T201h65r21_rep2_Dam
+  T201h65r21_rep2_K27me3: T201h65r21_rep2_Dam
+  T201h49r7_rep2_K9me2: T201h49r7_rep2_Dam
+  T201h49r7_rep2_K27me3: T201h49r7_rep2_Dam
+
+
+
+
+# Replicate experiments
+replicates:
+
+# Not relevant but just so the pipeline does not crash
+
+  T48h20r16_K9me2:
+    - T48h20r16_rep1_K9me2
+    - T48h20r16_rep2_K9me2
+
+  T48h20r16_K27me3:
+    - T48h20r16_rep1_K27me3
+    - T48h20r16_rep2_K27me3
+
+  T201h65r21_K9me2:
+    - T201h65r21_rep1_K9me2
+    - T201h65r21_rep2_K9me2
+
+  T201h65r21_K27me3:
+    - T201h65r21_rep1_K27me3
+    - T201h65r21_rep2_K27me3
+
+  T201h49r7_K9me2:
+    - T201h49r7_rep1_K9me2
+    - T201h49r7_rep2_K9me2
+
+  T201h49r7_K27me3:
+    - T201h49r7_rep1_K27me3
+    - T201h49r7_rep2_K27me3
+
+
+
+

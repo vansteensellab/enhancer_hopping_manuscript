@@ -1,0 +1,222 @@
+---
+title: "Getting Gene Counts for DESeq2"
+author: "Vinícius Franceschini-Santos"
+date: "2024-06-27"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Intro
+
+I've tried to use the WASP pipeline to get allele-specific RNA-Seq reads. 
+Moreno also has an approach for this but I'm not sure if it's better or worse. 
+Then I used the WASP pipeline to get the allele-specific reads and then use DESeq2 to get the gene counts.
+The idea here of this script is to compare the gene counts from the WASP pipeline with the gene counts from the Moreno's pipeline, to what is the best approach to get allele-specific reads.
+
+# Getting the gene counts from the bam files
+
+Remember the genomes are CAST and 129. I'll do it with the summarizeOverlaps function from the GenomicAlignments package.
+
+```{r}
+library(GenomicAlignments)
+library(TxDb.Mmusculus.UCSC.mm10.knownGene)
+library(BiocParallel)
+library(Rsamtools)
+library(dplyr)
+library(stringr)
+
+# setting number of cores
+paramMulti <- MulticoreParam(workers = 100)
+paramSerial <- SerialParam()
+register(paramSerial)
+
+# Load the annotation
+geneExons <- exonsBy(TxDb.Mmusculus.UCSC.mm10.knownGene, by = "gene")
+#geneExosENS <- exonsBy(TxDb.Mmusculus.UCSC.mm10.ensGene, by = "gene")
+
+
+# Add coordinates to the geneExons
+add_coordinates_to_gr <- function(gr, chr, start, end, strand, name){
+    tmp_gr = GRanges(seqnames = Rle(chr), 
+                     ranges = IRanges(start = start, end = end), 
+                     strand = strand,
+                     seqinfo = seqinfo(gr))
+    mcols(tmp_gr)$exon_id = name
+    mcols(tmp_gr)$exon_name = name
+    names(tmp_gr) = name
+    return(c(gr, tmp_gr))
+}
+
+tmp = add_coordinates_to_gr(geneExons, 
+                                        chr="chr6",
+                                        start = 122701595,
+                                        end = 122704170,
+                                        strand = "*",
+                                        name = "5enhancer"
+                                        )
+
+geneExons_with_enha = add_coordinates_to_gr(tmp, 
+                                        chr="chr6",
+                                        start = 122704220,
+                                        end = 122707274,
+                                        strand = "*",
+                                        name = "Nanog5p"
+                                        )
+
+# Load the bam files
+library(Rsamtools)
+# ALLELE_SPECIFIC
+bamFilesToCount <- c( list.files("../02_output/VF240627_output/mapped_strainspecific", pattern = "bam$", full.names = T),
+                      list.files("../02_output/mapped_strainspecific/", pattern = "bam$", full.names = T))
+
+names(bamFilesToCount) <- c(
+    list.files("../02_output/VF240627_output/mapped_strainspecific", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", ""),
+    list.files("../02_output/mapped_strainspecific/", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", "")
+)
+
+# NORMAL MAPPING (NO ALLELEs)
+normal_bams <- c( list.files("../02_output/VF240627_output/mapped", pattern = "bam$", full.names = T),
+                      list.files("../02_output/mapped", pattern = "bam$", full.names = T))
+
+names(normal_bams) <- c(
+    list.files("../02_output/VF240627_output/mapped", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", ""),
+    list.files("../02_output/mapped", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", "")
+)
+
+myBams <- BamFileList(bamFilesToCount, yieldSize = 10000)
+geneCounts = summarizeOverlaps(geneExons_with_enha, myBams, ignore.strand = TRUE, BPPARAM = paramMulti)
+# Normal mapping
+normal_bams <- BamFileList(normal_bams, yieldSize = 10000)
+geneCounts_normal = summarizeOverlaps(geneExons_with_enha, normal_bams, ignore.strand = TRUE, BPPARAM = paramMulti)
+
+```
+
+# Getting counts for the enhancers of interest
+
+```{r}
+# Allele-specific
+assay(geneCounts) %>%
+    # extract last two columns
+    tail(2) %>% 
+    t() %>%
+    as.data.frame() %>%
+    mutate(
+        Sample = rownames(.)
+    ) %>%
+    as_tibble() %>%
+    write.table("VF241017_enhancer_AS_counts.tsv", sep = "\t", quote = F, row.names = F)
+
+# Normal mapping
+assay(geneCounts) %>%
+    # extract last two columns
+    tail(2) %>% 
+    t() %>%
+    as.data.frame() %>%
+    mutate(
+        Sample = rownames(.)
+    ) %>%
+    as_tibble() %>%
+    write.table("VF241017_enhancer_NORMAL_counts.tsv", sep = "\t", quote = F, row.names = F)
+```
+
+just making a lil bit more of processing before comparing to moreno's data
+ 
+```{r}
+wasp_results_raw =
+data.frame(ENTREZID = rownames(assay(geneCounts)),
+                              assay(geneCounts)) %>% as_tibble()
+#library(tximport)
+library(org.Mm.eg.db)
+wasp_results_raw$GeneSymbol <- mapIds(org.Mm.eg.db,
+                                       keys = wasp_results_raw$ENTREZID,
+                                       column = "SYMBOL",
+                                       keytype = "ENTREZID",
+                                       multiVals = "first")
+
+# Sum all the counts for the same gene
+wasp_results_raw =
+    wasp_results_raw %>%
+    dplyr::select(-ENTREZID) %>%
+    group_by(GeneSymbol) %>%
+    summarise_all(sum) %>%
+    as.data.frame() %>%
+    na.omit()
+
+rownames(wasp_results_raw) = 
+    wasp_results_raw$GeneSymbol
+
+write.table(wasp_results_raw, "VF240627_gene_counts_WASP.tsv", sep = "\t", quote = F, row.names = F)
+``` 
+
+# Same but before the strain-specific
+
+```{r}
+library(GenomicAlignments)
+library(TxDb.Mmusculus.UCSC.mm10.knownGene)
+library(BiocParallel)
+library(Rsamtools)
+library(dplyr)
+library(stringr)
+
+# setting number of cores
+paramMulti <- MulticoreParam(workers = 100)
+paramSerial <- SerialParam()
+register(paramSerial)
+
+# Load the annotation
+geneExons <- exonsBy(TxDb.Mmusculus.UCSC.mm10.knownGene, by = "gene")
+#geneExosENS <- exonsBy(TxDb.Mmusculus.UCSC.mm10.ensGene, by = "gene")
+
+# Load the bam files
+library(Rsamtools)
+
+# now do the same but using list_files
+bamFilesToCount <- list.files("../02_output/VF240627_output/mapped", pattern = "bam$", full.names = T)
+
+names(bamFilesToCount) <- list.files("../02_output/VF240627_output/mapped", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", "")
+
+myBams <- BamFileList(bamFilesToCount, yieldSize = 10000)
+geneCounts = summarizeOverlaps(geneExons, myBams, ignore.strand = TRUE, BPPARAM = paramMulti)
+
+```
+just making a lil bit more of processing before comparing to moreno's data
+ 
+```{r}
+raw_results =
+data.frame(ENTREZID = rownames(assay(geneCounts)),
+                              assay(geneCounts)) %>% as_tibble()
+#library(tximport)
+library(org.Mm.eg.db)
+raw_results$GeneSymbol <- mapIds(org.Mm.eg.db,
+                                       keys = raw_results$ENTREZID,
+                                       column = "SYMBOL",
+                                       keytype = "ENTREZID",
+                                       multiVals = "first")
+
+# Sum all the counts for the same gene
+raw_results =
+    raw_results %>%
+    dplyr::select(-ENTREZID) %>%
+    group_by(GeneSymbol) %>%
+    summarise_all(sum) %>%
+    as.data.frame() %>%
+    na.omit()
+
+rownames(raw_results) = 
+    raw_results$GeneSymbol
+
+write.table(raw_results, "VF240719_gene_counts.tsv", sep = "\t", quote = F, row.names = F)
+``` 

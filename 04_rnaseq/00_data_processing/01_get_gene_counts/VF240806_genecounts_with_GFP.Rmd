@@ -1,0 +1,122 @@
+---
+title: "Getting Gene Counts for DESeq2"
+author: "Vinícius Franceschini-Santos"
+date: "2024-08-07"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Intro
+
+Martijn wants to know how many reads align in the GFP sequence. For that, I had first to rerun the WASP pipeline including the GFP as a chromossome. 
+Then, I will now run the script to get the gene counts for DESeq2.
+Here I will also need to add the GFP sequence to the geneExons object for the mm10 genome.
+
+Remember that here I'll use the non-alelle-specific reads. I'll also do this for both set of reads.
+
+# Preparing genome and annotation
+
+```{r}
+library(GenomicAlignments)
+library(TxDb.Mmusculus.UCSC.mm10.knownGene)
+library(BiocParallel)
+library(Rsamtools)
+library(dplyr)
+library(stringr)
+
+# setting number of cores
+paramMulti <- MulticoreParam(workers = 100)
+register(paramMulti)
+
+# Load the annotation
+geneExons <- exonsBy(TxDb.Mmusculus.UCSC.mm10.knownGene, by = "gene")
+
+# Adding the GFP sequence
+########################## 
+
+gfp="atggtgagcaagggcgaggagctgttcaccggggtggtgcccatcctggtcgagctggacggcgacgtaaacggccacaagttcagcgtgtccggcgagggcgagggcgatgccacctacggcaagctgaccctgaagttcatctgcaccaccggcaagctgcccgtgccctggcccaccctcgtgaccaccctgacctacggcgtgcagtgcttcagccgctaccccgaccacatgaagcagcacgacttcttcaagtccgccatgcccgaaggctacgtacagtaccgcaccatcttcttcaaggacgacggcaactacaagacccgcgccgaggtgaagttcgagggcgacaccctggtgaaccgcatcgagctgaagggcatcgacttcaaggaggacggcaacatcctggggcacaagctggagtacaactacaacagccacaacgtctatatcatggccgacaagcagaagaacggcatcaaggtgaacttcaagatccgccacaacatcgaggacggcagcgtgcagctcgccgaccactaccagcagaacacccccatcggcgacggccccgtgctgctgcccgacaaccactacctgagcacccagtccgccctgagcaaagaccccaacgagaagcgcgatcacatggtcctgctggagttcgtgaccgccgccgggatcactctcggcatggacgagctgtacaagtaa"
+
+# gfp range goes from 1 to the last nucleotide
+gfp_gr = GRanges("gfp", IRanges(1, nchar(gfp)))
+mcols(gfp_gr)$exon_id = "GFP"
+mcols(gfp_gr)$exon_name = "GFP"
+
+teste = geneExons
+seqlevels(teste) = c("gfp", seqlevels(teste))
+# Add the GFP to the geneExons
+names(gfp_gr) = 'gfp'
+gfp_and_exons = c(teste, gfp_gr)
+
+```
+
+
+## Now, get the counts for all the reads
+
+```{r}
+# Load the bam files
+library(Rsamtools)
+
+
+# First, the 7750 data
+# =========================================================================================================
+
+novaseq_7751 <- list.files("../VF240805_7751_novaseq/mapped/", pattern = "bam$", full.names = T)
+
+names(novaseq_7751) <- 
+    list.files("../VF240805_7751_novaseq/mapped/", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", "")
+
+novaseq_7751 <- BamFileList(novaseq_7751, yieldSize = 10000)
+counts_7751_gfp = summarizeOverlaps(gfp_gr, novaseq_7751, ignore.strand = TRUE, BPPARAM = paramMulti)
+
+# Now, the 7615 data
+# =========================================================================================================
+novaseq_7615 <- list.files("../VF240803_7615_novaseq/mapped/", pattern = "bam$", full.names = T)
+
+names(novaseq_7615) <- 
+    list.files("../VF240803_7615_novaseq/mapped/", pattern = "bam$") %>%
+    # remove the _129S1.bam or _CAST.bam
+    str_replace_all(".bam", "")
+
+novaseq_7615 <- BamFileList(novaseq_7615, yieldSize = 10000)
+counts_7615_gfp = summarizeOverlaps(gfp_gr, novaseq_7615, ignore.strand = TRUE, BPPARAM = paramMulti)
+```
+
+
+
+
+
+just making a lil bit more of processing before comparing to moreno's data
+ 
+```{r}
+# Transpose the assay
+assay(counts_7751_gfp) %>%
+  t() %>%
+  as.data.frame() %>%
+  mutate(
+    Sample = rownames(.),
+    Reads_in_GFP = gfp,
+    .keep = "none"
+  ) %>%
+  as_tibble() %>%
+  write.table("VF240806_GFP_raw_counts_7751_noveseq.csv", row.names = F, sep = "\t", col.names = T, quote = F)
+
+
+assay(counts_7615_gfp) %>%
+  t() %>%
+  as.data.frame() %>%
+  mutate(
+    Sample = rownames(.),
+    Reads_in_GFP = gfp,
+    .keep = "none"
+  ) %>%
+  as_tibble() %>%
+  write.table("VF240806_GFP_raw_counts_7615_novaseq.csv", row.names = F, sep = "\t", col.names = T, quote = F)
+
+```
+
+

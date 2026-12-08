@@ -1,0 +1,71 @@
+###############################################################################
+### Internal parameters and file locations ####################################
+###############################################################################
+
+# FastQC
+conda_fastqc: ../../bin/fastqc/conda_fastqc.yaml
+
+# Parsing
+read_parser: ../../bin/read_parser/read_parser.py
+read_structure: ../../bin/read_parser/read_structure_directligation.txt
+conda_parser: ../../bin/read_parser/conda_parser.yaml
+
+# Mapping
+mapper: ../../bin/mapping/mapping_bwa.sh
+genome_index: /DATA/usr/v.franceschini/Workspaces/2024_03_MARTIJN_WASP/VF240208_ADDING_GFP_AS_CHR/01_CUSTOM_GENOME_INDEX/VF240208_mm10_no_alt_analysis_set_ENCODE_GFP.fasta
+conda_mapping: ../../bin/mapping/vf240322_conda_mapping.yaml
+
+# WASP
+# WASP directory containing scripts
+wasp_dir: "/home/t.v.schaik/mydata/src/WASP/"
+# OLD way: directory to write SNP plain text input files to
+snp_dir: "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP/SNP_tables"
+# WASP conda
+conda_WASP: "../../bin/WASP/conda_WASP.yaml"
+
+###############################################################################
+### Configuration #############################################################
+###############################################################################
+
+
+
+
+# Input files
+input_dir: /DATA/usr/v.franceschini/Workspaces/2024_03_MARTIJN_WASP/01_input
+output_dir: /DATA/usr/v.franceschini/Workspaces/2024_03_MARTIJN_WASP/VF240208_ADDING_GFP_AS_CHR/VF240803_7615_novaseq
+out_parse: cleaned_reads
+out_map: mapped
+out_WASP: "WASP_tmp"
+out_map_strainspecific: "mapped_strainspecific"
+# split genomes - custom function to split genomes based on SNP presence
+split_genomes: "../../bin/WASP/split_bam_genomes.py"
+
+###############################################################################
+### Samples ###################################################################
+###############################################################################
+samples:
+  - 7615_10_c124_CTTAGTACGC-GCTACAACGA_S34
+  - 7615_11_c148_GATCTGTATG-ATCGAAGAGC_S35
+  - 7615_12_c158_AACCTAGTGC-TACAGGTCCT_S36
+  - 7615_13_c160_GTATCTGAGG-ACGTATCTTG_S37
+  - 7615_14_c206_AAGAGCTCGC-CCAATAGATC_S38
+  - 7615_15_c220_GCAACATCAA-TGACCTAGTT_S39
+  - 7615_16_c257_TCGCATGACA-TTGGCCAATG_S40
+  - 7615_17_c293_TCGTGACGAC-GTGACTAACT_S41
+  - 7615_18_c297_GTACGCATCG-GAGTTGTTCA_S42
+  - 7615_19_c298_ATAGGCAGTG-CAGAACTTAG_S43
+  - 7615_1_c38_AACGCGACTG-GACCTACGAG_S25
+  - 7615_20_c305_CGTGTATGTC-GCATCTCTAT_S44
+  - 7615_21_c310_CATCACCTAA-TGGTGGTATT_S45
+  - 7615_22_c311_ACAGAGGCGT-GACATATCGG_S46
+  - 7615_23_WT_ACAGCCAGGT-TCATGGTACT_S47
+  - 7615_24_CM2253_TCAATACGTG-GCTGCTAATA_S48
+  - 7615_25_GCF_CONTROL_TCAATCTAGC-TCCGAATAAG_S49
+  - 7615_2_c61_AGTACAACTG-CATTGAGTTC_S26
+  - 7615_3_c66_CCGACAACCT-TTCTACCTGT_S27
+  - 7615_4_c78_TAGAAGATCG-CGACCAGTGT_S28
+  - 7615_5_c90_GCGACTCGTA-CAGGCCATGT_S29
+  - 7615_6_c98_ACAACACACA-CATCGGCACT_S30
+  - 7615_7_c110_CCTGGAATTA-CGTCATCGAA_S31
+  - 7615_8_c116_GAATCGCCTG-CATTGACGGC_S32
+  - 7615_9_c119_TTCGCGGACT-AGAGAGTGGT_S33

@@ -1,0 +1,384 @@
+###############################################################################
+## snakemake config - damid pipeline ##########################################
+###############################################################################
+## Tom van Schaik
+## 171120
+## version 1.3
+
+# Introduction snakemake:
+# Snakemake is a bioinformatics pipeline tool written in python. It follows the 
+# 'make'-logic: you determine rules with which files can be generated, and 
+# which input files these require. Snakemake will try to execute the first rule
+# given, and execute other rules based on the input the final rule requires. 
+# In this way, you have a pipeline. 
+# Some cool features of snakemake:
+# - You give input and output file names, and snakemake will do the rest.
+# - If a rule gives an error, the output file is automatically removed, to 
+#   prevent "partial" data files.
+# - Given a number of cores to snakemake, it will automatically parallelize 
+#   things when possible. 
+# - You can create a fancy workflow overview picture.
+
+# This is the config file for a damid snakemake pipeline, where you list 
+# parameters which will be used in the pipeline.
+
+# Versions:
+# 1.0 - Initial version
+# 1.1 - Updated pipeline
+# 1.2 - Added replicates + changed basename scheme
+# 1.3 - Changed mapping to bwa mem for 4DN compatibility
+
+###############################################################################
+### Parameters and file locations #############################################
+###############################################################################
+
+# FastQC
+conda_fastqc: ../../bin/fastqc/conda_fastqc.yaml
+
+# Parsing
+read_parser: bin/read_parser/read_parser.py
+read_structure: bin/read_parser/read_structure_directligation.txt
+conda_parser: ../../bin/read_parser/conda_parser.yaml
+
+# Mapping
+mapper: bin/mapping/mapping_bwa.sh
+genome_index: /DATA/scratch/usr/t.v.schaik/data/genomes/mm10/ENCODE/mm10_no_alt_analysis_set_ENCODE
+conda_mapping: /DATA/usr/v.franceschini/MISC/vf230516_ste_conda_env.yaml
+
+# Counting
+gatc_counting: bin/gatc_counting/gatc_counting_mm10.R
+gatc_gff: /DATA/scratch/usr/t.v.schaik/data/genomes/mm10/ENCODE/mm10_no_alt_analysis_set_ENCODE_gatc_fragments.gff
+#bins: "5,10,20,25,50,100"
+bins: "5,10,25"
+
+# Normalizing
+normalize_damid: bin/normalization/normalize_damid.R
+normalize_method: dam-log2
+pseudo: 1
+combine_replicates: bin/normalization/combine_replicates.R
+
+# Tracks
+bed2bigwig: bin/data_tracks/bed2BigWig.R
+chrom_sizes: /DATA/scratch/usr/t.v.schaik/data/genomes/mm10/mm10.chrom.sizes
+
+# HMM
+hmm_calling: "bin/HMM_calling/HMM.R"
+
+# File report - the locations should be relative from the snakemake file
+report_relative_location: "./"    # required for previous versions of snakemake
+file_report: "../../bin/reports/experiment_statistics_mm10.Rmd"
+replicate_report: "../../bin/reports/replicate_statistics.Rmd"
+# Centromeres - only relevant for human and not for mouse
+#centromeres_bed: "bin/reports/ts171110_hg38_centromeres.bed.gz"
+
+# Statistics
+gather_statistics: "bin/statistics/gather_statistics_strainspecific.R"
+merge_statistics: "bin/statistics/merge_statistics.R"
+
+# Multiqc
+conda_multiqc: ../../bin/multiqc/conda_multiqc.yaml
+
+
+###############################################################################
+### WASP strain specific config ###############################################
+###############################################################################
+
+# Note: I have integrated the WASP snakefile (from some time ago) in the DamID
+# pipeline. Many WASP-specific things are not not required anymore, and 
+# commented. In this document, I have added the WASP configuration. The actual
+# WASP rules are in a separate document.
+
+
+# py2 is a hack so that python2 scripts can be called
+# by snakemake (which is written in python3). The value should
+# be a command to do whatever is needed to setup a python2 environment and
+# call the python2 interpreter. Depending on your system configuration,
+# this might involve setting the PATH environment variable or
+# just calling python2
+# "py2" : "PATH=$HOME/anaconda2/bin:$PATH; python ",
+#py2: "PATH=/home/t.v.schaik/mydata/miniconda3/envs/WASP_python2/bin:$PATH; python "
+# "py2" : "/home/t.v.schaik/mydata/miniconda3/envs/WASP_python2/bin/python",
+
+# WASP directory containing scripts
+wasp_dir: "/home/t.v.schaik/mydata/src/WASP/"
+
+# # directory to write all output data files to
+# "output_dir" :  "WASP_ts190215_newparsing",
+
+# location of chromInfo file containing chromosome names and lengths
+# (can be downloaded from UCSC genome browser)
+chrom_info: "/home/t.v.schaik/mydata/data/genomes/mm10/mm10.chrom.sizes"
+
+# directory to read VCF files from (used to write SNP input files)
+# "vcf_dir" : "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP",
+# vcf_dir: "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP"
+
+# OLD way: directory to write SNP plain text input files to
+snp_dir: "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/WASP/SNP_tables"
+
+## directory to write SNP HDF5 input files to
+#snp_h5_dir: "WASP_output/SNPs"
+
+# path to samtools
+samtools: "samtools"
+
+## path to bowtie2 aligner
+#bowtie2: "bowtie2"
+
+## prefix for bowtie2 reference genome index
+#bowtie2_index : "/home/t.v.schaik/mydata/data/genomes/mouse_assemblies/bowtie2_index/GRCm38_68"
+
+# WASP conda
+conda_WASP: "../../bin/WASP/conda_WASP.yaml"
+
+# split genomes - custom function to split genomes based on SNP presence
+split_genomes: "bin/WASP/split_bam_genomes.py"
+
+
+###############################################################################
+### Input and output ##########################################################
+###############################################################################
+
+# Note #1: use spaces instead of tabs for some reason!
+
+# Output directories
+output_dir: "results_mm10_nextseq_strainspecific"
+
+out_fastqc: fastqc
+out_fastqc_parsed: fastqc_parsed
+out_parse: parsed
+out_map: mapped
+out_count: counts
+out_norm: normalized
+out_tracks_norm: tracks/normalized
+out_tracks_counts: tracks/counts
+out_hmm: "HMM"
+out_report_experiment: "reports/experiment"
+out_report_replicate: "reports/replicate"
+out_statistics: statistics
+out_multiqc: multiqc
+
+out_WASP: "WASP_tmp"
+out_map_strainspecific: "mapped_strainspecific"
+
+
+# Basename target to basename dam-only control list
+basenames:
+
+  #####################################
+  ### F1 hybrid mESCs ############################
+  #####################################
+
+  ###   LD EXXX
+  ###   Martijn performed pA-DamID on some recombined clones
+  ###   Ab: H3K9me2, H3K27me3
+
+
+  cl158_DAM_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_10_cl158_DAM_rep2_GACAATTAGC-CCGGTCATGA_S10_R1_001.fastq.gz
+  cl110_H3K9me2_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_11_cl110_H3K9me2_rep1_TTCTACCGGC-TACTCGTAAG_S11_R1_001.fastq.gz
+  cl110_H3K9me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_12_cl110_H3K9me3_rep1_GTGAGAGTAT-ATCTGTGAGG_S12_R1_001.fastq.gz
+  cl110_H3K27me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_13_cl110_H3K27me3_rep1_CTGGAGAATA-TCCATACAAC_S13_R1_001.fastq.gz
+  cl110_H3K14ac_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_14_cl110_H3K14ac_rep1_TGACAAGAGG-AATCTGTTGG_S14_R1_001.fastq.gz
+  cl326_H3K9me2_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_15_cl326_H3K9me2_rep1_TGTTCGCTCT-ACTTGCGTGT_S15_R1_001.fastq.gz
+  cl326_H3K9me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_16_cl326_H3K9me3_rep1_AGGTATTCGG-AGATGTGCGC_S16_R1_001.fastq.gz
+  cl326_H3K27me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_17_cl326_H3K27me3_rep1_ACGGCCTACA-TCTCACTCTA_S17_R1_001.fastq.gz
+  cl326_H3K14ac_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_18_cl326_H3K14ac_rep1_CACGTAAGAG-TCAATCCGCG_S18_R1_001.fastq.gz
+  cl110_H3K9me2_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_19_cl110_H3K9me2_rep2_AATCGAACTC-ACGAACCTTA_S19_R1_001.fastq.gz
+  cl110_DAM_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_1_cl110_DAM_rep1_ACTGGCAAGA-TGTTGTCCAT_S1_R1_001.fastq.gz
+  cl110_H3K9me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_20_cl110_H3K9me3_rep2_AGGCTGGAGA-CAACTGTCAT_S20_R1_001.fastq.gz
+  cl110_H3K27me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_21_cl110_H3K27me3_rep2_TAAGCCACGC-TTACGAACGA_S21_R1_001.fastq.gz
+  cl110_H3K14ac_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_22_cl110_H3K14ac_rep2_TCAATCAGAG-GACTCTGGTT_S22_R1_001.fastq.gz
+  cl326_H3K9me2_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_23_cl326_H3K9me2_rep2_AACATAAGGC-GTTAGCTTAG_S23_R1_001.fastq.gz
+  cl326_H3K9me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_24_cl326_H3K9me3_rep2_TTGCAATGCG-CGAGACTTCA_S24_R1_001.fastq.gz
+  cl326_H3K27me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_25_cl326_H3K27me3_rep2_AACCGGCCTT-TGTTCAGATC_S25_R1_001.fastq.gz
+  cl326_H3K14ac_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_26_cl326_H3K14ac_rep2_CATTATCGCT-CGAGTTGCTT_S26_R1_001.fastq.gz
+  cl117_H3K9me2_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_27_cl117_H3K9me2_rep1_CATTGAGCTA-ACTTCACATC_S27_R1_001.fastq.gz
+  cl117_H3K27me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_28_cl117_H3K27me3_rep1_CTTCGGAATC-CGTCGGTAAG_S28_R1_001.fastq.gz
+  cl117_H3K14ac_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_29_cl117_H3K14ac_rep1_AACCACACTA-CCTCTGCTGA_S29_R1_001.fastq.gz
+  cl117_DAM_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_2_cl117_DAM_rep1_ACAAGAACCT-CGATACTGAA_S2_R1_001.fastq.gz
+  cl210_H3K27me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_30_cl210_H3K27me3_rep1_GTACAGCGGA-CAATCTGTGT_S30_R1_001.fastq.gz
+  cl210_H3K14ac_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_31_cl210_H3K14ac_rep1_ACTTCAACAG-GCGTGAGCAT_S31_R1_001.fastq.gz
+  cl158_H3K9me2_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_32_cl158_H3K9me2_rep1_TGGACAATAG-GAGTCCTGTG_S32_R1_001.fastq.gz
+  cl158_H3K27me3_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_33_cl158_H3K27me3_rep1_TCACACGGAT-CTTCTGATCG_S33_R1_001.fastq.gz
+  cl158_H3K14ac_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_34_cl158_H3K14ac_rep1_AGGATACGGT-AACCACGTCA_S34_R1_001.fastq.gz
+  cl117_H3K9me2_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_35_cl117_H3K9me2_rep2_GCTACAGGTC-TTATGCAGGA_S35_R1_001.fastq.gz
+  cl117_H3K27me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_36_cl117_H3K27me3_rep2_GCCAAGTAAC-TGCGTGATGA_S36_R1_001.fastq.gz
+  cl117_H3K14ac_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_37_cl117_H3K14ac_rep2_TTGTGAAGGC-TCGTCAGTAC_S37_R1_001.fastq.gz
+  cl210_H3K27me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_38_cl210_H3K27me3_rep2_GTCGACTCCT-TGCCGTTAGC_S38_R1_001.fastq.gz
+  cl210_H3K14ac_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_39_cl210_H3K14ac_rep2_CTGAGCTTGT-CTTCTTGCGT_S39_R1_001.fastq.gz
+  cl210_DAM_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_3_cl210_DAM_rep1_AGAGTATGTG-AGATGGCTTC_S3_R1_001.fastq.gz
+  cl158_H3K9me2_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_40_cl158_H3K9me2_rep2_CCTCTGTCAT-CGTATCGATT_S40_R1_001.fastq.gz
+  cl158_H3K27me3_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_41_cl158_H3K27me3_rep2_GCAGATGTAA-TACACGCCTC_S41_R1_001.fastq.gz
+  cl158_H3K14ac_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_42_cl158_H3K14ac_rep2_CTCATCATCT-TAAGCCTCTA_S42_R1_001.fastq.gz
+  cl326_DAM_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_4_cl326_DAM_rep1_ACTTAGATCG-CGGAATTCTT_S4_R1_001.fastq.gz
+  cl158_DAM_rep1:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_5_cl158_DAM_rep1_GATCAACAAG-AAGCACTGTC_S5_R1_001.fastq.gz
+  cl110_DAM_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_6_cl110_DAM_rep2_TCTTAGGTGG-GATCACTGGT_S6_R1_001.fastq.gz
+  cl117_DAM_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_7_cl117_DAM_rep2_TCGACGTTGG-GATAAGTGTG_S7_R1_001.fastq.gz
+  cl210_DAM_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_8_cl210_DAM_rep2_AAGAGTACGA-GCAAGGACGT_S8_R1_001.fastq.gz
+  cl326_DAM_rep2:
+    - /shared/gcf/m.verkuilen/8143/NOVA360_fastq_files/8143_9_cl326_DAM_rep2_CACGAGAAGT-GTCTGCGTAG_S9_R1_001.fastq.gz
+
+
+# Bam control list, using basenames only
+# dam_controls:
+
+#   T48h20r16_rep1_K9me2: T48h20r16_rep1_Dam
+#   T48h20r16_rep1_K27me3: T48h20r16_rep1_Dam
+#   T201h65r21_rep1_K9me2: T201h65r21_rep1_Dam
+#   T201h65r21_rep1_K27me3: T201h65r21_rep1_Dam
+#   T201h49r7_rep1_K9me2: T201h49r7_rep1_Dam
+#   T201h49r7_rep1_K27me3: T201h49r7_rep1_Dam
+#   T48h20r16_rep2_K9me2: T48h20r16_rep2_Dam
+#   T48h20r16_rep2_K27me3: T48h20r16_rep2_Dam
+#   T201h65r21_rep2_K9me2: T201h65r21_rep2_Dam
+#   T201h65r21_rep2_K27me3: T201h65r21_rep2_Dam
+#   T201h49r7_rep2_K9me2: T201h49r7_rep2_Dam
+#   T201h49r7_rep2_K27me3: T201h49r7_rep2_Dam
+dam_controls:
+  cl110_H3K9me2_rep1: cl110_DAM_rep1
+  cl110_H3K9me3_rep1: cl110_DAM_rep1
+  cl110_H3K27me3_rep1: cl110_DAM_rep1
+  cl110_H3K14ac_rep1: cl110_DAM_rep1
+  cl326_H3K9me2_rep1: cl326_DAM_rep1
+  cl326_H3K9me3_rep1: cl326_DAM_rep1
+  cl326_H3K27me3_rep1: cl326_DAM_rep1
+  cl326_H3K14ac_rep1: cl326_DAM_rep1
+  cl110_H3K9me2_rep2: cl110_DAM_rep2
+  cl110_H3K9me3_rep2: cl110_DAM_rep2
+  cl110_H3K27me3_rep2: cl110_DAM_rep2
+  cl110_H3K14ac_rep2: cl110_DAM_rep2
+  cl326_H3K9me2_rep2: cl326_DAM_rep2
+  cl326_H3K9me3_rep2: cl326_DAM_rep2
+  cl326_H3K27me3_rep2: cl326_DAM_rep2
+  cl326_H3K14ac_rep2: cl326_DAM_rep2
+  cl117_H3K9me2_rep1: cl117_DAM_rep1
+  cl117_H3K27me3_rep1: cl117_DAM_rep1
+  cl117_H3K14ac_rep1: cl117_DAM_rep1
+  cl210_H3K27me3_rep1: cl210_DAM_rep1
+  cl210_H3K14ac_rep1: cl210_DAM_rep1
+  cl158_H3K9me2_rep1: cl158_DAM_rep1
+  cl158_H3K27me3_rep1: cl158_DAM_rep1
+  cl158_H3K14ac_rep1: cl158_DAM_rep1
+  cl117_H3K9me2_rep2: cl117_DAM_rep2
+  cl117_H3K27me3_rep2: cl117_DAM_rep2
+  cl117_H3K14ac_rep2: cl117_DAM_rep2
+  cl210_H3K27me3_rep2: cl210_DAM_rep2
+  cl210_H3K14ac_rep2: cl210_DAM_rep2
+  cl158_H3K9me2_rep2: cl158_DAM_rep2
+  cl158_H3K27me3_rep2: cl158_DAM_rep2
+  cl158_H3K14ac_rep2: cl158_DAM_rep2
+
+
+
+
+# Replicate experiments
+replicates:
+
+# Not relevant but just so the pipeline does not crash
+
+    cl110_H3K14ac:
+    - cl110_H3K14ac_rep1
+    - cl110_H3K14ac_rep2
+
+    cl110_H3K27me3:
+    - cl110_H3K27me3_rep1
+    - cl110_H3K27me3_rep2
+
+    cl110_H3K9me2:
+    - cl110_H3K9me2_rep1
+    - cl110_H3K9me2_rep2
+
+    cl110_H3K9me3:
+    - cl110_H3K9me3_rep1
+    - cl110_H3K9me3_rep2
+
+    cl117_H3K14ac:
+    - cl117_H3K14ac_rep1
+    - cl117_H3K14ac_rep2
+
+    cl117_H3K27me3:
+    - cl117_H3K27me3_rep1
+    - cl117_H3K27me3_rep2
+
+    cl117_H3K9me2:
+    - cl117_H3K9me2_rep1
+    - cl117_H3K9me2_rep2
+
+    cl158_H3K14ac:
+    - cl158_H3K14ac_rep1
+    - cl158_H3K14ac_rep2
+
+    cl158_H3K27me3:
+    - cl158_H3K27me3_rep1
+    - cl158_H3K27me3_rep2
+
+    cl158_H3K9me2:
+    - cl158_H3K9me2_rep1
+    - cl158_H3K9me2_rep2
+
+    cl210_H3K14ac:
+    - cl210_H3K14ac_rep1
+    - cl210_H3K14ac_rep2
+
+    cl210_H3K27me3:
+    - cl210_H3K27me3_rep1
+    - cl210_H3K27me3_rep2
+
+    cl326_H3K14ac:
+    - cl326_H3K14ac_rep1
+    - cl326_H3K14ac_rep2
+
+    cl326_H3K27me3:
+    - cl326_H3K27me3_rep1
+    - cl326_H3K27me3_rep2
+
+    cl326_H3K9me2:
+    - cl326_H3K9me2_rep1
+    - cl326_H3K9me2_rep2
+
+    cl326_H3K9me3:
+    - cl326_H3K9me3_rep1
+    - cl326_H3K9me3_rep2
+
+
