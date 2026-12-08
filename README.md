@@ -27,11 +27,13 @@ Each folder has a README with its scripts, inputs, outputs and the panels they f
 ## How to run
 
 1. Install R 4.6.1 and the packages below.
-2. Download the large inputs (see Data) into one folder and point `DATA_DIR` at it, either with the environment variable
-   `NANOG_DATA` or in a file `config_local.R` next to `config.R`:
-   ```r
-   DATA_DIR <- "/path/to/data"
+2. Download the large inputs with one script, which also puts them under the names and folders `config.R` expects:
+   ```bash
+   bash 00_get_data.sh /path/to/data          # add --rcmc for the optional RCMC maps
+   export NANOG_DATA=/path/to/data
    ```
+   Instead of the environment variable you can set `DATA_DIR <- "/path/to/data"` in a file `config_local.R` next to
+   `config.R`. The script ends with a check of every input. The ChIP-seq tracks are not downloaded (see Data).
 3. Run the numbered scripts of each folder in order, from the repository root (`Rscript 02_sortseq/01_score_integrations.R`),
    folder by folder in this order:
    ```
@@ -82,6 +84,9 @@ gene tracks along the locus are drawn from public data (see Data), not from a sc
 
 ## Data
 
+Superseries of this study: GEO [GSE358724](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE358724).
+`00_get_data.sh` fetches everything below except the ChIP-seq tracks.
+
 | Data | Accession | Read by |
 |---|---|---|
 | Tagmentation mapping of the hopping pools | GSE358721 | `01_integration_mapping`; collapsed insertion tables: `02_sortseq` |
@@ -93,6 +98,9 @@ gene tracks along the locus are drawn from public data (see Data), not from a sc
 | ChIP-seq of E14 mESCs in 2i (H3K27ac GSM1856426, H3K4me3 GSM590112, H3K36me3 GSM590120, H3K27me3 GSM2779214, H3K9me2 GSM2051618), RAD21 (GSE137272), CTCF | see `CHIP_TRACKS` in `config.R` | `04_rnaseq`, `05_contact` |
 | mm10-to-mm39 chain | UCSC Genome Browser | `04_rnaseq`, `05_contact` |
 | GENCODE vM25 basic annotation | GENCODE | `04_rnaseq` |
+
+GEO adds the accession to every file name and replaces `#` by `_` (the pool tables `HP2715#1.txt` and so on are
+`GSE358721_HP2715_1.txt.gz` there); `00_get_data.sh` restores the original names.
 
 The file names each script expects are in `config.R`.
 
