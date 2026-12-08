@@ -18,7 +18,7 @@ Supplementary Tables S1-S4 are in `supplementary_tables/` as published.
 | `06_padamid/` | pA-DamID profiles and domainograms |
 | `08_figures/` | renders the saved figures to PDF, one page per panel |
 | `R/` | functions shared by more than one folder |
-| `supplementary_tables/` | Supplementary Tables S1-S4 as published (not built by the scripts) |
+| `supplementary_tables/` | Supplementary Tables S1-S4 |
 | `data/` | small inputs (see `data/README.md`) |
 | `config.R` | every path, coordinate, threshold and seed |
 
