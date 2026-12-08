@@ -84,10 +84,10 @@ gene tracks along the locus are drawn from public data (see Data), not from a sc
 
 | Data | Accession | Read by |
 |---|---|---|
-| Tagmentation mapping of the hopping pools | *(to be filled in)* | `01_integration_mapping`; collapsed insertion tables: `02_sortseq` |
-| FCS files of the sorts | *(to be filled in)* | `02_sortseq/07_sort_gating.R` |
-| Allele-specific RNA-seq of the clones | *(to be filled in)* | `04_rnaseq` |
-| pA-DamID (counts per GATC fragment) | *(to be filled in)* | `06_padamid` |
+| Tagmentation mapping of the hopping pools | GSE358721 | `01_integration_mapping`; collapsed insertion tables: `02_sortseq` |
+| FCS files of the sorts | 10.5281/zenodo.24840934 | `02_sortseq/07_sort_gating.R` |
+| Allele-specific RNA-seq of the clones | GSE358720	 | `04_rnaseq` |
+| pA-DamID (counts per GATC fragment) | GSE358722 | `06_padamid` |
 | RCMC of RAD21-mAID mESCs (Goel et al. 2023) | GSE207225 (GSM6281849, GSM6281851, GSM6281852) | `05_contact` |
 | Micro-C of mESCs, merged (Jusuf et al. 2026) | GSE286495 | `05_contact` |
 | ChIP-seq of E14 mESCs in 2i (H3K27ac GSM1856426, H3K4me3 GSM590112, H3K36me3 GSM590120, H3K27me3 GSM2779214, H3K9me2 GSM2051618), RAD21 (GSE137272), CTCF | see `CHIP_TRACKS` in `config.R` | `04_rnaseq`, `05_contact` |
